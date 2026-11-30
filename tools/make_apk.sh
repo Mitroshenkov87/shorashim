@@ -7,6 +7,8 @@
 set -euo pipefail
 target="${1:-aarch64-linux-android}"
 outdir="${2:-}"
+# The build runs from android/: keep a relative output folder relative to here.
+if [ -n "$outdir" ]; then mkdir -p "$outdir" && outdir="$(cd "$outdir" && pwd)"; fi
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 stage="$repo/android/apk-assets"
 
