@@ -1190,11 +1190,21 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
                 .font(SANS_BOLD)
                 .size(theme::text::KICKER)
                 .color(p.gold),
-        )
-        .push(space::horizontal());
-    for e in extra {
-        head = head.push(e);
-    }
+        );
+    let head: Element<'a, M> = if crate::ui::layout::narrow() {
+        // The kicker + spacer + the extra buttons do not fit a phone-width
+        // column: drop the spacer and let the buttons flow under the kicker.
+        for e in extra {
+            head = head.push(e);
+        }
+        head.wrap().into()
+    } else {
+        head = head.push(space::horizontal());
+        for e in extra {
+            head = head.push(e);
+        }
+        head.into()
+    };
     container(
         column![
             head,
@@ -1216,4 +1226,20 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
         ..container::Style::default()
     })
     .into()
+}
+
+/// Cards side by side on a desktop; one under another on a phone-narrow
+/// reading column ([`crate::ui::layout::narrow`]), each then full width.
+pub fn cards_row<'a, M: 'a>(items: Vec<Element<'a, M>>, spacing: f32) -> Element<'a, M> {
+    if crate::ui::layout::narrow() {
+        iced::widget::Column::with_children(items)
+            .spacing(spacing)
+            .width(Length::Fill)
+            .into()
+    } else {
+        iced::widget::Row::with_children(items)
+            .spacing(spacing)
+            .width(Length::Fill)
+            .into()
+    }
 }

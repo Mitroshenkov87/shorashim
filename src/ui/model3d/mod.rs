@@ -15,6 +15,7 @@ use std::sync::{Arc, OnceLock};
 
 use iced::mouse;
 use iced::time::{Duration, Instant};
+use iced::touch;
 use iced::wgpu;
 use iced::widget::image::Handle;
 use iced::widget::shader::Viewport;
@@ -814,6 +815,32 @@ impl<M: Clone> shader::Program<M> for Viewer<M> {
             st.pitch = pitch0;
         }
         let k = 3.2 / bounds.width.max(1.0) / st.zoom.sqrt();
+        // A finger works like the mouse: press, drag to turn, tap for the
+        // caption. Sideways drags reach here (src/ui/touch.rs turns
+        // up-and-down drags into page scrolling).
+        let touch_event;
+        let (event, cursor) = match event {
+            iced::Event::Touch(touch::Event::FingerPressed { position, .. }) => {
+                touch_event = iced::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left));
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            iced::Event::Touch(touch::Event::FingerMoved { position, .. }) => {
+                touch_event = iced::Event::Mouse(mouse::Event::CursorMoved {
+                    position: *position,
+                });
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            iced::Event::Touch(
+                touch::Event::FingerLifted { position, .. }
+                | touch::Event::FingerLost { position, .. },
+            ) => {
+                // No hover after the finger is gone: the idle spin resumes.
+                st.hovered = false;
+                touch_event = iced::Event::Mouse(mouse::Event::ButtonReleased(mouse::Button::Left));
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            _ => (event, cursor),
+        };
         match event {
             iced::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left)) => {
                 let p = cursor.position_over(bounds)?;
@@ -883,6 +910,12 @@ impl<M: Clone> shader::Program<M> for Viewer<M> {
                     }
                 }
                 Some(Action::request_redraw().and_capture())
+            }
+            // Phones: an up-and-down drag over the model scrolls the page.
+            iced::Event::Mouse(mouse::Event::WheelScrolled { .. })
+                if cfg!(target_os = "android") =>
+            {
+                None
             }
             iced::Event::Mouse(mouse::Event::WheelScrolled { delta }) => {
                 cursor.position_over(bounds)?;

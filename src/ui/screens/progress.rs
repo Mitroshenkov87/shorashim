@@ -832,8 +832,12 @@ impl Screen {
     // ---- Cards -------------------------------------------------------------
 
     fn kpis<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
+        // Four abreast would be ~85 px per tile on a phone column: there the
+        // tiles stack full-width instead (a Fill height in the stacked
+        // scrollable column would collapse, so it is dropped too).
+        let narrow = crate::ui::layout::narrow();
         let tile = |value: String, label: String| -> Element<'a, Msg> {
-            container(
+            let mut t = container(
                 column![
                     txt(value)
                         .size(theme::text::BODY * 1.6)
@@ -851,12 +855,14 @@ impl Screen {
             )
             .padding([14.0, 10.0])
             .width(Length::FillPortion(1))
-            .height(Length::Fill)
             .align_y(Vertical::Center)
-            .style(move |_| theme::card(&p))
-            .into()
+            .style(move |_| theme::card(&p));
+            if !narrow {
+                t = t.height(Length::Fill);
+            }
+            t.into()
         };
-        row![
+        let tiles: Vec<Element<'a, Msg>> = vec![
             tile(
                 self.streak.to_string(),
                 crate::trf!(
@@ -885,9 +891,12 @@ impl Screen {
                     )
                 ),
             ),
-        ]
-        .spacing(12)
-        .into()
+        ];
+        if narrow {
+            widgets::cards_row(tiles, 12.0)
+        } else {
+            Row::with_children(tiles).spacing(12).into()
+        }
     }
 
     fn game_card<'a>(&'a self, p: Palette) -> Element<'a, Msg> {

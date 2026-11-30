@@ -188,10 +188,7 @@ impl Screen {
             }
             Msg::Export => {
                 let name = format!("shorashim-progress-{}.json", ctx.today_key());
-                let picked = rfd::FileDialog::new()
-                    .add_filter("JSON", &["json"])
-                    .set_file_name(&name)
-                    .save_file();
+                let picked = pick_save(&name);
                 if let Some(path) = picked {
                     // The real progress, also in the «Открытый режим рецензента».
                     match std::fs::write(&path, ctx.real_state().export_json()) {
@@ -218,9 +215,7 @@ impl Screen {
                 Action::None
             }
             Msg::ImportPick => {
-                let picked = rfd::FileDialog::new()
-                    .add_filter("JSON", &["json"])
-                    .pick_file();
+                let picked = pick_open();
                 if let Some(path) = picked {
                     match std::fs::read(&path) {
                         // A non-UTF-8 file fails like invalid JSON (PWA's
@@ -1048,19 +1043,23 @@ fn divider<'a>(p: Palette) -> Element<'a, Msg> {
 }
 
 /// Bold label + small muted sub on the left, control on the right (§12).
+/// On a phone-narrow column the label goes above the control: beside a row
+/// of choices (e.g. the «Маалот» timer) it would be squeezed to nothing.
 fn set_row<'a>(label: &'static str, sub: String, control: Element<'a, Msg>) -> Element<'a, Msg> {
-    row![
-        column![
-            txt(tr(label)).size(theme::text::BODY).font(SANS_BOLD),
-            txt(sub).size(theme::text::SMALL).color(palette().muted),
-        ]
-        .spacing(2)
-        .width(Length::Fill),
-        control,
+    let text = column![
+        txt(tr(label)).size(theme::text::BODY).font(SANS_BOLD),
+        txt(sub).size(theme::text::SMALL).color(palette().muted),
     ]
-    .spacing(16)
-    .align_y(Alignment::Center)
-    .into()
+    .spacing(2)
+    .width(Length::Fill);
+    if crate::ui::layout::narrow() {
+        column![text, control].spacing(8).into()
+    } else {
+        row![text, control]
+            .spacing(16)
+            .align_y(Alignment::Center)
+            .into()
+    }
 }
 
 /// Daily-goal segment: full-width row «{title} … {xp} XP» (§12 card 2).
@@ -1159,4 +1158,42 @@ fn switch<'a>(on: bool, msg: Msg, p: Palette) -> Element<'a, Msg> {
     // The switch has no text of its own: report its state so the automation
     // probe lists it as a control (id = its message, e.g. Settings(ToggleTranslit)).
     crate::automation::reported(button, if on { tr("вкл") } else { tr("выкл") })
+}
+
+/// «Экспорт»: where to save the progress file (a save dialog).
+#[cfg(not(target_os = "android"))]
+fn pick_save(name: &str) -> Option<std::path::PathBuf> {
+    rfd::FileDialog::new()
+        .add_filter("JSON", &["json"])
+        .set_file_name(name)
+        .save_file()
+}
+
+/// «Импорт»: the progress file to read (an open dialog).
+#[cfg(not(target_os = "android"))]
+fn pick_open() -> Option<std::path::PathBuf> {
+    rfd::FileDialog::new()
+        .add_filter("JSON", &["json"])
+        .pick_file()
+}
+
+/// Android: no file dialog for native code. Export writes into the app's
+/// shared files folder (`SHORASHIM_EXPORT_DIR`, set at start-up).
+#[cfg(target_os = "android")]
+fn pick_save(name: &str) -> Option<std::path::PathBuf> {
+    let dir = std::path::PathBuf::from(std::env::var_os("SHORASHIM_EXPORT_DIR")?);
+    std::fs::create_dir_all(&dir).ok()?;
+    Some(dir.join(name))
+}
+
+/// Android: import reads the newest `*.json` in the same folder.
+#[cfg(target_os = "android")]
+fn pick_open() -> Option<std::path::PathBuf> {
+    let dir = std::env::var_os("SHORASHIM_EXPORT_DIR")?;
+    std::fs::read_dir(dir)
+        .ok()?
+        .flatten()
+        .filter(|e| e.path().extension().is_some_and(|x| x == "json"))
+        .max_by_key(|e| e.metadata().and_then(|m| m.modified()).ok())
+        .map(|e| e.path())
 }

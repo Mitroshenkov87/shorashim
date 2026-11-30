@@ -42,8 +42,12 @@ image = { version = "0.25", default-features = false, features = ["webp"] }
 rand = "0.8"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
 dirs = "6"
-rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 rodio = { version = "0.23.0", default-features = false, features = ["playback", "vorbis"] }
+
+# Native file dialogs (Settings: export / import progress). Android has no
+# such dialog for native code: see src/ui/screens/settings.rs.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 
 [dev-dependencies]
 # Headless layout of real screens in tests (same version as iced).

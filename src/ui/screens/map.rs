@@ -1000,9 +1000,12 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
         p,
     );
 
+    // Wraps onto a second line on a phone-narrow column.
     row![goal_stat, streak_stat, due_stat]
         .spacing(20)
         .align_y(Alignment::Center)
+        .wrap()
+        .vertical_spacing(6)
         .into()
 }
 

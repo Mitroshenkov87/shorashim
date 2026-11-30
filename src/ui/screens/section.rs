@@ -139,16 +139,28 @@ impl Screen {
         ]
         .spacing(8)
         .width(Length::Fill);
-        page = page.push(
-            row![
-                emblem(&sec.id, &sec.icon, 96.0, theme::radius::EMBLEM_LG, false),
-                head_text,
-                labeled_ring(read_pct, tr("Прочитано"), p.gold2, p),
-                labeled_ring(rd.pct, tr("Готовность"), p.gold, p),
+        let emblem_el = emblem(&sec.id, &sec.icon, 96.0, theme::radius::EMBLEM_LG, false);
+        let read_ring = labeled_ring(read_pct, tr("Прочитано"), p.gold2, p);
+        let ready_ring = labeled_ring(rd.pct, tr("Готовность"), p.gold, p);
+        let head: Element<'a, Msg> = if crate::ui::layout::narrow() {
+            // Beside the 96 px emblem and two 68 px rings a phone column
+            // leaves the title ~90 px: emblem + title first, rings below.
+            column![
+                row![emblem_el, head_text]
+                    .spacing(20)
+                    .align_y(Alignment::Center),
+                row![read_ring, ready_ring].spacing(24),
             ]
-            .spacing(20)
-            .align_y(Alignment::Center),
-        );
+            .spacing(16)
+            .width(Length::Fill)
+            .into()
+        } else {
+            row![emblem_el, head_text, read_ring, ready_ring]
+                .spacing(20)
+                .align_y(Alignment::Center)
+                .into()
+        };
+        page = page.push(head);
 
         // ---- «Читать / Готовиться» ----
         page = page.push(mode_switch(self.mode, &rd, p));
@@ -355,11 +367,10 @@ impl Screen {
             Some(Msg::Go(Route::Exam(Some(sec.id.clone())))),
             p,
         );
-        page = page.push(
-            row![cards_action, rehearse_action, test_action]
-                .spacing(12)
-                .align_y(Alignment::Center),
-        );
+        page = page.push(widgets::cards_row(
+            vec![cards_action, rehearse_action, test_action],
+            12.0,
+        ));
 
         // ---- Per-lesson prep ----
         page = page.push(widgets::heading(tr("По урокам"), 3));
@@ -715,7 +726,20 @@ fn readiness_card<'a>(
     }
     right = right.push(next_row);
 
-    widgets::card(row![ring, right].spacing(24).align_y(Alignment::Center))
+    // On a phone column the 112 px ring leaves the bars ~240 px: ring on
+    // top, the bars and the next step below.
+    let body: Element<'a, Msg> = if crate::ui::layout::narrow() {
+        column![widgets::centered(ring), right]
+            .spacing(16)
+            .width(Length::Fill)
+            .into()
+    } else {
+        row![ring, right]
+            .spacing(24)
+            .align_y(Alignment::Center)
+            .into()
+    };
+    widgets::card(body)
 }
 
 /// Text, button label and action for the next step.
@@ -826,28 +850,58 @@ fn prep_row<'a>(
         widgets::BtnSize::Sm,
         (lp.checks > 0).then(|| Msg::SelfCheck(lesson.id.clone())),
     );
-    container(
+    let line: Element<'a, Msg> = if crate::ui::layout::narrow() {
+        // The two buttons would squeeze the title to ~130 px: they go on
+        // their own line under it.
+        column![
+            text_col,
+            row![read_btn, check_btn]
+                .spacing(10)
+                .align_y(Alignment::Center),
+        ]
+        .spacing(8)
+        .into()
+    } else {
         row![text_col, read_btn, check_btn]
             .spacing(10)
-            .align_y(Alignment::Center),
-    )
-    .padding([10.0, 12.0])
-    .width(Length::Fill)
-    .style(move |_| iced::widget::container::Style {
-        background: Some(Background::Color(p.surface)),
-        border: Border {
-            color: p.line,
-            width: 1.0,
-            radius: theme::radius::SMALL.into(),
-        },
-        ..iced::widget::container::Style::default()
-    })
-    .into()
+            .align_y(Alignment::Center)
+            .into()
+    };
+    container(line)
+        .padding([10.0, 12.0])
+        .width(Length::Fill)
+        .style(move |_| iced::widget::container::Style {
+            background: Some(Background::Color(p.surface)),
+            border: Border {
+                color: p.line,
+                width: 1.0,
+                radius: theme::radius::SMALL.into(),
+            },
+            ..iced::widget::container::Style::default()
+        })
+        .into()
 }
 
 /// Centred hand-off line between the two modes.
 fn cta_row<'a>(text_: &'a str, label: &'a str, msg: Msg, p: theme::Palette) -> Element<'a, Msg> {
-    container(
+    let inner: Element<'a, Msg> = if crate::ui::layout::narrow() {
+        // Text + button side by side would overflow a phone column.
+        column![
+            txt(text_)
+                .size(theme::text::BODY)
+                .color(p.muted)
+                .align_x(iced::alignment::Horizontal::Center),
+            widgets::btn(
+                label,
+                widgets::Btn::Secondary,
+                widgets::BtnSize::Md,
+                Some(msg)
+            ),
+        ]
+        .spacing(10)
+        .align_x(Alignment::Center)
+        .into()
+    } else {
         row![
             txt(text_).size(theme::text::BODY).color(p.muted),
             widgets::btn(
@@ -858,12 +912,14 @@ fn cta_row<'a>(text_: &'a str, label: &'a str, msg: Msg, p: theme::Palette) -> E
             ),
         ]
         .spacing(16)
-        .align_y(Alignment::Center),
-    )
-    .width(Length::Fill)
-    .align_x(iced::alignment::Horizontal::Center)
-    .padding([8.0, 0.0])
-    .into()
+        .align_y(Alignment::Center)
+        .into()
+    };
+    container(inner)
+        .width(Length::Fill)
+        .align_x(iced::alignment::Horizontal::Center)
+        .padding([8.0, 0.0])
+        .into()
 }
 
 fn action_card<'a>(

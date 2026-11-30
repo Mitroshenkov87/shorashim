@@ -1,0 +1,68 @@
+[package]
+name = "shorashim-android"
+version = "1.0.0"
+edition = "2021"
+authors = ["Aleksandr Mitroshenkov"]
+description = "Shorashim (Шорашим) for Android: the same iced app as on the desktop"
+license = "Apache-2.0"
+publish = false
+
+# The Android build is its own small workspace, so the desktop build never
+# sees its patch or its Android-only crates.
+[workspace]
+
+[lib]
+name = "shorashim_android"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+shorashim = { path = ".." }
+iced_winit = "0.14"
+log = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+
+# iced_winit with the `AndroidApp` hand-over (see patches/README.md).
+[patch.crates-io]
+iced_winit = { path = "patches/iced_winit" }
+
+# Test APKs are built with the dev profile, so cargo-apk signs them with
+# the local debug key; the code itself is optimised like a release.
+[profile.dev]
+opt-level = 3
+debug = false
+debug-assertions = false
+overflow-checks = false
+incremental = false
+codegen-units = 16
+strip = true
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[package.metadata.android]
+package = "io.github.mitroshenkov87.shorashim"
+apk_name = "shorashim"
+# Filled by tools/make_apk.sh: course files and music, read at run time.
+assets = "apk-assets"
+resources = "res"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "@string/app_name"
+icon = "@mipmap/ic_launcher"
+theme = "@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+extract_native_libs = true
+
+[package.metadata.android.application.activity]
+config_changes = "orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|density|keyboard|navigation|uiMode|locale|layoutDirection|fontScale"
+orientation = "unspecified"
