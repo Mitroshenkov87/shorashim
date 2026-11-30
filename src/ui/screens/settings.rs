@@ -1043,19 +1043,23 @@ fn divider<'a>(p: Palette) -> Element<'a, Msg> {
 }
 
 /// Bold label + small muted sub on the left, control on the right (§12).
+/// On a phone-narrow column the label goes above the control: beside a row
+/// of choices (e.g. the «Маалот» timer) it would be squeezed to nothing.
 fn set_row<'a>(label: &'static str, sub: String, control: Element<'a, Msg>) -> Element<'a, Msg> {
-    row![
-        column![
-            txt(tr(label)).size(theme::text::BODY).font(SANS_BOLD),
-            txt(sub).size(theme::text::SMALL).color(palette().muted),
-        ]
-        .spacing(2)
-        .width(Length::Fill),
-        control,
+    let text = column![
+        txt(tr(label)).size(theme::text::BODY).font(SANS_BOLD),
+        txt(sub).size(theme::text::SMALL).color(palette().muted),
     ]
-    .spacing(16)
-    .align_y(Alignment::Center)
-    .into()
+    .spacing(2)
+    .width(Length::Fill);
+    if crate::ui::layout::narrow() {
+        column![text, control].spacing(8).into()
+    } else {
+        row![text, control]
+            .spacing(16)
+            .align_y(Alignment::Center)
+            .into()
+    }
 }
 
 /// Daily-goal segment: full-width row «{title} … {xp} XP» (§12 card 2).

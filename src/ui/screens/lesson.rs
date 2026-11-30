@@ -252,7 +252,9 @@ impl Screen {
                 widgets::BtnSize::Lg,
                 Some(Msg::Go(Route::Cards(Deck::Lesson(lesson.id.clone())))),
             ));
-            r.into()
+            // «✓ Прочитано» + two Lg buttons do not fit one phone-width
+            // line: let them flow onto two.
+            r.wrap().into()
         } else {
             row![widgets::btn(
                 tr("Отметить прочитанным"),

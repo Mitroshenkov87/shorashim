@@ -1119,7 +1119,9 @@ impl Screen {
         // Equal-height tiles inside the page scrollable: a `Fill` height
         // collapses to zero there, so an invisible copy of the tiles at
         // their natural height (the stack's base layer) sets the row height
-        // and the real tiles fill it.
+        // and the real tiles fill it. On a phone-narrow column the tiles
+        // stack full-width instead (three beside each other would be
+        // unreadable).
         let tile = move |kind: icons::Kind, title: &'a str, desc: &'a str, selected: bool| {
             let emblem = widgets::disc(
                 icons::icon(kind, 22.0, p.gold2),
@@ -1148,65 +1150,80 @@ impl Screen {
             .spacing(10)
             .width(Length::Fill)
         };
-        let mut sizer = Row::new().spacing(GAP).width(Length::Fill);
-        let mut cards = Row::new()
-            .spacing(GAP)
-            .width(Length::Fill)
-            .height(Length::Fill);
-        for (mode, kind, title, desc) in modes {
-            let selected = setup.mode == mode;
-            // Same padding and 1 px border as the button, so the ghost
-            // measures exactly the real tile.
-            sizer = sizer.push(
-                container(tile(kind, title, desc, selected))
+        let tile_button =
+            |kind: icons::Kind, title: &'a str, desc: &'a str, selected: bool, mode: SetupMode| {
+                button(tile(kind, title, desc, selected))
                     .width(Length::FillPortion(1))
+                    .height(Length::Fill)
                     .padding(TILE_PAD)
-                    .style(|_| iced::widget::container::Style {
-                        border: Border {
-                            width: 1.0,
-                            color: Color::TRANSPARENT,
-                            ..Border::default()
-                        },
-                        ..Default::default()
-                    }),
-            );
-            let b = button(tile(kind, title, desc, selected))
-                .width(Length::FillPortion(1))
-                .height(Length::Fill)
-                .padding(TILE_PAD)
-                .style(move |_, status| {
-                    let hovered =
-                        matches!(status, button::Status::Hovered | button::Status::Pressed);
-                    container_button_style(
-                        &p,
-                        if selected && hovered {
-                            Some(Background::Color(crate::ui::screens::map::alpha(
-                                p.gold, 0.22,
-                            )))
-                        } else if selected {
-                            Some(Background::Color(p.gold_soft))
-                        } else if hovered {
-                            Some(Background::Color(p.surface3))
-                        } else {
-                            Some(Background::Color(p.surface))
-                        },
-                        if selected {
-                            p.gold
-                        } else if hovered {
-                            crate::ui::screens::map::alpha(p.gold, 0.5)
-                        } else {
-                            p.line2
-                        },
-                    )
-                })
-                .on_press(Msg::Mode(mode));
-            cards = cards.push(b);
-        }
-        col = col.push(
-            iced::widget::stack![widgets::ghost(sizer), cards]
+                    .style(move |_, status| {
+                        let hovered =
+                            matches!(status, button::Status::Hovered | button::Status::Pressed);
+                        container_button_style(
+                            &p,
+                            if selected && hovered {
+                                Some(Background::Color(crate::ui::screens::map::alpha(
+                                    p.gold, 0.22,
+                                )))
+                            } else if selected {
+                                Some(Background::Color(p.gold_soft))
+                            } else if hovered {
+                                Some(Background::Color(p.surface3))
+                            } else {
+                                Some(Background::Color(p.surface))
+                            },
+                            if selected {
+                                p.gold
+                            } else if hovered {
+                                crate::ui::screens::map::alpha(p.gold, 0.5)
+                            } else {
+                                p.line2
+                            },
+                        )
+                    })
+                    .on_press(Msg::Mode(mode))
+            };
+        if crate::ui::layout::narrow() {
+            let mut tiles = Column::new().spacing(GAP).width(Length::Fill);
+            for (mode, kind, title, desc) in modes {
+                tiles = tiles.push(
+                    tile_button(kind, title, desc, setup.mode == mode, mode)
+                        .width(Length::Fill)
+                        .height(Length::Shrink),
+                );
+            }
+            col = col.push(tiles);
+        } else {
+            let mut sizer = Row::new().spacing(GAP).width(Length::Fill);
+            let mut cards = Row::new()
+                .spacing(GAP)
                 .width(Length::Fill)
-                .height(Length::Shrink),
-        );
+                .height(Length::Fill);
+            for (mode, kind, title, desc) in modes {
+                let selected = setup.mode == mode;
+                // Same padding and 1 px border as the button, so the ghost
+                // measures exactly the real tile.
+                sizer = sizer.push(
+                    container(tile(kind, title, desc, selected))
+                        .width(Length::FillPortion(1))
+                        .padding(TILE_PAD)
+                        .style(|_| iced::widget::container::Style {
+                            border: Border {
+                                width: 1.0,
+                                color: Color::TRANSPARENT,
+                                ..Border::default()
+                            },
+                            ..Default::default()
+                        }),
+                );
+                cards = cards.push(tile_button(kind, title, desc, selected, mode));
+            }
+            col = col.push(
+                iced::widget::stack![widgets::ghost(sizer), cards]
+                    .width(Length::Fill)
+                    .height(Length::Shrink),
+            );
+        }
 
         // Options card: a two-column form (label + hint on the left, the
         // control on the right, every control starting at the same x), then
@@ -1216,13 +1233,20 @@ impl Screen {
             if let Some(h) = hint {
                 l = l.push(txt(h).size(theme::text::SMALL).color(p.muted));
             }
-            row![
-                container(l).width(Length::Fixed(LABEL_W)),
-                container(control).width(Length::Fill),
-            ]
-            .spacing(GAP)
-            .align_y(Alignment::Center)
-            .width(Length::Fill)
+            let line: Element<'a, Msg> = if crate::ui::layout::narrow() {
+                // The 224 px label column would leave the control ~140 px.
+                column![l, control].spacing(6).width(Length::Fill).into()
+            } else {
+                row![
+                    container(l).width(Length::Fixed(LABEL_W)),
+                    container(control).width(Length::Fill),
+                ]
+                .spacing(GAP)
+                .align_y(Alignment::Center)
+                .width(Length::Fill)
+                .into()
+            };
+            line
         };
         let divider = move || {
             container(iced::widget::space())
@@ -1426,7 +1450,11 @@ impl Screen {
                 quit,
                 txt(progress_label).size(theme::text::SMALL).color(p.muted),
                 space::horizontal(),
-                gold_meta(kicker.to_uppercase()),
+                // Fill + right: a long «режим · раздел» line wraps onto a
+                // second line instead of being clipped at the page edge.
+                gold_meta(kicker.to_uppercase())
+                    .width(Length::Fill)
+                    .align_x(iced::alignment::Horizontal::Right),
             ]
             .spacing(14)
             .align_y(Alignment::Center)
@@ -1766,7 +1794,8 @@ impl Screen {
                                     Some(Msg::SelfGrade(0.0)),
                                 ),
                             ]
-                            .spacing(10),
+                            .spacing(10)
+                            .wrap(),
                         );
                     }
                 } else {
@@ -2040,23 +2069,32 @@ impl Screen {
             ),
         };
         buttons = buttons.push(ghost);
-        right_col = right_col.push(buttons);
+        right_col = right_col.push(buttons.wrap());
 
-        let result_card = container(
+        // The ring beside the text leaves ~200 px for it on a phone column:
+        // ring on top, the text below (as in the «Маалот» results).
+        let result_inner: Element<'a, Msg> = if crate::ui::layout::narrow() {
+            column![widgets::centered(score_ring(res.pct, 140.0)), right_col]
+                .spacing(16)
+                .width(Length::Fill)
+                .into()
+        } else {
             row![score_ring(res.pct, 140.0), right_col]
                 .spacing(24)
                 .align_y(Alignment::Center)
-                .width(Length::Fill),
-        )
-        .padding(theme::spacing::CARD_PAD)
-        .width(Length::Fill)
-        .style(move |_| {
-            let mut st = theme::card(&p);
-            if is_section {
-                st.border.color = if res.passed { p.ok } else { p.bad };
-            }
-            st
-        });
+                .width(Length::Fill)
+                .into()
+        };
+        let result_card = container(result_inner)
+            .padding(theme::spacing::CARD_PAD)
+            .width(Length::Fill)
+            .style(move |_| {
+                let mut st = theme::card(&p);
+                if is_section {
+                    st.border.color = if res.passed { p.ok } else { p.bad };
+                }
+                st
+            });
         col = col.push(result_card);
 
         // Mistakes.

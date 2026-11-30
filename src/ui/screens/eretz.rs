@@ -147,6 +147,8 @@ impl Screen {
                 .width(Length::Fill),
         );
 
+        // The four choice buttons are ~600 px wide together: on a phone
+        // column they flow onto two lines.
         let bar = Row::new()
             .spacing(8)
             .push(layer_btn(
@@ -164,7 +166,9 @@ impl Screen {
                 self.tribes,
                 Msg::ToggleTribes,
             ))
-            .push(layer_btn(tr("Сбросить вид"), false, Msg::ResetView));
+            .push(layer_btn(tr("Сбросить вид"), false, Msg::ResetView))
+            .wrap()
+            .vertical_spacing(8);
         page = page.push(bar);
 
         let map = Canvas::new(MapView {

@@ -432,6 +432,10 @@ impl Screen {
         );
 
         let (prev, next) = book.neighbours(&pr.id);
+        // Two title buttons + a Fill spacer do not fit one phone-width line:
+        // the spacer is dropped there and the buttons wrap instead (a Fill
+        // spacer would swallow the first line of a wrapping row).
+        let narrow = crate::ui::layout::narrow();
         let mut nav = Row::new().spacing(10).width(Length::Fill);
         if let Some(prev) = prev {
             nav = nav.push(widgets::btn(
@@ -441,7 +445,9 @@ impl Screen {
                 Some(Msg::Open(prev.id.clone())),
             ));
         }
-        nav = nav.push(iced::widget::space().width(Length::Fill));
+        if !narrow {
+            nav = nav.push(iced::widget::space().width(Length::Fill));
+        }
         if let Some(next) = next {
             nav = nav.push(widgets::btn(
                 format!("{} →", next.title),
@@ -450,7 +456,7 @@ impl Screen {
                 Some(Msg::Open(next.id.clone())),
             ));
         }
-        page = page.push(nav);
+        page = page.push(nav.wrap());
         page.into()
     }
 }
