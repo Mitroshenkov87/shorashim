@@ -14,4 +14,5 @@ pub mod nav;
 pub mod screens;
 pub mod splash;
 pub mod theme;
+pub mod touch;
 pub mod widgets;

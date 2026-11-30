@@ -3,7 +3,7 @@
 //! own progress (src/tracks.rs): switching puts the current one aside and
 //! brings the chosen movement's progress back.
 
-use iced::widget::{button, column, container, row, space, Column, Row};
+use iced::widget::{button, column, container, row, space, Column};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use crate::content;
@@ -120,14 +120,12 @@ impl Screen {
         page = page.push(space::vertical().height(8.0));
 
         let cur = ctx.state.settings.level;
-        let mut cards = Row::new().spacing(16).width(Length::Fill);
-        for (i, level) in [Level::Reform, Level::Conservative, Level::Orthodox]
+        let cards = [Level::Reform, Level::Conservative, Level::Orthodox]
             .into_iter()
             .enumerate()
-        {
-            cards = cards.push(level_card(level, i + 1, cur == Some(level), p));
-        }
-        page = page.push(cards);
+            .map(|(i, level)| level_card(level, i + 1, cur == Some(level), p))
+            .collect();
+        page = page.push(widgets::cards_row(cards, 16.0));
 
         page.into()
     }

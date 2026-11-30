@@ -28,6 +28,38 @@ pub const MIN_MARGIN: f32 = 40.0;
 /// scrolled clear of a toast in the bottom-right corner.
 pub const TOAST_CLEARANCE: f32 = 96.0;
 
+/// Below this window width (logical px) the app uses the phone layout: a top
+/// bar with a menu button instead of the sidebar, and the page full width.
+/// Desktop windows never get this narrow (their minimum is 720 px).
+pub const COMPACT_BELOW: f32 = 600.0;
+/// Horizontal padding of the page in the phone layout.
+pub const COMPACT_PAD: f32 = 14.0;
+/// Height of the phone layout's top bar.
+pub const TOP_BAR: f32 = 52.0;
+
+/// Whether a window `width` (logical px) gets the phone layout.
+pub fn is_compact(width: f32) -> bool {
+    width < COMPACT_BELOW
+}
+
+/// The scrolled page in the phone layout: full width, small padding.
+pub fn compact_page<'a, Message: 'a>(
+    screen: Element<'a, Message>,
+    width: f32,
+) -> Element<'a, Message> {
+    container(screen)
+        .padding(iced::Padding {
+            top: 16.0,
+            bottom: 16.0 + TOAST_CLEARANCE,
+            left: COMPACT_PAD,
+            right: COMPACT_PAD,
+        })
+        .width(width)
+        .height(Length::Shrink)
+        .clip(true)
+        .into()
+}
+
 /// Column positions for one window width (logical pixels).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Grid {
@@ -60,6 +92,15 @@ pub fn set_reading_width(w: f32) {
 
 pub fn reading_width() -> f32 {
     f32::from_bits(READING_WIDTH.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+/// Reading widths below this stack side-by-side cards into one column
+/// (phones; see [`crate::ui::widgets::cards_row`]).
+pub const NARROW: f32 = 520.0;
+
+/// Whether the current frame's reading column is phone-narrow.
+pub fn narrow() -> bool {
+    reading_width() < NARROW
 }
 
 /// Full content column width (reading width plus padding).
@@ -127,6 +168,14 @@ mod tests {
 
     fn total(g: &Grid) -> f32 {
         g.left + NAV + 1.0 + g.content + if g.aside { ASIDE } else { 0.0 } + g.right
+    }
+
+    #[test]
+    fn phones_get_the_compact_layout_desktops_never() {
+        assert!(is_compact(411.0));
+        assert!(is_compact(599.0));
+        // The desktop window's minimum width is 720.
+        assert!(!is_compact(720.0));
     }
 
     #[test]

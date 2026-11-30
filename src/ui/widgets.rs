@@ -1217,3 +1217,19 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
     })
     .into()
 }
+
+/// Cards side by side on a desktop; one under another on a phone-narrow
+/// reading column ([`crate::ui::layout::narrow`]), each then full width.
+pub fn cards_row<'a, M: 'a>(items: Vec<Element<'a, M>>, spacing: f32) -> Element<'a, M> {
+    if crate::ui::layout::narrow() {
+        iced::widget::Column::with_children(items)
+            .spacing(spacing)
+            .width(Length::Fill)
+            .into()
+    } else {
+        iced::widget::Row::with_children(items)
+            .spacing(spacing)
+            .width(Length::Fill)
+            .into()
+    }
+}

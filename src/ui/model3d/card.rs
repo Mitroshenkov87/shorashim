@@ -76,6 +76,8 @@ pub fn card<'a, M: Clone + 'a>(
     };
     let hint = if live && super::software_forced() {
         tr("Щелчок — подпись.")
+    } else if live && cfg!(target_os = "android") {
+        tr("Проведите вбок — повернуть, касание — подпись, двойное касание — исходный вид.")
     } else if live {
         tr("Тяните — повернуть, колесо — приблизить, щелчок — подпись, двойной щелчок — исходный вид.")
     } else {

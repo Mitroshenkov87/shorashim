@@ -6,6 +6,7 @@ pub mod content_store;
 pub mod eretz;
 pub mod exam;
 pub mod game;
+pub mod gui;
 #[macro_use]
 pub mod i18n;
 pub mod install;
