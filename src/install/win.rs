@@ -151,10 +151,10 @@ pub fn install(opts: Options) -> Result<PathBuf, String> {
     if let Some(l) = start_menu_link() {
         links.push(l);
     }
-    if opts.desktop_shortcut {
-        if let Some(l) = desktop_link() {
-            links.push(l);
-        }
+    if opts.desktop_shortcut
+        && let Some(l) = desktop_link()
+    {
+        links.push(l);
     }
     // Drop the leftover shortcut of the other language (and a desktop
     // shortcut the user turned off).
@@ -327,10 +327,10 @@ fn schedule_removal(dir: &Path) -> Result<(), String> {
 }
 
 pub fn cleanup_after_update() {
-    if let Ok(me) = std::env::current_exe() {
-        if let Some(dir) = me.parent() {
-            let _ = std::fs::remove_file(dir.join(format!("{EXE_NAME}.old")));
-        }
+    if let Ok(me) = std::env::current_exe()
+        && let Some(dir) = me.parent()
+    {
+        let _ = std::fs::remove_file(dir.join(format!("{EXE_NAME}.old")));
     }
 }
 

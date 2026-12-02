@@ -206,7 +206,7 @@ pub fn lang_for_ui_language(langid: Option<u16>) -> Lang {
 #[cfg(windows)]
 fn system_ui_language() -> Option<u16> {
     #[link(name = "kernel32")]
-    extern "system" {
+    unsafe extern "system" {
         fn GetUserDefaultUILanguage() -> u16;
     }
     // SAFETY: no arguments, returns a LANGID.

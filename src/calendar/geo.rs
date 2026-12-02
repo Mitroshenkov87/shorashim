@@ -105,10 +105,10 @@ fn windows_approximate(
         .SetDesiredAccuracy(PositionAccuracy::Default)
         .map_err(|err| windows_error(&err))?;
     // About 3 km: city level. A refusal leaves the Default accuracy set above.
-    if let Ok(boxed) = PropertyValue::CreateUInt32(3_000) {
-        if let Ok(meters) = boxed.cast::<IReference<u32>>() {
-            let _meters_set = locator.SetDesiredAccuracyInMeters(&meters);
-        }
+    if let Ok(boxed) = PropertyValue::CreateUInt32(3_000)
+        && let Ok(meters) = boxed.cast::<IReference<u32>>()
+    {
+        let _meters_set = locator.SetDesiredAccuracyInMeters(&meters);
     }
 
     // TimeSpan::Duration is in 100-nanosecond units.

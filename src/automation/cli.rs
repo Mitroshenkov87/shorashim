@@ -383,7 +383,7 @@ fn attach_console() {
     use std::os::windows::io::IntoRawHandle;
     type Handle = *mut core::ffi::c_void;
     #[link(name = "kernel32")]
-    extern "system" {
+    unsafe extern "system" {
         fn GetStdHandle(n: u32) -> Handle;
         fn SetStdHandle(n: u32, h: Handle) -> i32;
         fn AttachConsole(pid: u32) -> i32;
