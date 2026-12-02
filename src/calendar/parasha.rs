@@ -11,7 +11,7 @@
 
 use chrono::{Datelike, Duration, NaiveDate, Weekday};
 
-use crate::calendar::hebrew::{new_year, HebrewDate, TISHREI};
+use crate::calendar::hebrew::{HebrewDate, TISHREI, new_year};
 use crate::i18n::tr;
 
 include!("parasha_tables.rs");

@@ -14,8 +14,8 @@
 //! screenshots) without touching the profile.
 
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU8, Ordering};
 
 /// The two interface and content languages.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
@@ -433,10 +433,10 @@ mod tests {
             let p = e.path();
             if p.is_dir() {
                 visit_rs(&p, f);
-            } else if p.extension().and_then(|x| x.to_str()) == Some("rs") {
-                if let Ok(text) = std::fs::read_to_string(&p) {
-                    f(&text);
-                }
+            } else if p.extension().and_then(|x| x.to_str()) == Some("rs")
+                && let Ok(text) = std::fs::read_to_string(&p)
+            {
+                f(&text);
             }
         }
     }

@@ -985,10 +985,11 @@ mod tests {
         assert_eq!(state.lessons_read.len(), read_before);
         assert_eq!(state.best["osnovy"], best_before);
         let sec = lib.section("osnovy").unwrap();
-        assert!(lib
-            .section_stats(sec, Level::Orthodox, &state)
-            .best
-            .is_some());
+        assert!(
+            lib.section_stats(sec, Level::Orthodox, &state)
+                .best
+                .is_some()
+        );
     }
 
     #[test]

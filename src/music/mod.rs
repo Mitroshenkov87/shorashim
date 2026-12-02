@@ -16,7 +16,7 @@ use serde::Deserialize;
 mod player;
 mod playlist;
 
-pub use player::{Controller, Status, CROSSFADE};
+pub use player::{CROSSFADE, Controller, Status};
 pub use playlist::{ShuffleBag, Track};
 
 /// On-disk playlist description (`manifest.json`).
@@ -125,18 +125,18 @@ pub fn catalog() -> &'static Catalog {
 /// and the crate's `assets/music` (so `cargo run` from the worktree works).
 pub fn find_music_dir() -> Option<PathBuf> {
     let mut cands = Vec::new();
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(p) = exe.parent() {
-            cands.push(p.join("music"));
-            cands.push(p.join("assets").join("music"));
-            // macOS app bundle: Contents/Resources/music.
-            if let Some(res) = crate::content_store::bundle_resources(p) {
-                cands.push(res.join("music"));
-            }
-            // Linux AppImage: usr/share/shorashim/music.
-            if let Some(share) = crate::content_store::share_dir(p) {
-                cands.push(share.join("music"));
-            }
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(p) = exe.parent()
+    {
+        cands.push(p.join("music"));
+        cands.push(p.join("assets").join("music"));
+        // macOS app bundle: Contents/Resources/music.
+        if let Some(res) = crate::content_store::bundle_resources(p) {
+            cands.push(res.join("music"));
+        }
+        // Linux AppImage: usr/share/shorashim/music.
+        if let Some(share) = crate::content_store::share_dir(p) {
+            cands.push(share.join("music"));
         }
     }
     if let Ok(cwd) = std::env::current_dir() {

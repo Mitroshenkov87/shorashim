@@ -6,7 +6,7 @@ use chrono::{Datelike, Duration, NaiveDate, Weekday};
 
 use super::days::{self, day_info};
 use super::hebrew::*;
-use super::parasha::{self, reading_on, Reading};
+use super::parasha::{self, Reading, reading_on};
 
 fn g(y: i32, m: u32, d: u32) -> NaiveDate {
     NaiveDate::from_ymd_opt(y, m, d).unwrap()
@@ -234,12 +234,16 @@ fn modern_and_minor_days() {
             .map(|e| e.title)
             .collect()
     };
-    assert!(titles(g(2026, 12, 5))
-        .iter()
-        .any(|t| t.ends_with("зажигают 2 свечи")));
-    assert!(titles(g(2026, 12, 11))
-        .iter()
-        .any(|t| t.ends_with("зажигают 8 свечей")));
+    assert!(
+        titles(g(2026, 12, 5))
+            .iter()
+            .any(|t| t.ends_with("зажигают 2 свечи"))
+    );
+    assert!(
+        titles(g(2026, 12, 11))
+            .iter()
+            .any(|t| t.ends_with("зажигают 8 свечей"))
+    );
     assert!(day_info(g(2026, 12, 12), true).has("chanuka"));
     assert!(!day_info(g(2026, 12, 13), true).has("chanuka"));
     // Rosh Chodesh Tevet 5787 (Kislev 5787 has 30 days): 10–11 Dec 2026.

@@ -19,7 +19,7 @@ use iced::keyboard::{self, key};
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
 use iced::widget::text::Shaping;
 use iced::widget::{
-    button, column, container, responsive, row, space, stack, text, Column, Row, Text,
+    Column, Row, Text, button, column, container, responsive, row, space, stack, text,
 };
 use iced::{
     Alignment, Background, Border, Color, Element, Gradient, Length, Point, Radians, Rectangle,
@@ -901,10 +901,10 @@ fn demo_phase(ctx: &mut Ctx, mode: &str) -> Phase {
             climb(&mut run, ctx, 6);
             run.ladder.use_lifeline(&ctx.lib, Lifeline::Fifty, &mut rng);
             run.ladder.use_lifeline(&ctx.lib, Lifeline::Rabbi, &mut rng);
-            if mode == "reveal" {
-                if let Some(k) = run.ladder.current().map(|s| s.right_index()) {
-                    run.answer(ctx, Some(k));
-                }
+            if mode == "reveal"
+                && let Some(k) = run.ladder.current().map(|s| s.right_index())
+            {
+                run.answer(ctx, Some(k));
             }
             if let Some(f) =
                 crate::util::env_hook("LADDER_CLIMB").and_then(|v| v.trim().parse::<f32>().ok())
@@ -971,11 +971,13 @@ impl Screen {
     /// as if walked away, so climbed steps, XP and the record are kept;
     /// a finished run already has its result.
     pub fn leave(&mut self, ctx: &mut Ctx) {
-        if let Phase::Run(run) = &mut self.phase {
-            if run.ladder.outcome.is_none() && run.ladder.climbed > 0 && !run.frozen {
-                run.ladder.walk_away();
-                run.finish(ctx);
-            }
+        if let Phase::Run(run) = &mut self.phase
+            && run.ladder.outcome.is_none()
+            && run.ladder.climbed > 0
+            && !run.frozen
+        {
+            run.ladder.walk_away();
+            run.finish(ctx);
         }
     }
 
@@ -1083,10 +1085,10 @@ impl Screen {
                 }
             }
             Msg::Frame(_) => {
-                if let Phase::Run(run) = &mut self.phase {
-                    if !run.animating() {
-                        run.climb_at = None;
-                    }
+                if let Phase::Run(run) = &mut self.phase
+                    && !run.animating()
+                {
+                    run.climb_at = None;
                 }
             }
             Msg::Key(k, physical, modifiers) => {

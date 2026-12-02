@@ -12,7 +12,7 @@ use iced::alignment::Horizontal;
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
 use iced::widget::text::{IntoFragment, Shaping};
 use iced::widget::{
-    button, column, container, rich_text, row, space, span, text, Button, Column, Row, Text,
+    Button, Column, Row, Text, button, column, container, rich_text, row, space, span, text,
 };
 use iced::{
     Alignment, Background, Border, Color, Element, Event, Font, Length, Point, Rectangle, Renderer,

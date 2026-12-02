@@ -5,8 +5,8 @@
 
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::renderer;
-use iced::advanced::widget::{tree, Operation, Tree, Widget};
-use iced::advanced::{mouse, overlay, Clipboard, Shell};
+use iced::advanced::widget::{Operation, Tree, Widget, tree};
+use iced::advanced::{Clipboard, Shell, mouse, overlay};
 use iced::{Element, Event, Length, Rectangle, Size, Vector};
 
 pub struct Reported<'a, Message, Theme, Renderer> {

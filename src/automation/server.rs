@@ -8,14 +8,14 @@
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
-use std::sync::{mpsc, Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, mpsc};
 use std::time::Duration;
 
 use iced::futures::SinkExt;
 use iced::{Subscription, Task};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
-use super::{execute, Effect, Host};
+use super::{Effect, Host, execute};
 use crate::ui::app::Ctx;
 
 pub const CONTROL_FILE: &str = "control.json";
@@ -115,12 +115,11 @@ fn write_private(path: &Path, text: &str) -> std::io::Result<()> {
 
 /// Remove our control file (if it is still ours).
 pub fn cleanup(path: &Path) {
-    if let Ok(t) = std::fs::read_to_string(path) {
-        if let Ok(v) = serde_json::from_str::<Value>(&t) {
-            if v["pid"] == json!(std::process::id()) {
-                let _ = std::fs::remove_file(path);
-            }
-        }
+    if let Ok(t) = std::fs::read_to_string(path)
+        && let Ok(v) = serde_json::from_str::<Value>(&t)
+        && v["pid"] == json!(std::process::id())
+    {
+        let _ = std::fs::remove_file(path);
     }
 }
 

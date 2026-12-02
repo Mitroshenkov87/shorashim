@@ -76,10 +76,10 @@ fn windows_approximate(
         windows::Devices::Geolocation::GeolocationAccessStatus,
     >,
 ) -> GeoResult {
-    use windows::core::Interface;
     use windows::Devices::Geolocation::{GeolocationAccessStatus, Geolocator, PositionAccuracy};
     use windows::Foundation::{IReference, PropertyValue, TimeSpan};
-    use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
+    use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoUninitialize};
+    use windows::core::Interface;
 
     use crate::calendar::prefs::round_coord;
 

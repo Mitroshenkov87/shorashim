@@ -3,7 +3,7 @@
 //! section nodes. Also hosts the small canvas icon/emblem helpers shared by
 //! the sibling screens (welcome, level, section, sources).
 
-use iced::widget::{button, column, container, row, space, stack, text, Column};
+use iced::widget::{Column, button, column, container, row, space, stack, text};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use crate::content::{self, Library, SectionMeta};
@@ -930,14 +930,16 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
     );
 
     // Streak (→ Прогресс).
-    let mut streak_small = row![txt(crate::trf!(
-        "{n} {word} подряд",
-        "{n} {word} in a row",
-        n = streak,
-        word = util::plural_l(streak, &["день", "дня", "дней"], &["day", "days"])
-    ))
-    .size(theme::text::SMALL)
-    .color(p.muted),]
+    let mut streak_small = row![
+        txt(crate::trf!(
+            "{n} {word} подряд",
+            "{n} {word} in a row",
+            n = streak,
+            word = util::plural_l(streak, &["день", "дня", "дней"], &["day", "days"])
+        ))
+        .size(theme::text::SMALL)
+        .color(p.muted),
+    ]
     .spacing(4)
     .align_y(Alignment::Center);
     if state.freezes > 0 {
@@ -1318,20 +1320,22 @@ fn path_item<'a>(
         ItemState::Open | ItemState::Done => {
             let s = stats.expect("open/done sections have stats");
             let best = s.best.map(fmt_pct).unwrap_or_else(|| "—".to_string());
-            let mut status = row![txt(crate::trf!(
-                "{read}/{lessons} {word} · тест {best}",
-                "{read}/{lessons} {word} · test {best}",
-                read = s.read,
-                lessons = s.lessons,
-                word = util::plural_l(
-                    s.lessons as i64,
-                    &["урок", "урока", "уроков"],
-                    &["lesson", "lessons"]
-                ),
-                best = best,
-            ))
-            .size(theme::text::SMALL)
-            .color(muted_color)]
+            let mut status = row![
+                txt(crate::trf!(
+                    "{read}/{lessons} {word} · тест {best}",
+                    "{read}/{lessons} {word} · test {best}",
+                    read = s.read,
+                    lessons = s.lessons,
+                    word = util::plural_l(
+                        s.lessons as i64,
+                        &["урок", "урока", "уроков"],
+                        &["lesson", "lessons"]
+                    ),
+                    best = best,
+                ))
+                .size(theme::text::SMALL)
+                .color(muted_color)
+            ]
             .spacing(10)
             .align_y(Alignment::Center);
             // On a phone the status line and the pill do not fit one row:
@@ -1535,7 +1539,7 @@ fn object_of_the_day<'a>(
     captions: &[crate::ui::model3d::Model],
     shift: i64,
 ) -> Element<'a, Msg> {
-    use crate::ui::model3d::{card, Model};
+    use crate::ui::model3d::{Model, card};
     // Today's object for this learner; in the «Открытый режим рецензента»
     // ‹ › walk through all of them from there.
     let base = day_object(ctx);

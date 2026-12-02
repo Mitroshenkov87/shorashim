@@ -1208,9 +1208,11 @@ mod tests {
     fn tribes_include_transjordan_and_levi_has_no_allotment() {
         assert!(TRIBES.iter().any(|t| t.id == "reuven" && t.transjordan));
         assert!(TRIBES.iter().any(|t| t.id == "gad" && t.transjordan));
-        assert!(TRIBES
-            .iter()
-            .any(|t| t.id == "menashshe-east" && t.transjordan));
+        assert!(
+            TRIBES
+                .iter()
+                .any(|t| t.id == "menashshe-east" && t.transjordan)
+        );
         assert!(TRIBES.iter().all(|t| t.id != "levi"));
         assert!(
             inside(

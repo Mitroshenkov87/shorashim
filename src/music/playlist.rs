@@ -1,8 +1,8 @@
 //! Playlist order: a shuffled bag with no repeats until every track has
 //! played, then a fresh shuffle that avoids starting with the last track.
 
-use rand::seq::SliceRandom;
 use rand::Rng;
+use rand::seq::SliceRandom;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -71,8 +71,8 @@ impl ShuffleBag {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rand::rngs::StdRng;
     use rand::SeedableRng;
+    use rand::rngs::StdRng;
 
     fn tracks(n: usize) -> Vec<Track> {
         (0..n)

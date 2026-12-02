@@ -5,7 +5,7 @@
 
 use std::io::BufReader;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use shorashim::automation::session::{Options, Session};
 
 fn session() -> Session {

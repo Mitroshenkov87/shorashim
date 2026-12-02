@@ -9,12 +9,12 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use rand::rngs::StdRng;
 use rand::SeedableRng;
+use rand::rngs::StdRng;
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 
 use super::playlist::{ShuffleBag, Track};
-use super::{catalog, Catalog};
+use super::{Catalog, catalog};
 
 /// Automatic overlap between the outgoing and incoming tracks.
 pub const CROSSFADE: Duration = Duration::from_millis(5000);
@@ -168,11 +168,12 @@ impl Engine {
                 ));
                 return;
             }
-            if self.current.is_none() && self.incoming.is_none() {
-                if let Err(e) = self.start_track(Duration::from_millis(800), true) {
-                    self.publish(Some(e));
-                    return;
-                }
+            if self.current.is_none()
+                && self.incoming.is_none()
+                && let Err(e) = self.start_track(Duration::from_millis(800), true)
+            {
+                self.publish(Some(e));
+                return;
             }
             self.publish(None);
         } else {
@@ -226,25 +227,24 @@ impl Engine {
             return;
         }
         // Promote a finished incoming fade to current.
-        if let (Some(cur), Some(_)) = (self.current.as_ref(), self.incoming.as_ref()) {
-            if let Some(from) = cur.fade_out_from {
-                if from.elapsed() >= cur.fade_out_len {
-                    drop(self.current.take());
-                    self.current = self.incoming.take();
-                    self.publish(None);
-                }
-            }
+        if let (Some(cur), Some(_)) = (self.current.as_ref(), self.incoming.as_ref())
+            && let Some(from) = cur.fade_out_from
+            && from.elapsed() >= cur.fade_out_len
+        {
+            drop(self.current.take());
+            self.current = self.incoming.take();
+            self.publish(None);
         }
         // Time to start the automatic crossfade.
-        if self.incoming.is_none() {
-            if let Some(cur) = self.current.as_ref() {
-                if cur.fade_out_from.is_none() && should_crossfade(cur, CROSSFADE) {
-                    if let Err(e) = self.start_track(CROSSFADE, false) {
-                        self.publish(Some(e));
-                    } else {
-                        self.publish(None);
-                    }
-                }
+        if self.incoming.is_none()
+            && let Some(cur) = self.current.as_ref()
+            && cur.fade_out_from.is_none()
+            && should_crossfade(cur, CROSSFADE)
+        {
+            if let Err(e) = self.start_track(CROSSFADE, false) {
+                self.publish(Some(e));
+            } else {
+                self.publish(None);
             }
         }
         self.apply_volumes();

@@ -4,7 +4,7 @@
 use iced::advanced::layout::{self, Node};
 use iced::advanced::renderer::{self, Renderer as _};
 use iced::advanced::widget::{Tree, Widget};
-use iced::widget::{column, container, row, space, stack, Column};
+use iced::widget::{Column, column, container, row, space, stack};
 use iced::{Alignment, Background, Border, Color, Element, Length, Rectangle, Size};
 
 use crate::i18n::{app_name, tr};

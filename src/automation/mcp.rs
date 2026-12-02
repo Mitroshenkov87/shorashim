@@ -7,7 +7,7 @@
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use super::cli::{session_options, take_flag, take_opt};
 use super::client::{self, Client};
@@ -55,29 +55,101 @@ fn tools(attach: bool) -> Vec<Value> {
     let state_flag =
         json!({"type": "boolean", "description": "Return the full screen state after the action."});
     let mut t = vec![
-        ("state", "Read the current screen: route, visible texts, clickable controls with stable ids, input fields, progress, settings and toasts.",
-            obj(json!({"texts": {"type": "boolean", "description": "Include all visible texts (default true)."}}), &[])),
-        ("screens", "List navigation targets: sidebar items, route syntax, sections and lessons with ids.", obj(json!({}), &[])),
-        ("navigate", "Go to a screen. Routes: map, calendar[:today|month|settings|YYYY-MM-DD], section:<id>, lesson:<id>, cards:<lessonId>, deck:<sectionId>, cards:review, exam[:<sectionId>], examrun:section:<id>[:n], examrun:general[:n], examrun:beitdin[:n], timed, timedrun, progress, settings, sources, interview[:practice|rehearsal], level, welcome; or a sidebar label like «Уроки» or «Календарь» (old labels such as «Карта» also work).",
-            obj(json!({"to": {"type": "string"}, "state": state_flag}), &["to"])),
-        ("back", "Go back to the previous screen («Назад»).", obj(json!({"state": state_flag}), &[])),
-        ("press", "Press a control listed by `state`: by id (exact), label (exact visible text, case-insensitive) or contains (substring). nth picks among several matches.",
-            obj(json!({"id": {"type": "string"}, "label": {"type": "string"}, "contains": {"type": "string"}, "nth": {"type": "integer", "minimum": 0}, "state": state_flag}), &[])),
-        ("answer", "Answer the current question: choice (0-based, in the order shown), tf (true/false question), text (typed answer, submitted), knew (flashcard: remembered or not), self_grade (0..1 for open answers). next=true then moves to the next question.",
-            obj(json!({"choice": {"type": "integer", "minimum": 0}, "tf": {"type": "boolean"}, "text": {"type": "string"}, "knew": {"type": "boolean"}, "self_grade": {"type": "number", "minimum": 0, "maximum": 1}, "auto": {"type": "boolean", "description": "Give any answer (smoke tests)."}, "next": {"type": "boolean"}, "state": state_flag}), &[])),
-        ("type", "Type text into an input field (index from `state`). Replaces the current text unless append=true; submit=true presses Enter.",
-            obj(json!({"text": {"type": "string"}, "input": {"type": "integer", "minimum": 0}, "append": {"type": "boolean"}, "submit": {"type": "boolean"}, "state": state_flag}), &["text"])),
-        ("select", "Choose an option in a drop-down from `state.choices`: choice = its index (or target = its shown text), option = option text.",
-            obj(json!({"choice": {"type": "integer", "minimum": 0, "description": "Index from state.choices"}, "target": {"type": "string", "description": "Shown text of the drop-down (substring)"}, "option": {"type": "string"}, "nth": {"type": "integer", "minimum": 0}, "state": state_flag}), &["option"])),
-        ("set", "Change a setting.",
-            obj(json!({"key": {"type": "string", "enum": ["theme", "font_step", "translit", "unlock_all", "reviewer_mode", "timed_sound", "timed_auto", "timed_seconds", "daily_goal", "lang"]}, "value": {"description": "theme: dark|leather (parchment = old name); font_step: 0..3; booleans; timed_seconds: 20|30; daily_goal: 10|20|30|50; lang: ru|en"}}), &["key", "value"])),
-        ("reviewer", "«Открытый режим рецензента» (for a rabbi or a beta tester): on=true opens every section, lesson, «Маалот» step, exam question, collection object and badge; progress is not counted and comes back unchanged with on=false. persist=false: for this run only. Without on, reports the mode and the real progress.",
-            obj(json!({"on": {"type": "boolean"}, "persist": {"type": "boolean"}, "state": state_flag}), &[])),
-        ("screenshot", "Save a WebP screenshot (the real window when attached; the rendered page when headless). inline=true also returns the image.",
-            obj(json!({"path": {"type": "string", "description": "Output .webp path"}, "full_page": {"type": "boolean"}, "width": {"type": "number"}, "height": {"type": "number"}, "inline": {"type": "boolean"}}), &[])),
-        ("wait", "Let time pass so timers run (the timed quiz shows its options after a short pause).",
-            obj(json!({"ms": {"type": "integer", "minimum": 0, "maximum": 60000}}), &[])),
-        ("quit", "Close the app (headless: end the session).", obj(json!({}), &[])),
+        (
+            "state",
+            "Read the current screen: route, visible texts, clickable controls with stable ids, input fields, progress, settings and toasts.",
+            obj(
+                json!({"texts": {"type": "boolean", "description": "Include all visible texts (default true)."}}),
+                &[],
+            ),
+        ),
+        (
+            "screens",
+            "List navigation targets: sidebar items, route syntax, sections and lessons with ids.",
+            obj(json!({}), &[]),
+        ),
+        (
+            "navigate",
+            "Go to a screen. Routes: map, calendar[:today|month|settings|YYYY-MM-DD], section:<id>, lesson:<id>, cards:<lessonId>, deck:<sectionId>, cards:review, exam[:<sectionId>], examrun:section:<id>[:n], examrun:general[:n], examrun:beitdin[:n], timed, timedrun, progress, settings, sources, interview[:practice|rehearsal], level, welcome; or a sidebar label like «Уроки» or «Календарь» (old labels such as «Карта» also work).",
+            obj(
+                json!({"to": {"type": "string"}, "state": state_flag}),
+                &["to"],
+            ),
+        ),
+        (
+            "back",
+            "Go back to the previous screen («Назад»).",
+            obj(json!({"state": state_flag}), &[]),
+        ),
+        (
+            "press",
+            "Press a control listed by `state`: by id (exact), label (exact visible text, case-insensitive) or contains (substring). nth picks among several matches.",
+            obj(
+                json!({"id": {"type": "string"}, "label": {"type": "string"}, "contains": {"type": "string"}, "nth": {"type": "integer", "minimum": 0}, "state": state_flag}),
+                &[],
+            ),
+        ),
+        (
+            "answer",
+            "Answer the current question: choice (0-based, in the order shown), tf (true/false question), text (typed answer, submitted), knew (flashcard: remembered or not), self_grade (0..1 for open answers). next=true then moves to the next question.",
+            obj(
+                json!({"choice": {"type": "integer", "minimum": 0}, "tf": {"type": "boolean"}, "text": {"type": "string"}, "knew": {"type": "boolean"}, "self_grade": {"type": "number", "minimum": 0, "maximum": 1}, "auto": {"type": "boolean", "description": "Give any answer (smoke tests)."}, "next": {"type": "boolean"}, "state": state_flag}),
+                &[],
+            ),
+        ),
+        (
+            "type",
+            "Type text into an input field (index from `state`). Replaces the current text unless append=true; submit=true presses Enter.",
+            obj(
+                json!({"text": {"type": "string"}, "input": {"type": "integer", "minimum": 0}, "append": {"type": "boolean"}, "submit": {"type": "boolean"}, "state": state_flag}),
+                &["text"],
+            ),
+        ),
+        (
+            "select",
+            "Choose an option in a drop-down from `state.choices`: choice = its index (or target = its shown text), option = option text.",
+            obj(
+                json!({"choice": {"type": "integer", "minimum": 0, "description": "Index from state.choices"}, "target": {"type": "string", "description": "Shown text of the drop-down (substring)"}, "option": {"type": "string"}, "nth": {"type": "integer", "minimum": 0}, "state": state_flag}),
+                &["option"],
+            ),
+        ),
+        (
+            "set",
+            "Change a setting.",
+            obj(
+                json!({"key": {"type": "string", "enum": ["theme", "font_step", "translit", "unlock_all", "reviewer_mode", "timed_sound", "timed_auto", "timed_seconds", "daily_goal", "lang"]}, "value": {"description": "theme: dark|leather (parchment = old name); font_step: 0..3; booleans; timed_seconds: 20|30; daily_goal: 10|20|30|50; lang: ru|en"}}),
+                &["key", "value"],
+            ),
+        ),
+        (
+            "reviewer",
+            "«Открытый режим рецензента» (for a rabbi or a beta tester): on=true opens every section, lesson, «Маалот» step, exam question, collection object and badge; progress is not counted and comes back unchanged with on=false. persist=false: for this run only. Without on, reports the mode and the real progress.",
+            obj(
+                json!({"on": {"type": "boolean"}, "persist": {"type": "boolean"}, "state": state_flag}),
+                &[],
+            ),
+        ),
+        (
+            "screenshot",
+            "Save a WebP screenshot (the real window when attached; the rendered page when headless). inline=true also returns the image.",
+            obj(
+                json!({"path": {"type": "string", "description": "Output .webp path"}, "full_page": {"type": "boolean"}, "width": {"type": "number"}, "height": {"type": "number"}, "inline": {"type": "boolean"}}),
+                &[],
+            ),
+        ),
+        (
+            "wait",
+            "Let time pass so timers run (the timed quiz shows its options after a short pause).",
+            obj(
+                json!({"ms": {"type": "integer", "minimum": 0, "maximum": 60000}}),
+                &[],
+            ),
+        ),
+        (
+            "quit",
+            "Close the app (headless: end the session).",
+            obj(json!({}), &[]),
+        ),
     ];
     if attach {
         t.push((
@@ -121,21 +193,20 @@ fn base64(bytes: &[u8]) -> String {
 }
 
 fn call_tool(backend: &mut Backend, name: &str, args: &Value) -> Value {
-    if name == "launch" {
-        if let Backend::Attach { file, client } = backend {
-            let extra: Vec<String> = args["args"]
-                .as_array()
-                .map(|a| {
-                    a.iter()
-                        .filter_map(|v| v.as_str().map(String::from))
-                        .collect()
-                })
-                .unwrap_or_default();
-            *client = None;
-            let v =
-                client::launch(file, &extra).unwrap_or_else(|e| json!({"ok": false, "error": e}));
-            return tool_result(&v, None);
-        }
+    if name == "launch"
+        && let Backend::Attach { file, client } = backend
+    {
+        let extra: Vec<String> = args["args"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(String::from))
+                    .collect()
+            })
+            .unwrap_or_default();
+        *client = None;
+        let v = client::launch(file, &extra).unwrap_or_else(|e| json!({"ok": false, "error": e}));
+        return tool_result(&v, None);
     }
     let mut req = args.as_object().cloned().unwrap_or_default();
     let inline = req
@@ -233,10 +304,10 @@ pub fn main(args: &[String]) -> i32 {
         };
         let _ = writeln!(out, "{reply}");
         let _ = out.flush();
-        if let Backend::Headless(s) = &backend {
-            if s.quit {
-                break;
-            }
+        if let Backend::Headless(s) = &backend
+            && s.quit
+        {
+            break;
         }
     }
     0

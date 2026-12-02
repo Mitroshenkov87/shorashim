@@ -6,7 +6,7 @@
 //! Hebrew / transliteration) and the text size are kept between runs.
 
 use iced::alignment::Horizontal;
-use iced::widget::{button, column, container, row, Column, Row};
+use iced::widget::{Column, Row, button, column, container, row};
 use iced::{Alignment, Element, Length};
 
 use crate::i18n::tr;
@@ -177,10 +177,10 @@ impl Screen {
             }
             f => {
                 for g in &book.groups {
-                    if let Filter::Group(only) = f {
-                        if only != &g.id {
-                            continue;
-                        }
+                    if let Filter::Group(only) = f
+                        && only != &g.id
+                    {
+                        continue;
                     }
                     let mut list = Column::new().spacing(6).width(Length::Fill);
                     list = list.push(

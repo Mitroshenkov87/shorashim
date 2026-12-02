@@ -4,7 +4,7 @@
 
 use std::time::{Duration, Instant};
 
-use iced::widget::{button, column, container, image, row, scrollable, stack, text, Column};
+use iced::widget::{Column, button, column, container, image, row, scrollable, stack, text};
 use iced::{Alignment, Element, Font, Length, Subscription, Task, Theme};
 
 use crate::i18n::tr;
@@ -260,10 +260,10 @@ impl App {
                 return self.go(r);
             }
             Message::LeaveAnswer(go) => {
-                if let Some(r) = self.pending_nav.take() {
-                    if go {
-                        return self.go(r);
-                    }
+                if let Some(r) = self.pending_nav.take()
+                    && go
+                {
+                    return self.go(r);
                 }
             }
             Message::ReviewerOff => {
@@ -303,7 +303,7 @@ impl App {
                         x: None,
                         y: Some(y),
                     },
-                )
+                );
             }
         }
         Task::none()
@@ -804,10 +804,12 @@ impl App {
         };
         // Window background: the theme texture under a solid veil and two
         // crossed lamp gradients; bg0 alone is the fallback (no texture).
-        let mut bg = stack![container(iced::widget::space())
-            .width(Length::Fill)
-            .height(Length::Fill)
-            .style(move |_| theme::app_background(&p))];
+        let mut bg = stack![
+            container(iced::widget::space())
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .style(move |_| theme::app_background(&p))
+        ];
         if let Some(handle) = assets::img(p.texture) {
             bg = bg.push(
                 image(handle)
@@ -870,17 +872,17 @@ impl App {
         if let Some(d) = self.screen.dialog(&self.ctx) {
             layers = layers.push(iced::widget::opaque(d.map(Message::Screen)));
         }
-        if self.pending_nav.is_some() {
-            if let Some(g) = self.screen.leave_guard(&self.ctx) {
-                layers = layers.push(iced::widget::opaque(widgets::confirm_modal(
-                    g.title,
-                    g.body,
-                    tr("Продолжить"),
-                    tr("Выйти"),
-                    Message::LeaveAnswer(false),
-                    Message::LeaveAnswer(true),
-                )));
-            }
+        if self.pending_nav.is_some()
+            && let Some(g) = self.screen.leave_guard(&self.ctx)
+        {
+            layers = layers.push(iced::widget::opaque(widgets::confirm_modal(
+                g.title,
+                g.body,
+                tr("Продолжить"),
+                tr("Выйти"),
+                Message::LeaveAnswer(false),
+                Message::LeaveAnswer(true),
+            )));
         }
         if let Some(s) = &self.splash {
             layers = layers.push(iced::widget::opaque(
@@ -957,13 +959,17 @@ fn parse_route(r: &str) -> Option<Route> {
         "map" => Route::Map,
         "calendar" => {
             // Screenshot hook: «calendar», «calendar:month», «calendar:settings»
-            // or «calendar:YYYY-MM-DD»; the screen reads the env vars below.
+            // or «calendar:YYYY-MM-DD». Consumed once by the next Screen::new.
+            use crate::ui::screens::calendar::{self as cal, Tab};
             match v.as_str() {
-                "today" | "month" | "settings" => std::env::set_var("SHORASHIM_CALENDAR_TAB", &v),
-                d if chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").is_ok() => {
-                    std::env::set_var("SHORASHIM_CALENDAR_DATE", d)
+                "today" => cal::open_tab(Tab::Today),
+                "month" => cal::open_tab(Tab::Month),
+                "settings" => cal::open_tab(Tab::Settings),
+                d => {
+                    if let Ok(date) = chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d") {
+                        cal::open_date(date);
+                    }
                 }
-                _ => {}
             }
             Route::Calendar
         }

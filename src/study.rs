@@ -5,7 +5,7 @@
 //! Pure logic, no UI: the section and lesson screens render what this
 //! module computes.
 
-use crate::content::{Difficulty, Library, Question, SectionMeta, PASS};
+use crate::content::{Difficulty, Library, PASS, Question, SectionMeta};
 use crate::i18n::tr;
 use crate::storage::{Level, State};
 
@@ -309,21 +309,13 @@ pub const W_INTERVIEW: f64 = 0.2;
 pub const W_TEST: f64 = 0.35;
 
 fn ratio(a: usize, b: usize) -> f64 {
-    if b == 0 {
-        0.0
-    } else {
-        a as f64 / b as f64
-    }
+    if b == 0 { 0.0 } else { a as f64 / b as f64 }
 }
 
 /// Score of one readiness part: a part with nothing in it (no cards, no
 /// questions at this level) counts as done, so its weight is not lost.
 fn part(a: usize, b: usize) -> f64 {
-    if b == 0 {
-        1.0
-    } else {
-        a as f64 / b as f64
-    }
+    if b == 0 { 1.0 } else { a as f64 / b as f64 }
 }
 
 /// Section exam readiness (docs/STRUCTURE.md §Готовность).

@@ -817,10 +817,10 @@ fn walk_json(root: &Path, dir: &Path, out: &mut Vec<String>) {
         let p = e.path();
         if p.is_dir() {
             walk_json(root, &p, out);
-        } else if p.extension().and_then(|x| x.to_str()) == Some("json") {
-            if let Ok(rel) = p.strip_prefix(root) {
-                out.push(rel.to_string_lossy().replace('\\', "/"));
-            }
+        } else if p.extension().and_then(|x| x.to_str()) == Some("json")
+            && let Ok(rel) = p.strip_prefix(root)
+        {
+            out.push(rel.to_string_lossy().replace('\\', "/"));
         }
     }
 }
@@ -897,10 +897,10 @@ fn collect_ids(v: &serde_json::Value) -> std::collections::BTreeSet<String> {
 fn collect_ids_into(v: &serde_json::Value, out: &mut std::collections::BTreeSet<String>) {
     match v {
         serde_json::Value::Object(m) => {
-            if let Some(serde_json::Value::String(id)) = m.get("id") {
-                if !id.is_empty() {
-                    out.insert(id.clone());
-                }
+            if let Some(serde_json::Value::String(id)) = m.get("id")
+                && !id.is_empty()
+            {
+                out.insert(id.clone());
             }
             for val in m.values() {
                 collect_ids_into(val, out);

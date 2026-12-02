@@ -411,15 +411,14 @@ pub fn badge_ok(b: &Badge, lib: &Library, state: &State, today: NaiveDate) -> bo
         "beit-din-mock" => cnt.get("beitdin").copied().unwrap_or(0) > 0,
         "all-lessons" => all_lessons_read(lib, state),
         _ => {
-            if b.section {
-                if let Some(sec_id) = b.id.strip_prefix("section-") {
-                    if let Some(sec) = lib.section(sec_id) {
-                        return sec.available
-                            && lib
-                                .section_stats(sec, Library::user_level(state), state)
-                                .complete;
-                    }
-                }
+            if b.section
+                && let Some(sec_id) = b.id.strip_prefix("section-")
+                && let Some(sec) = lib.section(sec_id)
+            {
+                return sec.available
+                    && lib
+                        .section_stats(sec, Library::user_level(state), state)
+                        .complete;
             }
             false
         }
@@ -644,9 +643,11 @@ mod tests {
         assert!(fresh.iter().any(|b| b.id == "first-lesson"));
         assert_eq!(s.badges["first-lesson"], "2026-11-22");
         // Already unlocked → not returned again.
-        assert!(!check_badges(&lib, &mut s, t)
-            .iter()
-            .any(|b| b.id == "first-lesson"));
+        assert!(
+            !check_badges(&lib, &mut s, t)
+                .iter()
+                .any(|b| b.id == "first-lesson")
+        );
         // first-test (80%) and perfect (100%).
         s.best.insert("osnovy".to_string(), 85.0);
         let fresh = check_badges(&lib, &mut s, t);

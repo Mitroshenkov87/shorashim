@@ -10,7 +10,7 @@
 //! All rules live in `crate::interview`; this screen owns only view state.
 
 use iced::widget::text::Shaping;
-use iced::widget::{button, column, container, row, space, text, Column, Row, Text};
+use iced::widget::{Column, Row, Text, button, column, container, row, space, text};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use crate::i18n::tr;
@@ -267,39 +267,42 @@ impl Screen {
                 if ok {
                     ctx.award(interview::XP_READY);
                 }
-                if self.mode == Mode::Rehearsal {
-                    if let Some(reh) = self.rehearsal.as_mut() {
-                        reh.ratings.push(rating);
-                    }
+                if self.mode == Mode::Rehearsal
+                    && let Some(reh) = self.rehearsal.as_mut()
+                {
+                    reh.ratings.push(rating);
                 }
                 ctx.save();
             }
             Msg::Speak => {
-                if self.mode == Mode::Rehearsal {
-                    if let Some(cur) = self.current_mut() {
-                        cur.oral = true;
-                    }
+                if self.mode == Mode::Rehearsal
+                    && let Some(cur) = self.current_mut()
+                {
+                    cur.oral = true;
                 }
             }
             Msg::CloseOral => {
-                if let Some(cur) = self.current_mut() {
-                    if cur.oral && !cur.oral_revealed {
-                        cur.oral = false;
-                    }
+                if let Some(cur) = self.current_mut()
+                    && cur.oral
+                    && !cur.oral_revealed
+                {
+                    cur.oral = false;
                 }
             }
             Msg::RevealOral => {
-                if let Some(cur) = self.current_mut() {
-                    if cur.oral {
-                        cur.oral_revealed = true;
-                    }
+                if let Some(cur) = self.current_mut()
+                    && cur.oral
+                {
+                    cur.oral_revealed = true;
                 }
             }
             Msg::Knew(knew) => {
-                if let Some(cur) = self.current_mut() {
-                    if cur.oral && cur.oral_revealed && cur.oral_knew.is_none() {
-                        cur.oral_knew = Some(knew);
-                    }
+                if let Some(cur) = self.current_mut()
+                    && cur.oral
+                    && cur.oral_revealed
+                    && cur.oral_knew.is_none()
+                {
+                    cur.oral_knew = Some(knew);
                 }
             }
             Msg::Next => match self.mode {
@@ -312,19 +315,20 @@ impl Screen {
                 Mode::Rehearsal => {
                     let day = ctx.today_key();
                     let mut finished = None;
-                    if let Some(reh) = self.rehearsal.as_mut() {
-                        if reh.cur.picked.is_some() && !reh.done {
-                            let i = reh.ratings.len();
-                            if let Some(id) = reh.ids.get(i) {
-                                reh.cur = Answering::new(id.clone(), ctx);
-                            } else {
-                                reh.done = true;
-                                finished = Some(Run {
-                                    day,
-                                    ids: reh.ids.clone(),
-                                    ratings: reh.ratings.clone(),
-                                });
-                            }
+                    if let Some(reh) = self.rehearsal.as_mut()
+                        && reh.cur.picked.is_some()
+                        && !reh.done
+                    {
+                        let i = reh.ratings.len();
+                        if let Some(id) = reh.ids.get(i) {
+                            reh.cur = Answering::new(id.clone(), ctx);
+                        } else {
+                            reh.done = true;
+                            finished = Some(Run {
+                                day,
+                                ids: reh.ids.clone(),
+                                ratings: reh.ratings.clone(),
+                            });
                         }
                     }
                     if let Some(run) = finished {

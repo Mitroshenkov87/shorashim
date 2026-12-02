@@ -69,7 +69,7 @@ pub fn weighted_sample<T: Clone>(
         .iter()
         .map(|it| {
             let w = weight_fn(it).max(0.01);
-            let k = rng.gen::<f64>().powf(1.0 / w);
+            let k = rng.gen_range(0.0_f64..1.0).powf(1.0 / w);
             (it.clone(), k)
         })
         .collect();
@@ -122,11 +122,7 @@ pub fn plural<'a>(n: i64, forms: &[&'a str; 3]) -> &'a str {
 /// English forms (one, other): `plural_l(5, &["день", "дня", "дней"], &["day", "days"])`.
 pub fn plural_l<'a>(n: i64, ru: &[&'a str; 3], en: &[&'a str; 2]) -> &'a str {
     if crate::i18n::is_en() {
-        if n.unsigned_abs() == 1 {
-            en[0]
-        } else {
-            en[1]
-        }
+        if n.unsigned_abs() == 1 { en[0] } else { en[1] }
     } else {
         plural(n, ru)
     }

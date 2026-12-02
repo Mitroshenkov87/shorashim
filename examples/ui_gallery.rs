@@ -4,8 +4,8 @@
 use shorashim::ui;
 
 use iced::widget::{
-    button, column, container, image, progress_bar, row, scrollable, space, stack, text,
-    text_input, Column, Row,
+    Column, Row, button, column, container, image, progress_bar, row, scrollable, space, stack,
+    text, text_input,
 };
 use iced::{Center, Element, Length, Task};
 

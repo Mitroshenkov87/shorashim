@@ -8,12 +8,12 @@ use std::sync::{Mutex, OnceLock};
 use iced::alignment::{Horizontal, Vertical};
 use iced::mouse;
 use iced::widget::canvas::{self, Canvas, Fill, Frame, LineDash, Path, Stroke, Text as CText};
-use iced::widget::{container, row, space, Column, Row};
+use iced::widget::{Column, Row, container, row, space};
 use iced::{Background, Border, Color, Element, Length, Point, Rectangle, Renderer, Theme};
 
 use crate::eretz::{
-    self, Coord, Extent, Place, ARMISTICE_1949_NORTH, ARMISTICE_1949_SOUTH, AZA, CANAAN, COVENANT,
-    CYPRUS, GULF_EILAT, GULF_SUEZ, JORDAN, KINNERET, LAND, NEIGHBOURS, PLACES, REGIONS, SALT_SEA,
+    self, ARMISTICE_1949_NORTH, ARMISTICE_1949_SOUTH, AZA, CANAAN, COVENANT, CYPRUS, Coord, Extent,
+    GULF_EILAT, GULF_SUEZ, JORDAN, KINNERET, LAND, NEIGHBOURS, PLACES, Place, REGIONS, SALT_SEA,
     TORAH_CAPTION, TORAH_LABELS, TRIBES,
 };
 use crate::i18n::tr;
@@ -446,7 +446,7 @@ struct MapView {
 
 #[derive(Debug, Clone)]
 struct MapState {
-    gen: u32,
+    view_gen: u32,
     /// Pan in projected units (added after projection, in pixels).
     pan: Point,
     zoom: f32,
@@ -456,7 +456,7 @@ struct MapState {
 impl Default for MapState {
     fn default() -> Self {
         Self {
-            gen: 0,
+            view_gen: 0,
             pan: Point::ORIGIN,
             zoom: 1.0,
             drag: None,
@@ -465,9 +465,9 @@ impl Default for MapState {
 }
 
 impl MapState {
-    fn sync(&mut self, gen: u32) {
-        if self.gen != gen {
-            self.gen = gen;
+    fn sync(&mut self, view_gen: u32) {
+        if self.view_gen != view_gen {
+            self.view_gen = view_gen;
             self.pan = Point::ORIGIN;
             self.zoom = 1.0;
             self.drag = None;

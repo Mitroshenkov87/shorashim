@@ -25,8 +25,7 @@ use crate::storage::State;
 /// Name of the mode (the settings switch, the banner).
 pub const TITLE: &str = "Открытый режим рецензента";
 /// The caption under the settings switch.
-pub const CAPTION: &str =
-    "Режим без ограничений: можно переходить в любые разделы и части приложения. Прогресс не засчитывается.";
+pub const CAPTION: &str = "Режим без ограничений: можно переходить в любые разделы и части приложения. Прогресс не засчитывается.";
 
 /// The central check every progression gate asks.
 pub fn active(state: &State) -> bool {

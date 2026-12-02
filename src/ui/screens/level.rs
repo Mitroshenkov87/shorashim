@@ -3,7 +3,7 @@
 //! own progress (src/tracks.rs): switching puts the current one aside and
 //! brings the chosen movement's progress back.
 
-use iced::widget::{button, column, container, row, space, Column};
+use iced::widget::{Column, button, column, container, row, space};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use crate::content;

@@ -1,7 +1,7 @@
 //! Sources page (PARITY §13): one card per section listing the books and
 //! sites its materials rely on.
 
-use iced::widget::{button, container, row, Column};
+use iced::widget::{Column, button, container, row};
 use iced::{Alignment, Element, Length};
 
 use crate::content::{self, Source};
@@ -99,9 +99,11 @@ fn source_row<'a>(src: &'a Source, p: theme::Palette) -> Element<'a, Msg> {
         .as_deref()
         .map(|u| u.starts_with("http://") || u.starts_with("https://"))
         .unwrap_or(false);
-    let mut title = row![txt(src.title.as_deref().unwrap_or(&src.id))
-        .size(theme::text::SMALL + 1.0)
-        .color(p.text)]
+    let mut title = row![
+        txt(src.title.as_deref().unwrap_or(&src.id))
+            .size(theme::text::SMALL + 1.0)
+            .color(p.text)
+    ]
     .spacing(6)
     .align_y(Alignment::Center);
     if is_link {

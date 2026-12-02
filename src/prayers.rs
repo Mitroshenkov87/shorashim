@@ -392,10 +392,11 @@ mod tests {
         for w in ["Сота 7:1", "Шма", "Амид", "Биркат а-мазон"] {
             assert!(lang.text.contains(w), "language note lacks {w}");
         }
-        assert!(b
-            .notes
-            .iter()
-            .any(|n| n.rabbi && n.title.contains("уточните у раввина")));
+        assert!(
+            b.notes
+                .iter()
+                .any(|n| n.rabbi && n.title.contains("уточните у раввина"))
+        );
     }
 
     #[test]

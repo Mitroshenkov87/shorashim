@@ -6,9 +6,9 @@ use std::io::{BufRead, Write};
 use std::path::PathBuf;
 
 use chrono::NaiveDate;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
-use super::{execute, headless_screenshot, Effect, Host};
+use super::{Effect, Host, execute, headless_screenshot};
 use crate::content::Library;
 use crate::game;
 use crate::storage;
@@ -147,12 +147,11 @@ impl Session {
             Some(Effect::Wait(ms)) => self.wait(ms),
             Some(Effect::Scroll(_)) | None => {}
         }
-        if let Some(expect) = req.get("expect") {
-            if reply["ok"] == json!(true) {
-                if let Err(e) = self.check(expect, &reply) {
-                    reply = json!({"ok": false, "error": e, "reply": reply});
-                }
-            }
+        if let Some(expect) = req.get("expect")
+            && reply["ok"] == json!(true)
+            && let Err(e) = self.check(expect, &reply)
+        {
+            reply = json!({"ok": false, "error": e, "reply": reply});
         }
         reply
     }
@@ -187,15 +186,15 @@ impl Session {
         };
         let screen = super::screen_name(&self.screen);
         let route = super::route_str(&self.route);
-        if let Some(s) = e.get("screen").and_then(Value::as_str) {
-            if s != screen {
-                return Err(format!("expected screen «{s}», got «{screen}»"));
-            }
+        if let Some(s) = e.get("screen").and_then(Value::as_str)
+            && s != screen
+        {
+            return Err(format!("expected screen «{s}», got «{screen}»"));
         }
-        if let Some(r) = e.get("route").and_then(Value::as_str) {
-            if !route.starts_with(r) {
-                return Err(format!("expected route starting «{r}», got «{route}»"));
-            }
+        if let Some(r) = e.get("route").and_then(Value::as_str)
+            && !route.starts_with(r)
+        {
+            return Err(format!("expected route starting «{r}», got «{route}»"));
         }
         let wants_text = e.get("text").and_then(Value::as_str);
         let wants_control = e.get("control").and_then(Value::as_str);
@@ -221,13 +220,13 @@ impl Session {
                 }
             }
         }
-        if let Some(min) = e.get("min_xp").and_then(Value::as_i64) {
-            if self.ctx.state.xp_total < min {
-                return Err(format!(
-                    "expected xp_total ≥ {min}, got {}",
-                    self.ctx.state.xp_total
-                ));
-            }
+        if let Some(min) = e.get("min_xp").and_then(Value::as_i64)
+            && self.ctx.state.xp_total < min
+        {
+            return Err(format!(
+                "expected xp_total ≥ {min}, got {}",
+                self.ctx.state.xp_total
+            ));
         }
         if let Some(obj) = e.get("reply").and_then(Value::as_object) {
             for (k, v) in obj {

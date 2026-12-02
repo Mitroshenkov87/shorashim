@@ -981,9 +981,11 @@ mod tests {
         assert_eq!(state.counters.get(TOP_KEY), Some(&1));
         assert_eq!(state.exam_history.last().unwrap().len(), 15);
         // The «15 ступеней» badge (id «millionaire») is earned.
-        assert!(game::badge_list(&lib)
-            .iter()
-            .any(|b| b.id == "millionaire" && game::badge_ok(b, &lib, &state, day())));
+        assert!(
+            game::badge_list(&lib)
+                .iter()
+                .any(|b| b.id == "millionaire" && game::badge_ok(b, &lib, &state, day()))
+        );
     }
 
     #[test]

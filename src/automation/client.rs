@@ -5,7 +5,7 @@ use std::net::TcpStream;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use super::server::CONTROL_FILE;
 
@@ -119,14 +119,12 @@ pub fn launch(file: &std::path::Path, args: &[String]) -> Result<Value, String> 
     while t0.elapsed() < Duration::from_secs(30) {
         std::thread::sleep(Duration::from_millis(200));
         let now = std::fs::read_to_string(file).ok();
-        if now.is_some() && now != old {
-            if let Ok(mut c) = Client::connect(file) {
-                if let Ok(v) = c.call(&json!({"cmd": "state", "texts": false})) {
-                    return Ok(
-                        json!({"ok": true, "pid": pid, "screen": v["screen"], "route": v["route"]}),
-                    );
-                }
-            }
+        if now.is_some()
+            && now != old
+            && let Ok(mut c) = Client::connect(file)
+            && let Ok(v) = c.call(&json!({"cmd": "state", "texts": false}))
+        {
+            return Ok(json!({"ok": true, "pid": pid, "screen": v["screen"], "route": v["route"]}));
         }
     }
     Err("the app did not open its control channel within 30 s".into())

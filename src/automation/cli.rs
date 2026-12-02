@@ -4,7 +4,7 @@
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use super::client::{self, Client};
 use super::session::{Options, Session};
@@ -200,26 +200,27 @@ fn validate_content(args: &[String]) -> i32 {
             }
         }
     }
-    if only.is_none() && !failed {
-        if let Some(root) = root_used {
-            match cs::check_parity(&root) {
-                cs::ParityResult::Ok => println!("OK parity {} ru ↔ en", root.display()),
-                cs::ParityResult::Skipped { missing } => {
+    if only.is_none()
+        && !failed
+        && let Some(root) = root_used
+    {
+        match cs::check_parity(&root) {
+            cs::ParityResult::Ok => println!("OK parity {} ru ↔ en", root.display()),
+            cs::ParityResult::Skipped { missing } => {
+                eprintln!(
+                    "{}",
+                    crate::trf!("ОШИБКА нет {}", "ERROR missing {}", missing.display())
+                );
+                failed = true;
+            }
+            cs::ParityResult::Failed(issues) => {
+                for i in &issues {
                     eprintln!(
                         "{}",
-                        crate::trf!("ОШИБКА нет {}", "ERROR missing {}", missing.display())
+                        crate::trf!("ОШИБКА {}: {}", "ERROR {}: {}", i.file, i.reason)
                     );
-                    failed = true;
                 }
-                cs::ParityResult::Failed(issues) => {
-                    for i in &issues {
-                        eprintln!(
-                            "{}",
-                            crate::trf!("ОШИБКА {}: {}", "ERROR {}: {}", i.file, i.reason)
-                        );
-                    }
-                    failed = true;
-                }
+                failed = true;
             }
         }
     }
@@ -240,11 +241,11 @@ fn validate_parity(args: &[String]) -> i32 {
     };
     match cs::check_parity(&root) {
         cs::ParityResult::Ok => {
-            if let Some(dir) = cs::lang_dir(&root, "en") {
-                if let Err(e) = cs::load_dir(&dir, "en") {
-                    eprintln!("{}", crate::trf!("ОШИБКА {e}", "ERROR {e}"));
-                    return 1;
-                }
+            if let Some(dir) = cs::lang_dir(&root, "en")
+                && let Err(e) = cs::load_dir(&dir, "en")
+            {
+                eprintln!("{}", crate::trf!("ОШИБКА {e}", "ERROR {e}"));
+                return 1;
             }
             println!("OK parity {} ru ↔ en", root.display());
             0
