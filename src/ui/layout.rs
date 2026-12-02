@@ -94,13 +94,21 @@ pub fn reading_width() -> f32 {
     f32::from_bits(READING_WIDTH.load(std::sync::atomic::Ordering::Relaxed))
 }
 
-/// Reading widths below this stack side-by-side cards into one column
-/// (phones; see [`crate::ui::widgets::cards_row`]).
-pub const NARROW: f32 = 520.0;
+/// Set at the start of each frame: whether this frame uses the phone layout.
+/// Card rows ([`crate::ui::widgets::cards_row`]) stack only then. A desktop
+/// window with the sidebar still showing (around 850 px, reading column
+/// under 520 px) keeps its side-by-side cards.
+static COMPACT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// Whether the current frame's reading column is phone-narrow.
+/// Record whether this frame is the phone layout. Call before building
+/// the page, so [`narrow`] is right when screens run.
+pub fn set_compact(on: bool) {
+    COMPACT.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether this frame is the phone layout (window under [`COMPACT_BELOW`]).
 pub fn narrow() -> bool {
-    reading_width() < NARROW
+    COMPACT.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 /// Full content column width (reading width plus padding).
@@ -176,6 +184,15 @@ mod tests {
         assert!(is_compact(599.0));
         // The desktop window's minimum width is 720.
         assert!(!is_compact(720.0));
+    }
+
+    #[test]
+    fn cards_stack_only_in_the_phone_layout() {
+        set_compact(false);
+        assert!(!narrow());
+        set_compact(true);
+        assert!(narrow());
+        set_compact(false);
     }
 
     #[test]

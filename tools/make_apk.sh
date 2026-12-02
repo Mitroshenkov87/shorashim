@@ -2,7 +2,8 @@
 # Builds the Android test APK: optimised code, signed with the local debug
 # key (~/.android/debug.keystore). Not a store release.
 #   tools/make_apk.sh [aarch64-linux-android|x86_64-linux-android] [outdir]
-# Needs: ANDROID_HOME (SDK with build-tools and platform 34), ANDROID_NDK_ROOT,
+# Needs: ANDROID_HOME (SDK with build-tools 36, platform 36), ANDROID_NDK_ROOT
+# (NDK 29),
 # a Rust toolchain with the Android target, and `cargo install cargo-apk`.
 set -euo pipefail
 target="${1:-aarch64-linux-android}"
@@ -29,6 +30,17 @@ find "$stage" -name '*.md' -delete
 mv "$stage/files.txt.tmp" "$stage/files.txt"
 
 cd "$repo/android"
+# 16 KB ELF page size: required of new apps that target Android 15+.
+flag="-C link-arg=-Wl,-z,max-page-size=16384"
+case "$target" in
+  aarch64-linux-android)
+    export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="${CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS:-} $flag"
+    ;;
+  x86_64-linux-android)
+    export CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS="${CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS:-} $flag"
+    ;;
+esac
+export RUSTFLAGS="${RUSTFLAGS:-} $flag"
 cargo apk build --target "$target" --lib
 apk="${CARGO_TARGET_DIR:-$repo/android/target}/debug/apk/shorashim.apk"
 if [ -n "$outdir" ]; then

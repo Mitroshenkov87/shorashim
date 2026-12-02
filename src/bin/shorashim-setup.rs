@@ -9,7 +9,9 @@
 //! --install`: copies everything to `%LOCALAPPDATA%\Programs\Shorashim`,
 //! shortcuts, «Приложения и возможности») and starts the installed app.
 //!
-//! `--quiet` skips the question, `--no-launch` only installs.
+//! `--quiet` / `/S` skips the question and does not start the app
+//! (a silent install must not auto-launch). `--no-launch` only installs,
+//! also after a confirmed interactive run.
 //!
 //! Because the payload is just appended, a content fix only repacks the
 //! setup (seconds); nothing is compiled.
@@ -119,15 +121,56 @@ fn main() {
     }
     match run() {
         Ok(Some(exe)) => {
-            // `--no-launch`: install only (CI checks the setup this way).
-            if !std::env::args().any(|a| a == "--no-launch") {
+            // Silent (`--quiet` / `/S`) and `--no-launch` only install.
+            if should_launch(std::env::args()) {
                 let _ = std::process::Command::new(exe).spawn();
             }
         }
         Ok(None) => {}
         Err(e) => {
-            message(rfd::MessageLevel::Error, &e);
+            // A silent install must stay silent: print the error, no dialog.
+            let quiet = std::env::args().any(|a| a == "--quiet" || a == "/S");
+            if quiet {
+                eprintln!("{e}");
+            } else {
+                message(rfd::MessageLevel::Error, &e);
+            }
             std::process::exit(1);
         }
+    }
+}
+
+/// Start the installed app only after an interactive install.
+fn should_launch(args: impl IntoIterator<Item = impl AsRef<str>>) -> bool {
+    let mut quiet = false;
+    let mut no_launch = false;
+    for a in args {
+        match a.as_ref() {
+            "--quiet" | "/S" => quiet = true,
+            "--no-launch" => no_launch = true,
+            _ => {}
+        }
+    }
+    !quiet && !no_launch
+}
+
+#[cfg(test)]
+mod tests {
+    use super::should_launch;
+
+    #[test]
+    fn interactive_install_starts_the_app() {
+        assert!(should_launch(["Shorashim-Setup.exe"]));
+    }
+
+    #[test]
+    fn silent_install_does_not_start_the_app() {
+        assert!(!should_launch(["Shorashim-Setup.exe", "--quiet"]));
+        assert!(!should_launch(["Shorashim-Setup.exe", "/S"]));
+    }
+
+    #[test]
+    fn no_launch_flag_skips_the_start() {
+        assert!(!should_launch(["Shorashim-Setup.exe", "--no-launch"]));
     }
 }

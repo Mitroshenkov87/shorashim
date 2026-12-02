@@ -1334,18 +1334,28 @@ fn path_item<'a>(
             .color(muted_color)]
             .spacing(10)
             .align_y(Alignment::Center);
+            // On a phone the status line and the pill do not fit one row:
+            // the pill was clipped. Keep them on one row on the desktop.
             if is_cur {
                 let started = s.read > 0 || s.best.is_some();
-                status = status.push(widgets::pill(
+                let pill = widgets::pill(
                     if started {
                         tr("Продолжить")
                     } else {
                         tr("Начать")
                     },
                     widgets::Pill::Cta,
-                ));
+                );
+                if crate::ui::layout::narrow() {
+                    text_col = text_col.push(status);
+                    text_col = text_col.push(pill);
+                } else {
+                    status = status.push(pill);
+                    text_col = text_col.push(status);
+                }
+            } else {
+                text_col = text_col.push(status);
             }
-            text_col = text_col.push(status);
         }
     }
 

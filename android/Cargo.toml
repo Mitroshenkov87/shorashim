@@ -54,8 +54,12 @@ resources = "res"
 build_targets = ["aarch64-linux-android"]
 
 [package.metadata.android.sdk]
+# min 26 (Android 8.0, 2017): covers essentially every phone still in use.
+# Raising it would drop some older devices without gaining APIs we need.
+# Undo: leave min_sdk_version at 26 (this is the choice, not a change).
 min_sdk_version = 26
-target_sdk_version = 34
+# Android 16 (API 36). compileSdk is the same platform cargo-apk passes to aapt.
+target_sdk_version = 36
 
 [package.metadata.android.application]
 label = "@string/app_name"
