@@ -2,7 +2,7 @@
 //! Day keys are local dates formatted "YYYY-MM-DD" exactly like the PWA.
 
 use chrono::NaiveDate;
-use rand::Rng;
+use rand::{Rng, RngExt};
 
 /// Debug / screenshot hook `SHORASHIM_<name>`; the pre-rename
 /// `GIYUR_<name>` spelling is still read so old scripts keep working.
@@ -52,7 +52,7 @@ pub fn fmt_date(d: NaiveDate) -> String {
 pub fn shuffle<T: Clone>(items: &[T], rng: &mut impl Rng) -> Vec<T> {
     let mut a = items.to_vec();
     for i in (1..a.len()).rev() {
-        let j = rng.gen_range(0..=i);
+        let j = rng.random_range(0..=i);
         a.swap(i, j);
     }
     a
@@ -69,7 +69,7 @@ pub fn weighted_sample<T: Clone>(
         .iter()
         .map(|it| {
             let w = weight_fn(it).max(0.01);
-            let k = rng.gen_range(0.0_f64..1.0).powf(1.0 / w);
+            let k = rng.random_range(0.0_f64..1.0).powf(1.0 / w);
             (it.clone(), k)
         })
         .collect();

@@ -801,7 +801,7 @@ mod tests {
         let mut state = State::default();
         let sec = lib.section("shabbat").unwrap();
         let ids = self_check_ids(&lib, sec, "shabbat-2", &state);
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let session = exam::build(
             &lib,
             &state,

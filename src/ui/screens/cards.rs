@@ -103,7 +103,7 @@ impl Screen {
             _ => Deck::Review,
         };
         let user = content::Library::user_level(&ctx.state);
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
         let mut s = Screen {
             title: String::new(),

@@ -12,7 +12,7 @@
 //! walking away, and finishing (best score, history, XP).
 
 use chrono::NaiveDate;
-use rand::Rng;
+use rand::{Rng, RngExt};
 
 use crate::content::{Difficulty, Library, Question, SectionMeta};
 use crate::exam::{self, CheckResult};
@@ -542,7 +542,7 @@ pub fn help(lib: &Library, step: &Step, line: Lifeline, rng: &mut impl Rng) -> H
                 return Help::Fifty(Vec::new());
             }
             // Leave the right one and one random wrong option.
-            let keep = wrong[rng.gen_range(0..wrong.len())];
+            let keep = wrong[rng.random_range(0..wrong.len())];
             Help::Fifty(wrong.into_iter().filter(|&i| i != keep).collect())
         }
         Lifeline::Lesson => {
