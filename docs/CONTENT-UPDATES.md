@@ -125,7 +125,7 @@ python tools/make_setup.py --stub target/release/shorashim-setup.exe \
 Publishing a release is a separate, explicit step. Neither tool uploads
 anything.
 
-Setup options: `--quiet` (no question), `--no-launch` (install only).
+Setup options: `--quiet` / `/S` (no question and the app is not started), `--no-launch` (install only, also after a confirmed run).
 
 ## If a file is broken on a user's computer
 

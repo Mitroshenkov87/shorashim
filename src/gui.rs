@@ -564,8 +564,10 @@ impl App {
     /// The main grid for a window `width` (see `layout::compute`).
     fn grid(&self, width: f32, want_aside: bool, p: theme::Palette) -> Element<'_, Message> {
         if layout::is_compact(width) {
+            layout::set_compact(true);
             return self.compact_grid(width, p);
         }
+        layout::set_compact(false);
         let g = layout::compute(width, want_aside);
         let hairline = move || {
             container(iced::widget::space())
@@ -621,6 +623,7 @@ impl App {
     /// top bar with the menu button, the page full width, and the sidebar
     /// as a drawer over the page while the menu is open.
     fn compact_grid(&self, width: f32, p: theme::Palette) -> Element<'_, Message> {
+        layout::set_compact(true);
         layout::set_reading_width(width - 2.0 * layout::COMPACT_PAD);
         let page = layout::compact_page(self.screen.view(&self.ctx).map(Message::Screen), width);
         let scroll = scrollable(page)
@@ -771,7 +774,9 @@ impl App {
             // A Shrink-height scrollable was centred but never scrolled:
             // its viewport grew with the content and overflowed the window.
             iced::widget::responsive(move |size| {
-                let pad = if layout::is_compact(size.width) {
+                let compact = layout::is_compact(size.width);
+                layout::set_compact(compact);
+                let pad = if compact {
                     layout::COMPACT_PAD
                 } else {
                     layout::CONTENT_PAD

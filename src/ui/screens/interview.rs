@@ -1124,15 +1124,18 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
             Rating::NotYet => (tr("Неверно"), p.bad),
             Rating::Partly => (tr("Частично"), p.gold2),
         };
-        let mut line = row![
-            container(widgets::pill(label, widgets::Pill::Tint(color))).width(Length::Fixed(140.0)),
-            txt(q.question.as_str())
-                .size(theme::text::BODY)
-                .color(p.text)
-                .width(Length::Fill),
-        ]
-        .spacing(10)
-        .align_y(Alignment::Center);
+        let pill = container(widgets::pill(label, widgets::Pill::Tint(color))).width(
+            if crate::ui::layout::narrow() {
+                Length::Shrink
+            } else {
+                Length::Fixed(140.0)
+            },
+        );
+        let question = txt(q.question.as_str())
+            .size(theme::text::BODY)
+            .color(p.text)
+            .width(Length::Fill);
+        let mut line = row![pill, question].spacing(10).align_y(Alignment::Center);
         if *rating != Rating::Ready {
             line = line.push(widgets::btn(
                 tr("Отработать"),
@@ -1141,7 +1144,9 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
                 Some(Msg::PracticeOne(id.clone())),
             ));
         }
-        col = col.push(line);
+        // On a phone the fixed 140 px pill left almost no room for the
+        // question: wrap the row so the button can sit on the next line.
+        col = col.push(line.wrap().vertical_spacing(6));
     }
     col = col.push(
         row![

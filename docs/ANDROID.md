@@ -9,9 +9,10 @@ and the desktop GUI starts unchanged.
 
 Requirements:
 
-- Android SDK with platform 34 and build-tools 34.0.0 (`ANDROID_HOME` set),
-- Android NDK 27 (`ANDROID_NDK_ROOT` set, e.g.
-  `$ANDROID_HOME/ndk/27.3.13750724`),
+- Android SDK with platform 36 (Android 16) and build-tools 36.1.0
+  (`ANDROID_HOME` set),
+- Android NDK 29 (`ANDROID_NDK_ROOT` set, e.g.
+  `$ANDROID_HOME/ndk/29.0.14206865`),
 - a Rust toolchain with the `aarch64-linux-android` target
   (`rustup target add aarch64-linux-android`),
 - `cargo-apk` (`cargo install cargo-apk --locked`),
@@ -27,8 +28,10 @@ The script stages the course files and music as APK assets and runs
 `cargo apk build`; the finished APK is copied to `apk-out/`. Use
 `x86_64-linux-android` instead of the first argument for an emulator.
 
-The result is a test build signed with the local debug key. It is not a
-store release and must not be uploaded to an app store. The `android` CI
+The app targets Android 16 (API 36) and runs from Android 8.0 (API 26)
+upwards, so older phones are not dropped. The result is a test build
+signed with the local debug key. It is not a store release and must not
+be uploaded to an app store. The `android` CI
 job builds the same APK and uploads it as the `shorashim-android-test-apk`
 artifact.
 

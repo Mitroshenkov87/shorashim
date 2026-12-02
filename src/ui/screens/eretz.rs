@@ -239,6 +239,84 @@ impl Screen {
     }
 }
 
+/// Draw a map label, nudging it up or down (in pixels) when it would
+/// cover a label already placed in this pass. Overlap of names on a
+/// phone-sized or zoomed-out map is avoided without changing geography.
+struct LabelStyle {
+    color: Color,
+    size: f32,
+    font: iced::Font,
+    align_y: Vertical,
+}
+
+fn fill_label(
+    frame: &mut canvas::Frame,
+    occupied: &mut Vec<Rectangle>,
+    position: Point,
+    content: String,
+    style: LabelStyle,
+) {
+    let LabelStyle {
+        color,
+        size,
+        font,
+        align_y,
+    } = style;
+
+    let w = (content.chars().count() as f32 * size * 0.62).max(size);
+    let h = size + 6.0;
+    // The box around the text, given how the text is anchored at `p`.
+    let box_at = |p: Point| -> Rectangle {
+        let y = match align_y {
+            Vertical::Top => p.y,
+            Vertical::Bottom => p.y - h,
+            _ => p.y - h / 2.0,
+        };
+        Rectangle {
+            x: p.x - w / 2.0,
+            y,
+            width: w,
+            height: h,
+        }
+    };
+    let mut pos = position;
+    if occupied
+        .iter()
+        .any(|o| box_at(pos).intersection(o).is_some())
+    {
+        for step in 1..8 {
+            let d = step as f32 * h;
+            let up = Point::new(position.x, position.y - d);
+            if occupied
+                .iter()
+                .all(|o| box_at(up).intersection(o).is_none())
+            {
+                pos = up;
+                break;
+            }
+            let down = Point::new(position.x, position.y + d);
+            if occupied
+                .iter()
+                .all(|o| box_at(down).intersection(o).is_none())
+            {
+                pos = down;
+                break;
+            }
+        }
+    }
+    occupied.push(box_at(pos));
+    frame.fill_text(CText {
+        content,
+        position: pos,
+        color,
+        size: size.into(),
+        font,
+        align_x: Horizontal::Center.into(),
+        align_y,
+        ..CText::default()
+    });
+}
+
 fn layer_btn(label: &'static str, on: bool, msg: Msg) -> Element<'static, Msg> {
     widgets::choice(label, on, true, msg)
 }
@@ -479,6 +557,32 @@ impl canvas::Program<Msg> for MapView {
         if self.mini {
             return None;
         }
+        // A finger works like the mouse: drag to pan, tap a city for its
+        // card. (The canvas only saw Mouse events, so the map was inert
+        // on a phone.)
+        let touch_event;
+        let (event, cursor) = match event {
+            canvas::Event::Touch(iced::touch::Event::FingerPressed { position, .. }) => {
+                touch_event =
+                    canvas::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left));
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            canvas::Event::Touch(iced::touch::Event::FingerMoved { position, .. }) => {
+                touch_event = canvas::Event::Mouse(mouse::Event::CursorMoved {
+                    position: *position,
+                });
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            canvas::Event::Touch(
+                iced::touch::Event::FingerLifted { position, .. }
+                | iced::touch::Event::FingerLost { position, .. },
+            ) => {
+                touch_event =
+                    canvas::Event::Mouse(mouse::Event::ButtonReleased(mouse::Button::Left));
+                (&touch_event, mouse::Cursor::Available(*position))
+            }
+            _ => (event, cursor),
+        };
         match event {
             canvas::Event::Mouse(mouse::Event::WheelScrolled { delta })
                 if cursor.is_over(bounds) =>
@@ -697,6 +801,7 @@ impl canvas::Program<Msg> for MapView {
 
         if !self.mini {
             let label_col = p.text;
+            let mut occupied: Vec<Rectangle> = Vec::new();
             for region in REGIONS {
                 if self.tribes {
                     continue;
@@ -708,16 +813,18 @@ impl canvas::Program<Msg> for MapView {
                 if !local.contains(pt) {
                     continue;
                 }
-                frame.fill_text(CText {
-                    content: tr(region.name).to_string(),
-                    position: pt,
-                    color: label_col,
-                    size: if self.torah { 11.0 } else { 13.0 }.into(),
-                    font: SANS_BOLD,
-                    align_x: Horizontal::Center.into(),
-                    align_y: Vertical::Center,
-                    ..CText::default()
-                });
+                fill_label(
+                    &mut frame,
+                    &mut occupied,
+                    pt,
+                    tr(region.name).to_string(),
+                    LabelStyle {
+                        color: label_col,
+                        size: if self.torah { 11.0 } else { 13.0 },
+                        font: SANS_BOLD,
+                        align_y: Vertical::Center,
+                    },
+                );
             }
             if self.torah && !self.tribes {
                 for lab in TORAH_LABELS {
@@ -725,16 +832,18 @@ impl canvas::Program<Msg> for MapView {
                     if !local.contains(pt) {
                         continue;
                     }
-                    frame.fill_text(CText {
-                        content: tr(lab.name).to_string(),
-                        position: pt,
-                        color: p.gold2,
-                        size: 11.0.into(),
-                        font: SANS_BOLD,
-                        align_x: Horizontal::Center.into(),
-                        align_y: Vertical::Center,
-                        ..CText::default()
-                    });
+                    fill_label(
+                        &mut frame,
+                        &mut occupied,
+                        pt,
+                        tr(lab.name).to_string(),
+                        LabelStyle {
+                            color: p.gold2,
+                            size: 11.0,
+                            font: SANS_BOLD,
+                            align_y: Vertical::Center,
+                        },
+                    );
                 }
             }
             if self.tribes {
@@ -744,16 +853,18 @@ impl canvas::Program<Msg> for MapView {
                     if !local.contains(xy) {
                         continue;
                     }
-                    frame.fill_text(CText {
-                        content: tr(tribe.name).to_string(),
-                        position: xy,
-                        color: p.gold2,
-                        size: 11.5.into(),
-                        font: SANS_BOLD,
-                        align_x: Horizontal::Center.into(),
-                        align_y: Vertical::Center,
-                        ..CText::default()
-                    });
+                    fill_label(
+                        &mut frame,
+                        &mut occupied,
+                        xy,
+                        tr(tribe.name).to_string(),
+                        LabelStyle {
+                            color: p.gold2,
+                            size: 11.5,
+                            font: SANS_BOLD,
+                            align_y: Vertical::Center,
+                        },
+                    );
                 }
             }
 
@@ -798,20 +909,22 @@ impl canvas::Program<Msg> for MapView {
                     } else {
                         Point::new(lp.x, lp.y - r - 3.0)
                     };
-                    frame.fill_text(CText {
-                        content: tr(place.name).to_string(),
-                        position: name_pos,
-                        color: if on { p.gold2 } else { p.text },
-                        size: if place.capital { 12.0 } else { 10.5 }.into(),
-                        font: if place.capital { SANS_BOLD } else { SANS },
-                        align_x: Horizontal::Center.into(),
-                        align_y: if place.dy < 0.0 {
-                            Vertical::Top
-                        } else {
-                            Vertical::Bottom
+                    fill_label(
+                        &mut frame,
+                        &mut occupied,
+                        name_pos,
+                        tr(place.name).to_string(),
+                        LabelStyle {
+                            color: if on { p.gold2 } else { p.text },
+                            size: if place.capital { 12.0 } else { 10.5 },
+                            font: if place.capital { SANS_BOLD } else { SANS },
+                            align_y: if place.dy < 0.0 {
+                                Vertical::Top
+                            } else {
+                                Vertical::Bottom
+                            },
                         },
-                        ..CText::default()
-                    });
+                    );
                 }
             }
         }
