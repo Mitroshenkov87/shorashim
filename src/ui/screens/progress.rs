@@ -9,8 +9,8 @@ use iced::alignment::{Horizontal, Vertical};
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
 use iced::widget::text::{IntoFragment, Shaping};
 use iced::widget::{
-    button, column, container, image, progress_bar, row, space, stack, text, tooltip, Column, Row,
-    Text,
+    Column, Row, Text, button, column, container, image, progress_bar, row, space, stack, text,
+    tooltip,
 };
 use iced::{
     Alignment, Background, Border, Color, Element, Length, Point, Rectangle, Renderer, Shadow,
@@ -686,12 +686,11 @@ impl Screen {
             }
         }
         for (id, q) in &state.questions {
-            if let Some((question, _)) = lib.question(id) {
-                if let Some(lid) = question.common().lesson_id.clone() {
-                    if lib.lesson(&lid).is_some() {
-                        add(&lid, q.n, q.miss);
-                    }
-                }
+            if let Some((question, _)) = lib.question(id)
+                && let Some(lid) = question.common().lesson_id.clone()
+                && lib.lesson(&lid).is_some()
+            {
+                add(&lid, q.n, q.miss);
             }
         }
         let mut weak: Vec<WeakItem> = agg

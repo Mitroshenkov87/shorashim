@@ -4,22 +4,22 @@
 use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 
-use windows::core::{Interface, HSTRING, PCWSTR};
 use windows::Win32::Foundation::ERROR_SUCCESS;
 use windows::Win32::System::Com::{
-    CoCreateInstance, CoInitializeEx, CoUninitialize, IPersistFile, CLSCTX_INPROC_SERVER,
-    COINIT_APARTMENTTHREADED,
+    CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+    CoUninitialize, IPersistFile,
 };
 use windows::Win32::System::Registry::{
-    RegCloseKey, RegCreateKeyExW, RegDeleteTreeW, RegGetValueW, RegSetValueExW, HKEY,
-    HKEY_CURRENT_USER, KEY_WRITE, REG_DWORD, REG_OPTION_NON_VOLATILE, REG_SZ, RRF_RT_REG_SZ,
+    HKEY, HKEY_CURRENT_USER, KEY_WRITE, REG_DWORD, REG_OPTION_NON_VOLATILE, REG_SZ, RRF_RT_REG_SZ,
+    RegCloseKey, RegCreateKeyExW, RegDeleteTreeW, RegGetValueW, RegSetValueExW,
 };
 use windows::Win32::UI::Shell::{IShellLinkW, ShellLink};
+use windows::core::{HSTRING, Interface, PCWSTR};
 
 use super::{
-    current_version, install_dir_in, is_inside, os_display_name, os_link_name, os_tagline,
-    uninstall_values, Installed, Options, RegValue, Status, Support, Uninstalled, EXE_NAME,
-    LINK_NAMES, UNINSTALL_KEY,
+    EXE_NAME, Installed, LINK_NAMES, Options, RegValue, Status, Support, UNINSTALL_KEY,
+    Uninstalled, current_version, install_dir_in, is_inside, os_display_name, os_link_name,
+    os_tagline, uninstall_values,
 };
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -151,10 +151,10 @@ pub fn install(opts: Options) -> Result<PathBuf, String> {
     if let Some(l) = start_menu_link() {
         links.push(l);
     }
-    if opts.desktop_shortcut {
-        if let Some(l) = desktop_link() {
-            links.push(l);
-        }
+    if opts.desktop_shortcut
+        && let Some(l) = desktop_link()
+    {
+        links.push(l);
     }
     // Drop the leftover shortcut of the other language (and a desktop
     // shortcut the user turned off).
@@ -327,10 +327,10 @@ fn schedule_removal(dir: &Path) -> Result<(), String> {
 }
 
 pub fn cleanup_after_update() {
-    if let Ok(me) = std::env::current_exe() {
-        if let Some(dir) = me.parent() {
-            let _ = std::fs::remove_file(dir.join(format!("{EXE_NAME}.old")));
-        }
+    if let Ok(me) = std::env::current_exe()
+        && let Some(dir) = me.parent()
+    {
+        let _ = std::fs::remove_file(dir.join(format!("{EXE_NAME}.old")));
     }
 }
 

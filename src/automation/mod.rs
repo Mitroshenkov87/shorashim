@@ -28,7 +28,7 @@ use std::path::PathBuf;
 
 use iced::widget::{container, scrollable, stack};
 use iced::{Element, Length, Size};
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::i18n::tr;
 use crate::storage;
@@ -131,20 +131,56 @@ pub fn nav_items() -> Vec<Value> {
 /// Command list for `help` and the MCP tool catalogue.
 pub const COMMANDS: &[(&str, &str)] = &[
     ("help", "This list."),
-    ("screens", "Routes, sidebar items, sections and lessons you can navigate to."),
-    ("state", "Current screen: route, visible texts, clickable controls (stable ids), inputs, progress, settings, toasts. Args: texts (bool, default true)."),
-    ("navigate", "Go to a route: to = \"map\" | \"calendar[:today|month|settings|YYYY-MM-DD]\" | \"section:<id>\" | \"lesson:<id>\" | \"cards:<lessonId>\" | \"deck:<sectionId>\" | \"cards:review\" | \"exam[:<sectionId>]\" | \"examrun:section:<id>[:n]\" | \"examrun:general[:n]\" | \"examrun:beitdin[:n]\" | \"timed\" | \"timedrun\" | \"progress\" | \"settings\" | \"sources\" | \"interview[:practice|rehearsal]\" | \"prayers[:<prayerId>]\" | \"level\" | \"welcome\", or a sidebar label, current or old («Уроки» / «Карта», «Карточки» / «Повторение», «Викторина» / «Экзамен», «Успехи» / «Прогресс», «Календарь», «Молитвы», «Тесты», «Настройки», «Источники»)."),
+    (
+        "screens",
+        "Routes, sidebar items, sections and lessons you can navigate to.",
+    ),
+    (
+        "state",
+        "Current screen: route, visible texts, clickable controls (stable ids), inputs, progress, settings, toasts. Args: texts (bool, default true).",
+    ),
+    (
+        "navigate",
+        "Go to a route: to = \"map\" | \"calendar[:today|month|settings|YYYY-MM-DD]\" | \"section:<id>\" | \"lesson:<id>\" | \"cards:<lessonId>\" | \"deck:<sectionId>\" | \"cards:review\" | \"exam[:<sectionId>]\" | \"examrun:section:<id>[:n]\" | \"examrun:general[:n]\" | \"examrun:beitdin[:n]\" | \"timed\" | \"timedrun\" | \"progress\" | \"settings\" | \"sources\" | \"interview[:practice|rehearsal]\" | \"prayers[:<prayerId>]\" | \"level\" | \"welcome\", or a sidebar label, current or old («Уроки» / «Карта», «Карточки» / «Повторение», «Викторина» / «Экзамен», «Успехи» / «Прогресс», «Календарь», «Молитвы», «Тесты», «Настройки», «Источники»).",
+    ),
     ("back", "«Назад»: previous screen."),
-    ("reload_content", "Read the course files in content/<lang>/ again (after editing a card) and reopen the current screen. On an error the content in use stays and the reply names the file and line."),
-    ("press", "Press a control from `state`: id (exact), or label (exact, case-insensitive), or contains (substring); nth picks among several matches (0-based). Links, file dialogs and the installer (OpenUrl, Export, ImportPick, Install, AskUninstall) need allow_external=true and work only in the windowed app."),
-    ("answer", "Answer the current question: choice (0-based, in the order shown), tf (true/false), text (typed answer, submitted), knew (flashcard: flips if needed, then grades), self_grade (0..1, open answers or interview: ≥0.75 picks the right option, else a wrong one), auto=true (any answer, for smoke tests); next=true then presses «Далее»."),
-    ("type", "Type into an input field: text, input (index from `state`, default 0), append (keep current text), submit (press Enter)."),
-    ("select", "Pick from a drop-down listed under `choices` in `state`: choice (index) or target (shown text, substring; nth for several), option (option text, exact or substring)."),
-    ("reviewer", "«Открытый режим рецензента»: on=true|false switches it (like the settings switch; persist=false: for this run only, like --reviewer). Without on, reports it. The reply has `progress` = the real progress, which the mode never changes."),
-    ("set", "Change a setting: key = theme (dark|leather; parchment = old name of leather) | font_step (0..3) | translit | unlock_all | reviewer_mode | timed_sound | timed_auto (bool) | timed_seconds (20|30) | daily_goal (10|20|30|50) | lang (ru|en), value."),
-    ("screenshot", "Save a WebP screenshot: path (.webp). Windowed: the real window. Headless: the page; full_page=true for the whole page, width/height optional."),
+    (
+        "reload_content",
+        "Read the course files in content/<lang>/ again (after editing a card) and reopen the current screen. On an error the content in use stays and the reply names the file and line.",
+    ),
+    (
+        "press",
+        "Press a control from `state`: id (exact), or label (exact, case-insensitive), or contains (substring); nth picks among several matches (0-based). Links, file dialogs and the installer (OpenUrl, Export, ImportPick, Install, AskUninstall) need allow_external=true and work only in the windowed app.",
+    ),
+    (
+        "answer",
+        "Answer the current question: choice (0-based, in the order shown), tf (true/false), text (typed answer, submitted), knew (flashcard: flips if needed, then grades), self_grade (0..1, open answers or interview: ≥0.75 picks the right option, else a wrong one), auto=true (any answer, for smoke tests); next=true then presses «Далее».",
+    ),
+    (
+        "type",
+        "Type into an input field: text, input (index from `state`, default 0), append (keep current text), submit (press Enter).",
+    ),
+    (
+        "select",
+        "Pick from a drop-down listed under `choices` in `state`: choice (index) or target (shown text, substring; nth for several), option (option text, exact or substring).",
+    ),
+    (
+        "reviewer",
+        "«Открытый режим рецензента»: on=true|false switches it (like the settings switch; persist=false: for this run only, like --reviewer). Without on, reports it. The reply has `progress` = the real progress, which the mode never changes.",
+    ),
+    (
+        "set",
+        "Change a setting: key = theme (dark|leather; parchment = old name of leather) | font_step (0..3) | translit | unlock_all | reviewer_mode | timed_sound | timed_auto (bool) | timed_seconds (20|30) | daily_goal (10|20|30|50) | lang (ru|en), value.",
+    ),
+    (
+        "screenshot",
+        "Save a WebP screenshot: path (.webp). Windowed: the real window. Headless: the page; full_page=true for the whole page, width/height optional.",
+    ),
     ("scroll", "Windowed only: to = \"top\" | \"bottom\" | 0..1."),
-    ("wait", "Let time pass: ms (default 1000, max 60000). Timers run (the timed quiz reveals options after a pause)."),
+    (
+        "wait",
+        "Let time pass: ms (default 1000, max 60000). Timers run (the timed quiz reveals options after a pause).",
+    ),
     ("quit", "Close the app (headless: end the session)."),
 ];
 
@@ -449,38 +485,42 @@ fn state_json(host: &dyn Host, with_texts: bool) -> Value {
     if with_texts {
         o.insert(
             "texts".into(),
-            json!(view
-                .texts
-                .iter()
-                .map(|t| t.text.clone())
-                .collect::<Vec<_>>()),
+            json!(
+                view.texts
+                    .iter()
+                    .map(|t| t.text.clone())
+                    .collect::<Vec<_>>()
+            ),
         );
     }
     o.insert(
         "controls".into(),
-        json!(view
-            .controls
-            .iter()
-            .map(|c| json!({"id": c.id, "label": c.label.join(" · ")}))
-            .collect::<Vec<_>>()),
+        json!(
+            view.controls
+                .iter()
+                .map(|c| json!({"id": c.id, "label": c.label.join(" · ")}))
+                .collect::<Vec<_>>()
+        ),
     );
     o.insert(
         "inputs".into(),
-        json!(view
-            .inputs
-            .iter()
-            .enumerate()
-            .map(|(i, f)| json!({"index": i, "kind": f.kind, "text": f.text}))
-            .collect::<Vec<_>>()),
+        json!(
+            view.inputs
+                .iter()
+                .enumerate()
+                .map(|(i, f)| json!({"index": i, "kind": f.kind, "text": f.text}))
+                .collect::<Vec<_>>()
+        ),
     );
     o.insert(
         "choices".into(),
-        json!(view
-            .choices
-            .iter()
-            .enumerate()
-            .map(|(i, c)| json!({"index": i, "shown": c.shown, "options": c.options}))
-            .collect::<Vec<_>>()),
+        json!(
+            view.choices
+                .iter()
+                .enumerate()
+                .map(|(i, c)| json!({"index": i, "shown": c.shown, "options": c.options}))
+                .collect::<Vec<_>>()
+        ),
     );
     o.insert("progress".into(), progress_json(ctx));
     o.insert("settings".into(), settings_json(ctx));
@@ -918,10 +958,10 @@ pub fn execute(host: &mut dyn Host, req: &Value) -> Outcome {
                 return Outcome::err(format!("unknown route «{to}»; see {{\"cmd\":\"screens\"}}"));
             };
             host.navigate(route);
-            if let Some(m) = follow {
-                if matches!(host.screen(), Current::Calendar(_)) {
-                    host.dispatch(screens::Msg::Calendar(m));
-                }
+            if let Some(m) = follow
+                && matches!(host.screen(), Current::Calendar(_))
+            {
+                host.dispatch(screens::Msg::Calendar(m));
             }
             after(host)
         }

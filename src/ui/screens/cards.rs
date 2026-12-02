@@ -5,10 +5,10 @@ use std::collections::HashSet;
 
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
 use iced::widget::text::{Shaping, Text};
-use iced::widget::{button, column, container, progress_bar, row, text, Column, Row, Space};
+use iced::widget::{Column, Row, Space, button, column, container, progress_bar, row, text};
 use iced::{
-    keyboard, Alignment, Background, Border, Element, Length, Point, Rectangle, Renderer,
-    Subscription, Theme,
+    Alignment, Background, Border, Element, Length, Point, Rectangle, Renderer, Subscription,
+    Theme, keyboard,
 };
 
 use crate::content::{self, Differs};

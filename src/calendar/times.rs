@@ -49,10 +49,10 @@ pub fn for_day(date: NaiveDate, prefs: &CalendarPrefs) -> Vec<TimeItem> {
     }
     // Tonight a major fast begins (eve of Yom Kippur / Tisha BeAv).
     let tomorrow = days::day_info(date + Duration::days(1), diaspora);
-    if let Some(f) = tomorrow.fast() {
-        if f.kind == Kind::MajorFast {
-            add(tr("Вечером начинается пост (закат)"), t.sunset, false);
-        }
+    if let Some(f) = tomorrow.fast()
+        && f.kind == Kind::MajorFast
+    {
+        add(tr("Вечером начинается пост (закат)"), t.sunset, false);
     }
     if days::candles_tonight(date, diaspora) {
         if info.is_rest_day() && date.weekday() != Weekday::Fri {

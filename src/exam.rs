@@ -647,12 +647,12 @@ pub fn finish(lib: &Library, session: &Session, state: &mut State, today: NaiveD
             "pct": pct,
         }),
     );
-    if session.mode == Mode::Section {
-        if let Some(sec_id) = &session.section_id {
-            let best = state.best.get(sec_id).copied();
-            if best.is_none() || pct as f64 > best.unwrap() {
-                state.best.insert(sec_id.clone(), pct as f64);
-            }
+    if session.mode == Mode::Section
+        && let Some(sec_id) = &session.section_id
+    {
+        let best = state.best.get(sec_id).copied();
+        if best.is_none() || pct as f64 > best.unwrap() {
+            state.best.insert(sec_id.clone(), pct as f64);
         }
     }
     // XP: section test passed +20 (+10 for 100%), mock beit-din +15,

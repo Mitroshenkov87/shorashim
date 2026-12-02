@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use iced::alignment::Horizontal;
 use iced::widget::text::{Shaping, Text};
-use iced::widget::{button, column, container, row, text, Column, Row, Space};
+use iced::widget::{Column, Row, Space, button, column, container, row, text};
 use iced::{Alignment, Background, Element, Length, Subscription};
 
 use crate::content::{self, Block, Differs, Lesson, SectionMeta};
@@ -228,10 +228,12 @@ impl Screen {
         let has_check = !study::self_check_ids(&ctx.lib, sec, &lesson.id, &ctx.state).is_empty();
         let actions: Element<Msg> = if read {
             let p = palette();
-            let mut r = row![txt(tr("✓ Прочитано"))
-                .size(theme::text::BODY)
-                .font(SANS_BOLD)
-                .color(p.ok),]
+            let mut r = row![
+                txt(tr("✓ Прочитано"))
+                    .size(theme::text::BODY)
+                    .font(SANS_BOLD)
+                    .color(p.ok),
+            ]
             .spacing(16)
             .align_y(Alignment::Center);
             if has_check {

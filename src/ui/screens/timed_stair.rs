@@ -8,9 +8,9 @@
 
 use std::time::{Duration, Instant};
 
-use iced::widget::canvas::{self, gradient, Frame, Path, Stroke};
+use iced::widget::canvas::{self, Frame, Path, Stroke, gradient};
 use iced::widget::text::Shaping;
-use iced::widget::{container, pin, row, space, stack, text, Stack};
+use iced::widget::{Stack, container, pin, row, space, stack, text};
 use iced::{Alignment, Color, Element, Length, Point, Rectangle, Renderer, Size, Theme, Vector};
 
 use super::RungState;

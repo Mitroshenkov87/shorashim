@@ -48,17 +48,21 @@ pub fn main(app: AndroidApp) {
         "en_US.UTF-8"
     };
 
-    // Only this thread runs yet: setting the environment is safe here.
-    std::env::set_var("HOME", &internal);
-    std::env::set_var("XDG_DATA_HOME", internal.join("data"));
-    std::env::set_var("XDG_CONFIG_HOME", internal.join("config"));
-    std::env::set_var("XDG_CACHE_HOME", internal.join("cache"));
-    std::env::set_var("TMPDIR", internal.join("cache"));
-    std::env::set_var("LANG", locale);
-    std::env::set_var("SHORASHIM_CONTENT_DIR", &content);
-    // Settings → export / import progress use this folder (no file dialog).
-    if let Some(ext) = app.external_data_path() {
-        std::env::set_var("SHORASHIM_EXPORT_DIR", ext.join("progress"));
+    // SAFETY: only this thread runs yet, before the iced event loop starts.
+    // dirs and the content loader read these variables later on this same
+    // start-up path.
+    unsafe {
+        std::env::set_var("HOME", &internal);
+        std::env::set_var("XDG_DATA_HOME", internal.join("data"));
+        std::env::set_var("XDG_CONFIG_HOME", internal.join("config"));
+        std::env::set_var("XDG_CACHE_HOME", internal.join("cache"));
+        std::env::set_var("TMPDIR", internal.join("cache"));
+        std::env::set_var("LANG", locale);
+        std::env::set_var("SHORASHIM_CONTENT_DIR", &content);
+        // Settings → export / import progress use this folder (no file dialog).
+        if let Some(ext) = app.external_data_path() {
+            std::env::set_var("SHORASHIM_EXPORT_DIR", ext.join("progress"));
+        }
     }
     let _ = std::fs::create_dir_all(internal.join("cache"));
     // The music player looks for `music/` in the current folder.

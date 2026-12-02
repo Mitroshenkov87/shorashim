@@ -6,8 +6,8 @@
 //! - `NotoSerifHebrew-*.ttf` → "Noto Serif Hebrew"
 //! - `NotoSansHebrew-*.ttf`  → "Noto Sans Hebrew"
 
-use iced::font::{Style, Weight};
 use iced::Font;
+use iced::font::{Style, Weight};
 
 /// Body / UI text.
 pub const SANS: Font = Font {

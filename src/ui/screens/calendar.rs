@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use chrono::{Datelike, Duration, NaiveDate, Weekday};
 use iced::alignment::Horizontal;
 use iced::widget::text::IntoFragment;
-use iced::widget::{button, column, container, row, rule, space, text_input, Column, Row};
+use iced::widget::{Column, Row, button, column, container, row, rule, space, text_input};
 use iced::{Alignment, Background, Border, Color, Element, Length, Shadow, Subscription, Theme};
 
 use crate::calendar::{days, geo, hebrew, parasha, prefs, texts, times};
@@ -51,6 +51,20 @@ pub fn open_tab(tab: Tab) {
 
 fn take_open_tab() -> Option<Tab> {
     OPEN_TAB.get()?.lock().ok().and_then(|mut g| g.take())
+}
+
+static OPEN_DATE: OnceLock<Mutex<Option<NaiveDate>>> = OnceLock::new();
+
+/// Ask the calendar screen (opened next) to start on `date`.
+pub fn open_date(date: NaiveDate) {
+    let slot = OPEN_DATE.get_or_init(|| Mutex::new(None));
+    if let Ok(mut g) = slot.lock() {
+        *g = Some(date);
+    }
+}
+
+fn take_open_date() -> Option<NaiveDate> {
+    OPEN_DATE.get()?.lock().ok().and_then(|mut g| g.take())
 }
 
 /// Off-thread result of [`geo::request_approximate`]; polled, never printed.
@@ -102,8 +116,8 @@ pub enum Msg {
 impl Screen {
     pub fn new(ctx: &mut Ctx, _route: &Route) -> Self {
         let prefs = prefs::CalendarPrefs::load(&ctx.state.settings);
-        // Screenshot hooks: SHORASHIM_CALENDAR_TAB=today|month|settings and
-        // SHORASHIM_CALENDAR_DATE=YYYY-MM-DD (set by main::parse_route).
+        // Screenshot hooks: SHORASHIM_CALENDAR_TAB / SHORASHIM_CALENDAR_DATE,
+        // or a one-shot request from parse_route / settings (`open_tab`, `open_date`).
         let env_tab = match crate::util::env_hook("CALENDAR_TAB").as_deref() {
             Some("month") => Some(Tab::Month),
             Some("settings") => Some(Tab::Settings),
@@ -111,8 +125,11 @@ impl Screen {
             _ => None,
         };
         let tab = take_open_tab().or(env_tab).unwrap_or_default();
-        let date = crate::util::env_hook("CALENDAR_DATE")
-            .and_then(|v| NaiveDate::parse_from_str(&v, "%Y-%m-%d").ok())
+        let date = take_open_date()
+            .or_else(|| {
+                crate::util::env_hook("CALENDAR_DATE")
+                    .and_then(|v| NaiveDate::parse_from_str(&v, "%Y-%m-%d").ok())
+            })
             .unwrap_or_else(|| ctx.today());
         let h = hebrew::HebrewDate::from_gregorian(date);
         Screen {
@@ -715,10 +732,12 @@ impl Screen {
                 );
             }
         } else {
-            let mut title = row![txt(reading_name(reading))
-                .size(theme::text::H3)
-                .font(SERIF_BOLD)
-                .color(p.text)]
+            let mut title = row![
+                txt(reading_name(reading))
+                    .size(theme::text::H3)
+                    .font(SERIF_BOLD)
+                    .color(p.text)
+            ]
             .spacing(10)
             .align_y(Alignment::Center);
             let he_name = reading.name_he();

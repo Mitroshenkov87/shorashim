@@ -103,11 +103,7 @@ fn wd(d: NaiveDate) -> Weekday {
 
 /// Purim's Adar: Adar II in a leap year.
 pub fn purim_month(year: i32) -> u8 {
-    if is_leap(year) {
-        ADAR_II
-    } else {
-        ADAR
-    }
+    if is_leap(year) { ADAR_II } else { ADAR }
 }
 
 /// Fast of Gedaliah: 3 Tishrei, Sunday 4 Tishrei when the 3rd is Shabbat.

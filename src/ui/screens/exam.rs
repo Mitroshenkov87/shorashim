@@ -13,8 +13,8 @@ use iced::keyboard::{self, key};
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
 use iced::widget::text::Shaping;
 use iced::widget::{
-    button, checkbox, column, container, pick_list, row, space, stack, text, text_editor,
-    text_input, Column, Row, Text,
+    Column, Row, Text, button, checkbox, column, container, pick_list, row, space, stack, text,
+    text_editor, text_input,
 };
 use iced::{
     Alignment, Background, Border, Color, Element, Length, Point, Rectangle, Renderer, Shadow,
@@ -240,11 +240,10 @@ fn rich_line<'a, Message: 'a>(
     let spans: Vec<iced::widget::text::Span<'a>> = parts
         .into_iter()
         .map(|(t, bold)| {
-            let s = iced::widget::text::Span::new(t)
+            iced::widget::text::Span::new(t)
                 .font(if bold { SANS_BOLD } else { SANS })
                 .color(color)
-                .size(size);
-            s
+                .size(size)
         })
         .collect();
     crate::automation::reported(
@@ -737,11 +736,11 @@ impl Screen {
                 Action::None
             }
             Msg::SectionLabel(label) => {
-                if let Phase::Setup(s) = &mut self.phase {
-                    if let Some(id) = section_id_for_label(ctx, &label) {
-                        s.section = Some(id);
-                        *setup_store().lock().expect("setup lock") = s.clone();
-                    }
+                if let Phase::Setup(s) = &mut self.phase
+                    && let Some(id) = section_id_for_label(ctx, &label)
+                {
+                    s.section = Some(id);
+                    *setup_store().lock().expect("setup lock") = s.clone();
                 }
                 Action::None
             }
@@ -760,10 +759,10 @@ impl Screen {
                 Action::None
             }
             Msg::Start => {
-                if let Phase::Setup(s) = &self.phase {
-                    if s.available(ctx) > 0 {
-                        return Action::Go(Route::ExamRun(s.spec()));
-                    }
+                if let Phase::Setup(s) = &self.phase
+                    && s.available(ctx) > 0
+                {
+                    return Action::Go(Route::ExamRun(s.spec()));
                 }
                 Action::None
             }
@@ -794,10 +793,10 @@ impl Screen {
                 Action::None
             }
             Msg::MatchPick(i, v) => {
-                if let Phase::Run(run) = &mut self.phase {
-                    if let Some(slot) = run.match_sel.get_mut(i) {
-                        *slot = Some(v);
-                    }
+                if let Phase::Run(run) = &mut self.phase
+                    && let Some(slot) = run.match_sel.get_mut(i)
+                {
+                    *slot = Some(v);
                 }
                 Action::None
             }
@@ -813,10 +812,10 @@ impl Screen {
                 Action::None
             }
             Msg::OpenEdit(action) => {
-                if let Phase::Run(run) = &mut self.phase {
-                    if !run.open_revealed {
-                        run.open_text.perform(action);
-                    }
+                if let Phase::Run(run) = &mut self.phase
+                    && !run.open_revealed
+                {
+                    run.open_text.perform(action);
                 }
                 Action::None
             }
@@ -827,10 +826,10 @@ impl Screen {
                 Action::None
             }
             Msg::KeyPoint(i, v) => {
-                if let Phase::Run(run) = &mut self.phase {
-                    if let Some(slot) = run.kp.get_mut(i) {
-                        *slot = v;
-                    }
+                if let Phase::Run(run) = &mut self.phase
+                    && let Some(slot) = run.kp.get_mut(i)
+                {
+                    *slot = v;
                 }
                 Action::None
             }
@@ -850,11 +849,11 @@ impl Screen {
                         let results = run.finish(ctx);
                         self.phase = Phase::Results(Box::new(results));
                     }
-                } else if let Phase::Run(run) = &mut self.phase {
-                    if run.answered.is_some() {
-                        run.idx += 1;
-                        run.reset_question();
-                    }
+                } else if let Phase::Run(run) = &mut self.phase
+                    && run.answered.is_some()
+                {
+                    run.idx += 1;
+                    run.reset_question();
                 }
                 Action::None
             }
@@ -900,22 +899,22 @@ impl Screen {
             }
             // ---- Results ----
             Msg::Retry => {
-                if let Phase::Results(r) = &self.phase {
-                    if !r.mistake_ids.is_empty() {
-                        let ids = r.mistake_ids.clone();
-                        // Practice runs retry as the same practice (interview
-                        // chrome, back to the section).
-                        let spec = match (r.res.mode, r.res.section_id.clone()) {
-                            (Mode::SelfCheck, Some(section_id)) => {
-                                ExamSpec::SelfCheck { section_id, ids }
-                            }
-                            (Mode::Rehearsal, Some(section_id)) => {
-                                ExamSpec::Rehearsal { section_id, ids }
-                            }
-                            (_, section_id) => ExamSpec::Retry { ids, section_id },
-                        };
-                        return Action::Go(Route::ExamRun(spec));
-                    }
+                if let Phase::Results(r) = &self.phase
+                    && !r.mistake_ids.is_empty()
+                {
+                    let ids = r.mistake_ids.clone();
+                    // Practice runs retry as the same practice (interview
+                    // chrome, back to the section).
+                    let spec = match (r.res.mode, r.res.section_id.clone()) {
+                        (Mode::SelfCheck, Some(section_id)) => {
+                            ExamSpec::SelfCheck { section_id, ids }
+                        }
+                        (Mode::Rehearsal, Some(section_id)) => {
+                            ExamSpec::Rehearsal { section_id, ids }
+                        }
+                        (_, section_id) => ExamSpec::Retry { ids, section_id },
+                    };
+                    return Action::Go(Route::ExamRun(spec));
                 }
                 Action::None
             }
@@ -950,27 +949,25 @@ impl Screen {
                     return Action::None;
                 }
                 // Digits 1…n pick an mc/tf option (§8 «Keys»).
-                if let keyboard::Key::Character(c) = &key {
-                    if let Ok(n) = c.parse::<usize>() {
-                        if n >= 1 {
-                            match &run.items[run.idx].q {
-                                Question::Mc { options, .. } => {
-                                    if n <= options.len() {
-                                        if let Some(order) = &run.items[run.idx].order {
-                                            if let Some(&orig) = order.get(n - 1) {
-                                                return self.update(ctx, Msg::PickMc(orig));
-                                            }
-                                        }
-                                    }
-                                }
-                                Question::Tf { .. } => match n {
-                                    1 => return self.update(ctx, Msg::PickTf(true)),
-                                    2 => return self.update(ctx, Msg::PickTf(false)),
-                                    _ => {}
-                                },
-                                _ => {}
+                if let keyboard::Key::Character(c) = &key
+                    && let Ok(n) = c.parse::<usize>()
+                    && n >= 1
+                {
+                    match &run.items[run.idx].q {
+                        Question::Mc { options, .. } => {
+                            if n <= options.len()
+                                && let Some(order) = &run.items[run.idx].order
+                                && let Some(&orig) = order.get(n - 1)
+                            {
+                                return self.update(ctx, Msg::PickMc(orig));
                             }
                         }
+                        Question::Tf { .. } => match n {
+                            1 => return self.update(ctx, Msg::PickTf(true)),
+                            2 => return self.update(ctx, Msg::PickTf(false)),
+                            _ => {}
+                        },
+                        _ => {}
                     }
                 }
                 Action::None
@@ -1003,7 +1000,9 @@ impl Screen {
         match &self.phase {
             Phase::Run(run) if run.confirm_quit => Some(confirm_dialog(
                 tr("Прервать тест?"),
-                tr("Результат этой попытки не будет засчитан, а ответы останутся в статистике. Вернуться к тесту можно в любой момент."),
+                tr(
+                    "Результат этой попытки не будет засчитан, а ответы останутся в статистике. Вернуться к тесту можно в любой момент.",
+                ),
             )),
             _ => None,
         }
@@ -1637,9 +1636,11 @@ impl Screen {
             Question::Typed { .. } => {
                 if let Some(r) = answered {
                     // Disabled input echo.
-                    column![txt(crate::trf!("Ваш ответ: {}", "Your answer: {}", r.user))
-                        .size(theme::text::BODY)
-                        .color(p.muted),]
+                    column![
+                        txt(crate::trf!("Ваш ответ: {}", "Your answer: {}", r.user))
+                            .size(theme::text::BODY)
+                            .color(p.muted),
+                    ]
                     .spacing(10)
                     .into()
                 } else {

@@ -17,7 +17,7 @@ use iced::advanced::renderer::Headless;
 use iced::advanced::widget::operation::{Focusable, Outcome, Scrollable, TextInput};
 use iced::advanced::widget::{Id, Operation};
 use iced::keyboard::{self, key};
-use iced::{mouse, Color, Element, Event, Font, Pixels, Point, Rectangle, Size, Theme, Vector};
+use iced::{Color, Element, Event, Font, Pixels, Point, Rectangle, Size, Theme, Vector, mouse};
 use iced_runtime::user_interface::{Cache, UserInterface};
 
 /// A piece of visible text and where it is (logical pixels).
@@ -345,10 +345,10 @@ pub fn render<'a, M>(
 
 /// Encode RGBA8 as lossless WebP.
 pub fn write_webp(path: &std::path::Path, rgba: &[u8], w: u32, h: u32) -> Result<(), String> {
-    if let Some(dir) = path.parent() {
-        if !dir.as_os_str().is_empty() {
-            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-        }
+    if let Some(dir) = path.parent()
+        && !dir.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
     let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
     let enc = image::codecs::webp::WebPEncoder::new_lossless(std::io::BufWriter::new(file));

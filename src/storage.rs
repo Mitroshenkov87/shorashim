@@ -417,59 +417,57 @@ pub fn import_value(v: &mut serde_json::Value, today: &str) -> Result<(), String
         )
         .to_string());
     }
-    if let Some(schema) = v.get("schema").and_then(|s| s.as_i64()) {
-        if schema > SCHEMA {
-            return Err(crate::i18n::tr_or(
-                "Файл создан более новой версией приложения.",
-                "This file was made by a newer version of the app.",
-            )
-            .to_string());
-        }
+    if let Some(schema) = v.get("schema").and_then(|s| s.as_i64())
+        && schema > SCHEMA
+    {
+        return Err(crate::i18n::tr_or(
+            "Файл создан более новой версией приложения.",
+            "This file was made by a newer version of the app.",
+        )
+        .to_string());
     }
     let obj = v.as_object_mut().expect("looks_valid checked object");
     for k in OBJECT_FIELDS {
-        if let Some(f) = obj.get(*k) {
-            if !f.is_object() {
-                obj.remove(*k);
-            }
+        if let Some(f) = obj.get(*k)
+            && !f.is_object()
+        {
+            obj.remove(*k);
         }
     }
     obj.remove("exportedAt");
     // Saves from before gamification: treat past active days as goal days.
     // js/storage.js migrates only when xp is absent (null is not absent).
     let xp_missing = !obj.contains_key("xp");
-    if xp_missing {
-        if let Some(activity) = obj.get("activity").and_then(|a| a.as_object()) {
-            let mut goal_days = serde_json::Map::new();
-            for (k, val) in activity {
-                if !val.is_null() && val != &serde_json::Value::from(0) && k.as_str() < today {
-                    goal_days.insert(k.clone(), serde_json::Value::Bool(true));
-                }
+    if xp_missing && let Some(activity) = obj.get("activity").and_then(|a| a.as_object()) {
+        let mut goal_days = serde_json::Map::new();
+        for (k, val) in activity {
+            if !val.is_null() && val != &serde_json::Value::from(0) && k.as_str() < today {
+                goal_days.insert(k.clone(), serde_json::Value::Bool(true));
             }
-            obj.insert("goalDays".to_string(), serde_json::Value::Object(goal_days));
         }
+        obj.insert("goalDays".to_string(), serde_json::Value::Object(goal_days));
     }
     // js/storage.js fill(): a null or wrongly typed field falls back to its
     // default instead of failing the whole import. Null-stripping happens
     // after the migration check above.
-    if let Some(f) = obj.get("settings") {
-        if !f.is_object() {
-            obj.remove("settings");
-        }
+    if let Some(f) = obj.get("settings")
+        && !f.is_object()
+    {
+        obj.remove("settings");
     }
     for (k, kind) in TOP_KINDS {
-        if let Some(f) = obj.get(*k) {
-            if f.is_null() || !kind_ok(f, *kind) {
-                obj.remove(*k);
-            }
+        if let Some(f) = obj.get(*k)
+            && (f.is_null() || !kind_ok(f, *kind))
+        {
+            obj.remove(*k);
         }
     }
     if let Some(settings) = obj.get_mut("settings").and_then(|s| s.as_object_mut()) {
         for (k, kind) in SETTINGS_KINDS {
-            if let Some(f) = settings.get(*k) {
-                if f.is_null() || !kind_ok(f, *kind) {
-                    settings.remove(*k);
-                }
+            if let Some(f) = settings.get(*k)
+                && (f.is_null() || !kind_ok(f, *kind))
+            {
+                settings.remove(*k);
             }
         }
     }
@@ -609,10 +607,10 @@ pub fn migrate_legacy(old: &Path, new: &Path) -> bool {
     if new.exists() || !old.is_file() {
         return false;
     }
-    if let Some(dir) = new.parent() {
-        if std::fs::create_dir_all(dir).is_err() {
-            return false;
-        }
+    if let Some(dir) = new.parent()
+        && std::fs::create_dir_all(dir).is_err()
+    {
+        return false;
     }
     std::fs::copy(old, new).is_ok()
 }

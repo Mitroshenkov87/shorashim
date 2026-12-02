@@ -1,9 +1,9 @@
 [package]
 name = "shorashim"
 version = "1.0.0"
-edition = "2021"
+edition = "2024"
 authors = ["Aleksandr Mitroshenkov"]
-rust-version = "1.88"
+rust-version = "1.100"
 description = "Shorashim (Шорашим): foundations of Judaism and preparation for giyur, an offline study app in Russian and English (native Rust desktop app)"
 license = "Apache-2.0"
 readme = "README.md"

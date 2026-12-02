@@ -4,7 +4,7 @@
 
 use chrono::Datelike;
 use iced::widget::text::Shaping;
-use iced::widget::{button, column, container, text, Column};
+use iced::widget::{Column, button, column, container, text};
 use iced::{Element, Length};
 
 use crate::calendar::{days, hebrew, parasha, prefs};

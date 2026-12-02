@@ -5,7 +5,7 @@
 //! - «Готовиться»: exam readiness with its parts and the next step, cards,
 //!   beit-din rehearsal, section test, and per-lesson self-checks.
 
-use iced::widget::{button, column, container, progress_bar, row, stack, Column};
+use iced::widget::{Column, button, column, container, progress_bar, row, stack};
 use iced::{Alignment, Background, Border, Element, Length};
 
 use crate::content::{self, Library, SectionMeta};
@@ -606,11 +606,7 @@ fn level_counts_card<'a>(
 }
 
 fn frac(a: usize, b: usize) -> f64 {
-    if b == 0 {
-        0.0
-    } else {
-        a as f64 / b as f64
-    }
+    if b == 0 { 0.0 } else { a as f64 / b as f64 }
 }
 
 /// «Готовность к экзамену»: ring, band, the four parts and the next step.
@@ -704,16 +700,18 @@ fn readiness_card<'a>(
         .align_y(Alignment::Center),
     );
     right = right.push(parts);
-    let mut next_row = row![column![
-        txt(tr("Следующий шаг"))
-            .size(theme::text::SMALL)
-            .color(p.muted),
-        txt(next_text)
-            .size(theme::text::BODY)
-            .font(fonts::SANS_BOLD),
+    let mut next_row = row![
+        column![
+            txt(tr("Следующий шаг"))
+                .size(theme::text::SMALL)
+                .color(p.muted),
+            txt(next_text)
+                .size(theme::text::BODY)
+                .font(fonts::SANS_BOLD),
+        ]
+        .spacing(2)
+        .width(Length::Fill)
     ]
-    .spacing(2)
-    .width(Length::Fill)]
     .spacing(12)
     .align_y(Alignment::Center);
     if let Some(msg) = next_msg {
@@ -1073,10 +1071,10 @@ fn lesson_row<'a>(
     let mut content = row![circle, text_col]
         .spacing(12)
         .align_y(Alignment::Center);
-    if let Some(min_level) = lesson.min_level {
-        if min_level != crate::storage::Level::Reform {
-            content = content.push(widgets::tag(tr(content::level_info(min_level).short)));
-        }
+    if let Some(min_level) = lesson.min_level
+        && min_level != crate::storage::Level::Reform
+    {
+        content = content.push(widgets::tag(tr(content::level_info(min_level).short)));
     }
 
     button(content)

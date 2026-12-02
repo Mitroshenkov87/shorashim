@@ -52,11 +52,7 @@ pub fn for_date(date: NaiveDate) -> Option<&'static Quote> {
 }
 
 fn gcd(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        a
-    } else {
-        gcd(b, a % b)
-    }
+    if b == 0 { a } else { gcd(b, a % b) }
 }
 
 /// «— рабби Акива, Пиркей Авот 3:14» style attribution line.

@@ -3,7 +3,7 @@
 //! the interaction hint and an optional link button.
 
 use iced::widget::text::{self, Shaping};
-use iced::widget::{button, column, container, row, Column};
+use iced::widget::{Column, button, column, container, row};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use super::Model;
@@ -79,7 +79,9 @@ pub fn card<'a, M: Clone + 'a>(
     } else if live && cfg!(target_os = "android") {
         tr("Проведите вбок — повернуть, касание — подпись, двойное касание — исходный вид.")
     } else if live {
-        tr("Тяните — повернуть, колесо — приблизить, щелчок — подпись, двойной щелчок — исходный вид.")
+        tr(
+            "Тяните — повернуть, колесо — приблизить, щелчок — подпись, двойной щелчок — исходный вид.",
+        )
     } else {
         tr("Объёмные модели выключены в настройках.")
     };

@@ -16,9 +16,9 @@ use std::time::Instant;
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::overlay;
 use iced::advanced::renderer;
-use iced::advanced::widget::{tree, Operation, Tree, Widget};
+use iced::advanced::widget::{Operation, Tree, Widget, tree};
 use iced::advanced::{Clipboard, Shell};
-use iced::{mouse, touch, window, Element, Event, Length, Point, Rectangle, Size, Vector};
+use iced::{Element, Event, Length, Point, Rectangle, Size, Vector, mouse, touch, window};
 
 /// Movement (logical px) after which a touch is a drag, not a tap.
 const DRAG_SLOP: f32 = 10.0;

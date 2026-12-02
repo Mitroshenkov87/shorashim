@@ -169,11 +169,7 @@ pub fn is_inside(exe: &Path, dir: &Path) -> bool {
     let norm = |p: &Path| {
         let s = p.to_string_lossy().replace('/', "\\");
         let s = s.trim_start_matches(r"\\?\").to_string();
-        if cfg!(windows) {
-            s.to_lowercase()
-        } else {
-            s
-        }
+        if cfg!(windows) { s.to_lowercase() } else { s }
     };
     let (e, d) = (norm(exe), norm(dir));
     let d = d.trim_end_matches('\\');
@@ -248,7 +244,9 @@ pub fn status() -> Status {
     #[cfg(not(windows))]
     {
         Status {
-            support: Support::Unsupported(crate::i18n::tr("Установка в систему пока есть только в Windows. Для Linux позже появится установка ярлыка в меню приложений (.desktop), как у AppImage.")),
+            support: Support::Unsupported(crate::i18n::tr(
+                "Установка в систему пока есть только в Windows. Для Linux позже появится установка ярлыка в меню приложений (.desktop), как у AppImage.",
+            )),
             installed: None,
             running_installed: false,
             desktop_link: false,
@@ -525,10 +523,12 @@ mod tests {
     #[test]
     fn non_windows_is_a_stub() {
         assert!(matches!(status().offer(), Offer::Unsupported(_)));
-        assert!(install(Options {
-            desktop_shortcut: false
-        })
-        .is_err());
+        assert!(
+            install(Options {
+                desktop_shortcut: false
+            })
+            .is_err()
+        );
         assert!(handle_cli(&["x".into(), "--uninstall".into()]));
         assert!(!handle_cli(&["x".into()]));
     }

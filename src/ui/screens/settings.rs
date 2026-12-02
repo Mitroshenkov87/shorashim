@@ -5,13 +5,13 @@
 use iced::alignment::Horizontal;
 use iced::widget::text::{IntoFragment, Shaping};
 use iced::widget::{
-    button, column, container, mouse_area, row, rule, slider, space, stack, text, Column, Text,
+    Column, Text, button, column, container, mouse_area, row, rule, slider, space, stack, text,
 };
 use iced::{Alignment, Background, Border, Color, Element, Length, Shadow, Theme};
 
 use crate::content;
 use crate::game;
-use crate::i18n::{tr, Lang};
+use crate::i18n::{Lang, tr};
 use crate::install;
 use crate::storage::{Level, State};
 use crate::ui::app::{Action, Ctx, Route};

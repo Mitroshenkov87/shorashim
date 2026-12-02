@@ -270,11 +270,7 @@ fn sun_utc_minutes(
         return None;
     }
     utc = 720.0 + 4.0 * (lon_west - hour.to_degrees()) - eqt;
-    if utc.is_finite() {
-        Some(utc)
-    } else {
-        None
-    }
+    if utc.is_finite() { Some(utc) } else { None }
 }
 
 fn solar_noon_utc_minutes(jd: f64, lon_west: f64) -> f64 {

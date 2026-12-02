@@ -40,11 +40,7 @@ pub fn is_leap(year: i32) -> bool {
 }
 
 pub fn last_month(year: i32) -> u8 {
-    if is_leap(year) {
-        13
-    } else {
-        12
-    }
+    if is_leap(year) { 13 } else { 12 }
 }
 
 fn elapsed_days(year: i32) -> i64 {
@@ -95,11 +91,7 @@ pub fn days_in_month(year: i32, month: u8) -> u8 {
         || (month == ADAR && !is_leap(year))
         || (month == CHESHVAN && !long_cheshvan(year))
         || (month == KISLEV && short_kislev(year));
-    if short {
-        29
-    } else {
-        30
-    }
+    if short { 29 } else { 30 }
 }
 
 /// Months of `year` in calendar order (Tishrei first).
