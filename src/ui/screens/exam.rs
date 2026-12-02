@@ -665,7 +665,7 @@ fn build_run(ctx: &Ctx, spec: &ExamSpec) -> Option<Run> {
             Some(ids.clone()),
         ),
     };
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let s = exam::build(
         &ctx.lib,
         &ctx.state,

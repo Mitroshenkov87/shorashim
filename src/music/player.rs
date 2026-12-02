@@ -9,7 +9,6 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use rand::SeedableRng;
 use rand::rngs::StdRng;
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 
@@ -144,7 +143,7 @@ impl Engine {
     fn new(catalog: Catalog, status: Arc<Mutex<Status>>) -> Self {
         Engine {
             bag: ShuffleBag::new(catalog.tracks),
-            rng: StdRng::from_entropy(),
+            rng: rand::make_rng(),
             status,
             enabled: false,
             volume: 0.3,

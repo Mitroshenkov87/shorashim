@@ -71,7 +71,7 @@ impl Answering {
             .unwrap_or((&[], 0));
         let mut order: Vec<usize> = (0..opts.len()).collect();
         use rand::seq::SliceRandom;
-        order.shuffle(&mut rand::thread_rng());
+        order.shuffle(&mut rand::rng());
         Answering {
             id,
             order,
@@ -186,13 +186,13 @@ impl Screen {
             self.topic.as_deref(),
             avoid.as_deref(),
             today(ctx),
-            &mut rand::thread_rng(),
+            &mut rand::rng(),
         );
         self.practice = id.map(|id| Answering::new(id, ctx));
     }
 
     fn new_rehearsal(&mut self, ctx: &Ctx) {
-        let ids = interview::rehearsal(&ctx.state, today(ctx), &mut rand::thread_rng());
+        let ids = interview::rehearsal(&ctx.state, today(ctx), &mut rand::rng());
         self.rehearsal = ids.first().cloned().map(|first| Rehearsal {
             cur: Answering::new(first, ctx),
             ids,

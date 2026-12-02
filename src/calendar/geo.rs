@@ -111,15 +111,15 @@ fn windows_approximate(
         let _meters_set = locator.SetDesiredAccuracyInMeters(&meters);
     }
 
-    // TimeSpan::Duration is in 100-nanosecond units.
+    // TimeSpan::duration is in 100-nanosecond units.
     const TICKS_PER_SEC: i64 = 10_000_000;
     let position = locator
         .GetGeopositionAsyncWithAgeAndTimeout(
             TimeSpan {
-                Duration: 60 * 60 * TICKS_PER_SEC,
+                duration: 60 * 60 * TICKS_PER_SEC,
             },
             TimeSpan {
-                Duration: 15 * TICKS_PER_SEC,
+                duration: 15 * TICKS_PER_SEC,
             },
         )
         .map_err(|err| windows_error(&err))?

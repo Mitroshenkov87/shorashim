@@ -946,7 +946,7 @@ impl Screen {
         let phase = match route {
             Route::TimedRun { .. } => match crate::util::env_hook("LADDER_DEMO") {
                 Some(mode) => demo_phase(ctx, mode.trim()),
-                None => match ladder::build(&ctx.lib, &ctx.state, &mut rand::thread_rng()) {
+                None => match ladder::build(&ctx.lib, &ctx.state, &mut rand::rng()) {
                     Some(l) => Phase::Run(Box::new(Run::new(l, run_seconds(ctx)))),
                     // Nothing to ask: back to the setup with its notice.
                     None => Phase::Setup,
@@ -1003,8 +1003,7 @@ impl Screen {
                     if run.expired() {
                         run.answer(ctx, None);
                     } else if run.playing() {
-                        run.ladder
-                            .use_lifeline(&ctx.lib, l, &mut rand::thread_rng());
+                        run.ladder.use_lifeline(&ctx.lib, l, &mut rand::rng());
                     }
                 }
             }
@@ -1069,9 +1068,7 @@ impl Screen {
                     Phase::Run(run) => run.jump(n),
                     // From the results: a new ladder, standing on step n.
                     _ => {
-                        if let Some(l) =
-                            ladder::build(&ctx.lib, &ctx.state, &mut rand::thread_rng())
-                        {
+                        if let Some(l) = ladder::build(&ctx.lib, &ctx.state, &mut rand::rng()) {
                             let mut run = Run::new(l, run_seconds(ctx));
                             run.jump(n);
                             self.phase = Phase::Run(Box::new(run));
