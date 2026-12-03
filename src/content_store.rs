@@ -49,6 +49,7 @@ pub const INTERVIEW: &str = "interview.json";
 pub const PRAYERS: &str = "prayers.json";
 pub const QUOTES: &str = "quotes.json";
 pub const FIGURES: &str = "figures.json";
+pub const SCENES: &str = "scenes.json";
 pub const CITIES: &str = "calendar/cities.json";
 pub const DAYS: &str = "calendar/days.json";
 pub const PARASHOT: &str = "calendar/parashot.json";
@@ -86,6 +87,7 @@ pub struct Content {
     pub interview: Bank,
     pub prayers: Book,
     pub figures: crate::figures::Book,
+    pub scenes: crate::scenes::Book,
     pub quotes: Vec<Quote>,
     pub calendar: Texts,
     pub cities: Vec<City>,
@@ -508,6 +510,15 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
     if let Some(problem) = crate::figures::check(&figures, note).into_iter().next() {
         return Err(LoadError::new(dir.join(FIGURES), problem));
     }
+    let scenes: crate::scenes::Book = parse(dir, SCENES, &read(dir, SCENES)?)?;
+    let scene_note = if lang == "ru" {
+        crate::scenes::RABBI_NOTE_RU
+    } else {
+        crate::scenes::RABBI_NOTE_EN
+    };
+    if let Some(problem) = crate::scenes::check(&scenes, scene_note).into_iter().next() {
+        return Err(LoadError::new(dir.join(SCENES), problem));
+    }
     let quotes = crate::quotes::parse(&read(dir, QUOTES)?)
         .map_err(|e| LoadError::new(dir.join(QUOTES), json_reason(&e)))?;
     let cities: Vec<City> = parse(dir, CITIES, &read(dir, CITIES)?)?;
@@ -526,6 +537,7 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
         interview,
         prayers,
         figures,
+        scenes,
         quotes,
         calendar,
         cities,

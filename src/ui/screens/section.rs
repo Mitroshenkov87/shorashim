@@ -223,6 +223,11 @@ impl Screen {
             page = page.push(self.object_card(ctx, m, &sec.id));
         }
 
+        // ---- Torah scenes, places and objects that go with the section ----
+        if let Some(rel) = crate::ui::screens::scenes::related(&sec.id, Msg::Go) {
+            page = page.push(rel);
+        }
+
         // ---- Lessons ----
         page = page.push(
             row![

@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "reviewStatus": "needs rabbinic review",
+ "intro": "Scenes from the Torah, places and objects in 3D, which you can turn and zoom. This is a study aid and artistic images, not a ruling and not an exact depiction.",
+ "note": "The Torah tells of events but says little of how they looked. All scenes and places are artistic imagination, and questions of custom belong to halacha and community tradition. Every caption must be checked by a rabbi.",
+ "groups": [
+  {
+   "id": "torah-scenes",
+   "title": "Scenes from the Torah",
+   "lead": "The days of Creation, the Exodus, Sinai, the patriarchs: small dioramas. The Torah tells of events, not of looks, so every scene is a careful artistic image.",
+   "scenes": [
+    {
+     "id": "creation-light",
+     "title": "The first day: light",
+     "place": "Bereshit 1:1–5",
+     "caption": "“And God said: Let there be light.” An artistic image of the first day of Creation: light is separated from darkness, and there is evening and morning. The Torah does not say what it looked like, so this scene is cautious imagination, not a depiction. Must be checked by a rabbi."
+    },
+    {
+     "id": "creation-waters",
+     "title": "The second and third days: waters and land",
+     "place": "Bereshit 1:6–13",
+     "caption": "A firmament divides the waters above from the waters below, then the waters gather in one place and dry land appears with plants. The image is symbolic: the Torah gives the order of events, not a picture. Must be checked by a rabbi."
+    },
+    {
+     "id": "creation-lights",
+     "title": "The fourth day: the lights",
+     "place": "Bereshit 1:14–19",
+     "caption": "The sun, the moon and the stars are set in the firmament “for signs, and for seasons, and for days and years.” The Jewish calendar follows the moon. The image is symbolic. Must be checked by a rabbi."
+    },
+    {
+     "id": "creation-life",
+     "title": "The fifth and sixth days: living creatures",
+     "place": "Bereshit 1:20–31",
+     "caption": "Fish and birds, then the animals of the earth and, last, the human being made “in the image of God.” The image is symbolic: the scene conveys the variety of life, not a scientific or halachic model. Must be checked by a rabbi."
+    },
+    {
+     "id": "noah-ark",
+     "title": "Noach’s ark",
+     "place": "Bereshit 6–9",
+     "caption": "Noach builds the ark at God’s command to keep his family and the animals through the flood. The Torah gives the ark’s measurements; the rest is the artist’s imagination. Must be checked by a rabbi."
+    },
+    {
+     "id": "jacob-ladder",
+     "title": "Yaakov’s ladder",
+     "place": "Bereshit 28:10–22, Beit El",
+     "caption": "Yaakov sleeps on the road to Haran and sees a ladder with angels going up and down. The scene is an artistic image of the dream. Must be checked by a rabbi."
+    },
+    {
+     "id": "akedah",
+     "title": "The binding of Yitzchak",
+     "place": "Bereshit 22, Mount Moriah",
+     "caption": "Avraham is ready to carry out the command, but an angel stops him and a ram is offered in Yitzchak’s place. The account is read on Rosh Hashana. The scene is a careful image; the account is profound and open to different readings. Must be checked by a rabbi."
+    },
+    {
+     "id": "burning-bush",
+     "title": "The burning bush",
+     "place": "Shemot 3, Mount Horeb",
+     "caption": "Moshe sees a bush that burns and is not consumed, and hears the voice that sends him to the people in Egypt. The scene is an artistic image; the Torah does not describe how the bush looked. Must be checked by a rabbi."
+    },
+    {
+     "id": "sea-parting",
+     "title": "The parting of the sea",
+     "place": "Shemot 14, Egypt — the Sea of Reeds",
+     "caption": "The children of Israel cross on dry ground with walls of water to the right and left. It is one of the central images of the Exodus, recalled at Pesach and in the Song of the Sea. The scene is an artistic reconstruction; the Torah does not describe the sight or the numbers. Must be checked by a rabbi."
+    },
+    {
+     "id": "sinai",
+     "title": "Mount Sinai",
+     "place": "Shemot 19–20, Sinai",
+     "caption": "The mountain in fire, smoke and cloud, where the people received the Torah. We remember it at Shavuot. The scene is an artistic reconstruction; the exact location of the mountain is not established. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "title": "Places",
+   "lead": "The Mishkan in the desert, the place where the scrolls are kept, the place of immersion and an ancient synagogue.",
+   "scenes": [
+    {
+     "id": "mishkan",
+     "title": "The Mishkan — the Tabernacle",
+     "place": "Shemot 25–40, the desert",
+     "caption": "The portable tent where the people served God in the desert: the courtyard, the altar, the basin and the Mishkan itself with the Ark. The Torah describes its measures and structure, but much of any reconstruction remains a guess. Must be checked by a rabbi."
+    },
+    {
+     "id": "aron-kodesh-bimah",
+     "title": "The aron kodesh and the bimah",
+     "place": "A synagogue",
+     "caption": "In a synagogue the Torah scrolls are kept in the aron kodesh, a cabinet on the wall facing Jerusalem; the Torah is read from the bimah, a raised platform. The layout differs between communities: in some the bimah is in the middle, in others by the aron kodesh. Must be checked by a rabbi."
+    },
+    {
+     "id": "mikveh",
+     "title": "The mikveh",
+     "place": "A ritual pool",
+     "caption": "A mikveh is a pool of natural water used for immersion that renews ritual purity. Immersion in a mikveh is part of giyur. The structure and rules differ between movements and communities; a rabbi decides them. Must be checked by a rabbi."
+    },
+    {
+     "id": "altneuschul",
+     "title": "The Altneuschul",
+     "place": "Prague, 13th century",
+     "caption": "One of the oldest working synagogues in Europe, built in the Gothic style. By tradition, the remains of old sacred books lie in its attic. The model is an artistic reconstruction of the exterior. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "objects",
+   "title": "Objects and customs",
+   "lead": "Objects of Shabbat, festivals and daily life that add to the objects in the lessons.",
+   "scenes": [
+    {
+     "id": "tablets",
+     "title": "The Tablets of the Covenant",
+     "place": "Shemot 20, 31–34",
+     "caption": "Two stone tablets with the Ten Commandments, given to Moshe at Sinai. The rounded top is a later tradition; the Torah says they were stone and written on both sides. Must be checked by a rabbi."
+    },
+    {
+     "id": "ark-covenant",
+     "title": "The Ark of the Covenant",
+     "place": "Shemot 25:10–22",
+     "caption": "A chest of acacia wood overlaid with gold, with two keruvim on its cover. It held the tablets. The Torah gives the measurements; the look of the keruvim is the artist’s guess. Must be checked by a rabbi."
+    },
+    {
+     "id": "havdalah-set",
+     "title": "A havdalah set",
+     "place": "The end of Shabbat",
+     "caption": "Havdalah — “separation” between the holy and the weekday: blessings over wine, spices and a multi-wick candle. The set includes a cup, a spice box and a candle. Must be checked by a rabbi."
+    },
+    {
+     "id": "besamim",
+     "title": "A spice box",
+     "place": "Havdalah",
+     "caption": "The box of fragrant spices (besamim) is passed around at havdalah to “comfort the soul” as Shabbat departs. Spice boxes come in very different shapes. Must be checked by a rabbi."
+    },
+    {
+     "id": "dreidel",
+     "title": "The dreidel",
+     "place": "Hanukkah",
+     "caption": "A spinning top with four letters: nun, gimel, hey, shin — “a great miracle happened there” (in Israel: pey instead of shin). It is played at Hanukkah; the game is a custom, not a commandment. Must be checked by a rabbi."
+    },
+    {
+     "id": "tzedakah-box",
+     "title": "A tzedakah box",
+     "place": "Tzedakah",
+     "caption": "Tzedakah means righteous giving: helping those in need. Many homes and synagogues have a box where coins are dropped before Shabbat and holidays. The Torah teaches us to open our hand to the poor. Must be checked by a rabbi."
+    },
+    {
+     "id": "challah",
+     "title": "Challah",
+     "place": "Shabbat and holidays",
+     "caption": "The braided bread of Shabbat and festivals. Two challot recall the double portion of manna on Friday. The blessing “ha-motzi” is said over them. Must be checked by a rabbi."
+    },
+    {
+     "id": "matzah",
+     "title": "Matzah",
+     "place": "Pesach",
+     "caption": "Unleavened bread eaten at Pesach in memory of the Exodus: the people left Egypt so quickly that the dough had no time to rise. The rules of baking and supervision are set strictly by halacha. Must be checked by a rabbi."
+    },
+    {
+     "id": "kippah",
+     "title": "The kippah",
+     "place": "Everyday life",
+     "caption": "A head covering worn by Jews as a sign of reverence for God. Customs differ: some wear it always, others at prayer and study. The shape and colour of a kippah can point to different communities. Must be checked by a rabbi."
+    },
+    {
+     "id": "shabbat-table",
+     "title": "The Shabbat table",
+     "place": "Shabbat",
+     "caption": "A set table for welcoming Shabbat: candles, the kiddush cup, two challot, salt and food. The table is where the family rests and learns together. Table customs differ between communities. Must be checked by a rabbi."
+    }
+   ]
+  }
+ ]
+}

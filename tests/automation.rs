@@ -569,3 +569,8 @@ fn movement_tracks_reset_replay_and_the_torah_scroll_first() {
     assert!(file_json(&path).get("tracks").is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn scenes() {
+    run_script("11-scenes.jsonl");
+}

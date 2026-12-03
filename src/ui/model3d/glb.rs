@@ -315,12 +315,17 @@ fn with_mips(img: image::RgbaImage) -> Texture {
 
 #[cfg(test)]
 mod tests {
-    /// Every shipped GLB decodes (56 files; the decode is slow in a debug
+    /// Every shipped GLB decodes (80 files; the decode is slow in a debug
     /// build, so the files are spread over the available cores).
     #[test]
     fn shipped_models_parse() {
         let figures = (0..crate::figures::IDS.len() as u8).map(super::super::Model::Figure);
-        let all: Vec<_> = super::super::ALL.into_iter().chain(figures).collect();
+        let scenes = (0..crate::scenes::IDS.len() as u8).map(super::super::Model::Scene);
+        let all: Vec<_> = super::super::ALL
+            .into_iter()
+            .chain(figures)
+            .chain(scenes)
+            .collect();
         let threads = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
         let next = std::sync::atomic::AtomicUsize::new(0);
         std::thread::scope(|s| {

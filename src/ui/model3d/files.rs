@@ -6,7 +6,7 @@
 //! (macOS), `usr/share/shorashim/models` (AppImage) or `models/` in the
 //! working directory (Android unpacks its assets there). During
 //! development the files are read from `assets/3d/` and
-//! `assets/3d/figures/` in the crate root.
+//! `assets/3d/figures/` and `assets/3d/scenes/` in the crate root.
 //!
 //! A missing file is not fatal: the model stays a still picture.
 
@@ -41,6 +41,7 @@ fn candidates() -> Vec<PathBuf> {
         .join("assets")
         .join("3d");
     c.push(root.join("figures"));
+    c.push(root.join("scenes"));
     c.push(root);
     c
 }
@@ -92,7 +93,10 @@ mod tests {
         for m in crate::ui::model3d::Model::all() {
             assert!(find(m.key()).is_some(), "{}", m.key());
         }
-        for k in crate::figures::KEYS {
+        for k in crate::figures::KEYS
+            .iter()
+            .chain(crate::scenes::KEYS.iter())
+        {
             assert!(find(k).is_some(), "{k}");
         }
     }

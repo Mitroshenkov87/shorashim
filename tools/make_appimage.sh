@@ -26,7 +26,7 @@ cp -R "$root/content" "$appdir/usr/share/shorashim/content"
 cp -R "$root/assets/music" "$appdir/usr/share/shorashim/music"
 # 3D models (ritual objects + clothing figures), flat, read at run time.
 mkdir -p "$appdir/usr/share/shorashim/models"
-cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$appdir/usr/share/shorashim/models/"
+cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$root"/assets/3d/scenes/*.glb "$appdir/usr/share/shorashim/models/"
 cp "$root/LICENSE" "$root/NOTICE" "$appdir/usr/share/shorashim/"
 
 # Icon: WebP → PNG for the desktop (AppImage tools need PNG or SVG).
