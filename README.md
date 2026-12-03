@@ -8,15 +8,15 @@ One overall path carries you through named stages: **Beginning**, **Foundations*
 
 The course is written in the language of Torah and Tanakh — the Written and Oral Torah. It is consistently pro-Israel: Eretz Israel is the heritage the Torah gives the Jewish people, Jerusalem is the eternal undivided capital, and the State of Israel is the Jewish people’s return home.
 
-The latest test builds are in **[test-2026-12-03c](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**. They include the literacy path, the Clothing page and the Torah, places and objects page. They are **not a production release**. The last production release is [v1.0.0](https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.0.0).
+The latest test builds are in **[test-2026-12-03d](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03d)**. They include the literacy path, the Clothing page and the Torah, places and objects page. They are **not a production release**. The last production release is [v1.0.0](https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.0.0).
 
-**[Download Shorashim-Setup.exe](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-Setup.exe)** — Windows 10 or 11, for the current user, no administrator rights needed.
+**[Download Shorashim-Setup.exe](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03d/Shorashim-Setup.exe)** — Windows 10 or 11, for the current user, no administrator rights needed.
 
-**[Download Shorashim-macOS.dmg](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-macOS.dmg)** — Apple Silicon Mac (M1 or newer), macOS 11 or later.
+**[Download Shorashim-macOS.dmg](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03d/Shorashim-macOS.dmg)** — Apple Silicon Mac (M1 or newer), macOS 11 or later.
 
-**[Download Shorashim-x86_64.AppImage](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-x86_64.AppImage)** — Linux, 64-bit (x86_64); make it executable and run it, no installation needed.
+**[Download Shorashim-x86_64.AppImage](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03d/Shorashim-x86_64.AppImage)** — Linux, 64-bit (x86_64); make it executable and run it, no installation needed.
 
-**[Download Shorashim-Android-test-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-Android-test-arm64.apk)** — a debug-signed Android build, for testing only, not a store release.
+**[Download Shorashim-Android-test-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03d/Shorashim-Android-test-arm64.apk)** — a debug-signed Android build, for testing only, not a store release.
 
 So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel) and Linux (AppImage) builds are provided as well, but have not been tested by us yet.
 
@@ -82,7 +82,7 @@ A **reviewer mode** lets a rabbi or a tester open any part of the app without ch
 
 ## Download and install
 
-1. Open the **[latest test builds](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)** (not a production release).
+1. Open the **[latest test builds](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03d)** (not a production release).
 2. Download **`Shorashim-Setup.exe`** — that is the only file you need on Windows.
 3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts Shorashim.
 
@@ -90,7 +90,7 @@ Progress is stored separately, in `%APPDATA%\Shorashim`, and is left as it is if
 
 ### macOS
 
-1. Download **`Shorashim-macOS.dmg`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**.
+1. Download **`Shorashim-macOS.dmg`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03d)**.
 2. Open it and drag **Shorashim** onto **Applications**.
 3. The app is not signed with an Apple developer ID yet, so the first time macOS will not open it with a double click. Right-click (or Control-click) **Shorashim** in Applications and choose **Open**, then **Open** again. On macOS 15 or later, if there is no Open button, go to **System Settings → Privacy & Security** and click **Open Anyway**. After that it opens normally.
 
@@ -98,7 +98,7 @@ Progress is stored in `~/Library/Application Support/Shorashim`. The macOS build
 
 ### Linux
 
-1. Download **`Shorashim-x86_64.AppImage`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**.
+1. Download **`Shorashim-x86_64.AppImage`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03d)**.
 2. Make it executable and run it:
 
    ```sh
