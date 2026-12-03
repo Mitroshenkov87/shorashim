@@ -32,9 +32,38 @@ The script stages the course files, the music and the 3D models (`models/`, abou
 The app targets Android 16 (API 36) and runs from Android 8.0 (API 26)
 upwards, so older phones are not dropped. The result is a test build
 signed with the local debug key. It is not a store release and must not
-be uploaded to an app store. The `android` CI
-job builds the same APK and uploads it as the `shorashim-android-test-apk`
-artifact.
+be uploaded to an app store. On pull requests and on `main`, the
+`android` CI job builds the same test APK and uploads it as the
+`shorashim-android-test-apk` artifact. It is not attached to `v*`
+releases.
+
+## Building the official APK
+
+    tools/make_apk.sh --release aarch64-linux-android apk-out
+
+This uses the release profile and signs the APK with the official
+release key (apksigner v1, v2 and v3). The file is written as
+`apk-out/Shorashim-Android-arm64.apk`. The official keystore and its
+passwords live on the build machine, not in this repository. The script
+expects:
+
+- `SHORASHIM_RELEASE_KEYSTORE` — path to the keystore,
+- `SHORASHIM_RELEASE_STORE_PASS_FILE` — file containing the store password,
+- `SHORASHIM_RELEASE_KEY_PASS_FILE` — file containing the key password,
+- `SHORASHIM_RELEASE_KEY_ALIAS` — key alias (default: `shorashim`).
+
+`versionName` is the package version in `android/Cargo.toml` (currently
+1.1.0). `versionCode` is derived from that version by cargo-apk
+(1.1.0 becomes 16843008). On `v*` tags, CI builds this APK and attaches
+it to the GitHub release.
+
+A phone that already has a debug-signed test APK cannot update to this
+release APK in place: the two are signed with different keys. Uninstall
+the test build first, then install the official APK. Installing the
+official APK is a sideload (open the file on the phone; the system may
+ask you to allow installs from this source). Losing the official
+keystore means people who already installed this APK cannot update the
+app in place later.
 
 ## Files on the device
 
