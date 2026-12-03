@@ -1,5 +1,7 @@
 *.ico
 *.png
+# F-Droid Fastlane requires a PNG store icon.
+!fastlane/metadata/android/**/images/icon.png
 /.logs
 /logs
 /target
