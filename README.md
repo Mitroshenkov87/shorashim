@@ -1,18 +1,24 @@
 # Shorashim
 
-**[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS and Linux.
+**[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS, Linux and a test build for Android.
 
-Shorashim means “roots.” It is an offline app for Windows, macOS and Linux for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time. One overall path with named stages carries you from “Beginning” to “Ready for giyur” and on to further study; preparing for **giyur** and the **beit din** interview is one stage on that path.
+Shorashim means “roots.” It is a free, offline, native app (Rust and iced, Apache-2.0) for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time.
+
+One overall path carries you through named stages: **Beginning**, **Foundations**, **Practice**, **Depth**, **Ready for giyur**, **Going further** and **Talmid**. Preparing for **giyur** and the **beit din** interview is a high stage on that path, not the end of it. Study can go further.
 
 The course is written in the language of Torah and Tanakh — the Written and Oral Torah. It is consistently pro-Israel: Eretz Israel is the heritage the Torah gives the Jewish people, Jerusalem is the eternal undivided capital, and the State of Israel is the Jewish people’s return home.
 
-**[Download Shorashim-Setup.exe](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-Setup.exe)** — Windows 10 or 11, for the current user, no administrator rights needed.
+The latest test builds are in **[test-2026-12-03c](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**. They include the literacy path, the Clothing page and the Torah, places and objects page. They are **not a production release**. The last production release is [v1.0.0](https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.0.0).
 
-**[Download Shorashim-macOS.dmg](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-macOS.dmg)** — Apple Silicon Mac (M1 or newer), macOS 11 or later.
+**[Download Shorashim-Setup.exe](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-Setup.exe)** — Windows 10 or 11, for the current user, no administrator rights needed.
 
-**[Download Shorashim-x86_64.AppImage](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-x86_64.AppImage)** — Linux, 64-bit (x86_64); make it executable and run it, no installation needed.
+**[Download Shorashim-macOS.dmg](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-macOS.dmg)** — Apple Silicon Mac (M1 or newer), macOS 11 or later.
 
-So far we have tested Shorashim only on Windows. The macOS and Linux builds are provided as well, but have not been tested by us yet.
+**[Download Shorashim-x86_64.AppImage](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-x86_64.AppImage)** — Linux, 64-bit (x86_64); make it executable and run it, no installation needed.
+
+**[Download Shorashim-Android-test-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/download/test-2026-12-03c/Shorashim-Android-test-arm64.apk)** — a debug-signed Android build, for testing only, not a store release.
+
+So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel) and Linux (AppImage) builds are provided as well, but have not been tested by us yet.
 
 **[User guide](docs/Shorashim-User-Guide.pdf)** — a short PDF on installing the app and using each part of it.
 
@@ -20,9 +26,27 @@ So far we have tested Shorashim only on Windows. The macOS and Linux builds are 
 
 Learning Judaism is a path, not a cram session. Shorashim walks with you: short lessons, honest practice, and the questions a beit din actually asks — so you can answer in your own words, not from a memorized script.
 
-![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
+![The home screen, with the literacy path](docs/screenshots/home.webp)
 
-Open a 3D **Second Temple** and turn it with the mouse — look at it from every side. Other objects join your collection as you study.
+## One path of growing literacy
+
+The scale on the home screen and on **Progress** grows with everything you complete: lessons, holidays, culture, Torah, history, tests and the beit din trainer. **Ready for giyur** opens at 80%, once the beit din section has been read. After it come **Going further** (92%) and **Talmid** (the whole course, and 3000 XP of steady study). The decision of a giyur always rests with the beit din.
+
+![Progress: Ready for giyur on the literacy scale](docs/screenshots/progress.webp)
+
+## Clothing, Torah scenes, and a Temple you can turn
+
+The **Clothing** page shows how Jews dressed in different ages and communities, from the Exodus to today: 34 figures in eight eras, as 3D models you can turn. Every caption says it must be checked by a rabbi.
+
+![The Clothing page: a 3D figure you can turn](docs/screenshots/clothing.webp)
+
+**Torah, places and objects** gathers 24 models — the days of Creation, the parting of the sea, Sinai, the Mishkan, the mikveh, and objects of Shabbat and the festivals. Each caption says this is a study aid and an artistic image, not a ruling, and that it must be checked by a rabbi.
+
+![The parting of the sea, a 3D scene you can turn](docs/screenshots/scenes.webp)
+
+Open a 3D **Second Temple** in your collection and turn it with the mouse — look at it from every side. Other ritual objects join the shelf as you study.
+
+![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
 
 ## One stage on the path: the beit din
 
@@ -42,7 +66,9 @@ For those heading to giyur, the judges want to know who you are, why you have co
 
 **Ma'alot** is a 15-step ladder of knowledge, from easier questions to harder ones, with hints when you need them. Section **tests** and a general exam let you review your mistakes in peace.
 
-## Prayer, the calendar, and a Torah you can turn
+![Ma'alot, the quiz ladder](docs/screenshots/quiz.webp)
+
+## Prayer, the calendar, and quiet study
 
 **Prayers** come with Hebrew, a translation and a transliteration — the Shema, and more — so you can learn the words with your eyes and your mouth.
 
@@ -50,29 +76,29 @@ The **Jewish calendar** shows the date, the meaning of the day, the weekly Torah
 
 ![Jewish calendar](docs/screenshots/calendar.webp)
 
-The collection also holds other **3D objects** you can turn — a Torah scroll, a sukkah, and more. The **Clothing** page shows how Jews dressed in different ages and communities, from the Exodus to today, as 3D figures you can turn; every caption there says it must be checked by a rabbi. If you like, you can play quiet instrumental music (off by default, in Settings).
+If you like, you can play quiet instrumental music (off by default, in Settings).
 
 A **reviewer mode** lets a rabbi or a tester open any part of the app without changing a student’s progress.
 
 ## Download and install
 
-1. Open the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)**.
-2. Download **`Shorashim-Setup.exe`** — that is the only file you need.
-3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar) and the music, creates shortcuts, and starts Shorashim.
+1. Open the **[latest test builds](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)** (not a production release).
+2. Download **`Shorashim-Setup.exe`** — that is the only file you need on Windows.
+3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts Shorashim.
 
 Progress is stored separately, in `%APPDATA%\Shorashim`, and is left as it is if you install the app again. Everything works offline.
 
 ### macOS
 
-1. Download **`Shorashim-macOS.dmg`** from the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)**.
+1. Download **`Shorashim-macOS.dmg`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**.
 2. Open it and drag **Shorashim** onto **Applications**.
 3. The app is not signed with an Apple developer ID yet, so the first time macOS will not open it with a double click. Right-click (or Control-click) **Shorashim** in Applications and choose **Open**, then **Open** again. On macOS 15 or later, if there is no Open button, go to **System Settings → Privacy & Security** and click **Open Anyway**. After that it opens normally.
 
-Progress is stored in `~/Library/Application Support/Shorashim`.
+Progress is stored in `~/Library/Application Support/Shorashim`. The macOS build is for Apple Silicon only (M1 or newer), not Intel.
 
 ### Linux
 
-1. Download **`Shorashim-x86_64.AppImage`** from the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)**.
+1. Download **`Shorashim-x86_64.AppImage`** from the **[same test release](https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c)**.
 2. Make it executable and run it:
 
    ```sh
@@ -97,7 +123,7 @@ All course content must be checked by a rabbi. The checklists are:
 - [`docs/RABBI-REVIEW.md`](docs/RABBI-REVIEW.md)
 - [`docs/RABBI-REVIEW.en.md`](docs/RABBI-REVIEW.en.md)
 
-They share the same item ids (lessons, cards, questions, interview items, prayers and calendar days).
+They share the same item ids (lessons, cards, questions, interview items, prayers, calendar days, figures and scenes).
 
 If you are a rabbi or a knowledgeable reader and would like to help, please [open an issue](https://github.com/Mitroshenkov87/shorashim/issues/new) and cite the item id. The app helps you study; it does not replace a teacher.
 

@@ -14,11 +14,11 @@
     <h1 class="cover-title">Shorashim</h1>
     <p class="cover-subtitle">User Guide</p>
     <hr class="cover-rule">
-    <p class="cover-tagline">Foundations of Judaism, and a calm, step-by-step preparation for giyur and the beit din interview.</p>
+    <p class="cover-tagline">A path of growing literacy in Judaism. Ready for giyur is a high stage, not the end of the path.</p>
   </div>
   <div class="cover-bottom">
-    <div class="cover-version">Version 1.0.0</div>
-    An offline Windows app · Course content must be checked by a rabbi
+    <div class="cover-version">Test builds · December 2026</div>
+    An offline app for Windows, macOS and Linux · Course content must be checked by a rabbi
   </div>
 </section>
 
@@ -36,18 +36,20 @@
     <li><a href="#interview"><span class="num">8</span><span class="t">Beit din interview trainer</span></a></li>
     <li><a href="#calendar"><span class="num">9</span><span class="t">Jewish calendar</span></a></li>
     <li><a href="#prayers"><span class="num">10</span><span class="t">Prayers</span></a></li>
-    <li><a href="#progress"><span class="num">11</span><span class="t">Progress</span></a></li>
-    <li><a href="#settings"><span class="num">12</span><span class="t">Settings</span></a></li>
-    <li><a href="#rabbi"><span class="num">13</span><span class="t">Rabbi review</span></a></li>
+    <li><a href="#progress"><span class="num">11</span><span class="t">Progress and the literacy path</span></a></li>
+    <li><a href="#threed"><span class="num">12</span><span class="t">Clothing, Torah scenes, and the collection</span></a></li>
+    <li><a href="#settings"><span class="num">13</span><span class="t">Settings</span></a></li>
+    <li><a href="#rabbi"><span class="num">14</span><span class="t">Rabbi review</span></a></li>
   </ol>
-  <p class="preface">This guide describes Shorashim 1.0.0: how to install the app, find your way around, and use each part of the course. The app helps you study; it does not replace a teacher.</p>
+  <p class="preface">This guide describes the current test builds of Shorashim (December 2026): how to install the app, find your way around, and use each part of the course. They are not a production release; the last production release is v1.0.0. The app helps you study; it does not replace a teacher.</p>
 </section>
 
 <section class="section first" id="about">
   <h2 data-running="About the app"><span class="num">1</span>About the app</h2>
-  <p class="lead">Shorashim (Hebrew for “roots”) is an offline Windows app for studying the foundations of Judaism and for calm, step-by-step preparation for <strong>giyur</strong> and the <strong>beit din</strong> interview.</p>
+  <p class="lead">Shorashim (Hebrew for “roots”) is a free, offline app for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time.</p>
+  <p>One overall path carries you through named stages: Beginning, Foundations, Practice, Depth, Ready for giyur, Going further, and Talmid. Preparing for <strong>giyur</strong> and the <strong>beit din</strong> interview is a high stage on that path, not the end of it. Study can go further. The decision of a giyur always rests with the beit din.</p>
   <p>The course is written in the language of Torah and Tanakh — the Written and Oral Torah. It is consistently pro-Israel: Eretz Israel is the heritage the Torah gives the Jewish people, Jerusalem is the eternal undivided capital, and the State of Israel is the Jewish people’s return home.</p>
-  <p>The app is meant to be used every day in short sittings: a lesson of about five to ten minutes, a few flashcards, a step on the Ma’alot ladder, or a handful of interview questions. Nothing here replaces a teacher. The materials need review by a rabbi of your community; the app helps you study.</p>
+  <p>The app is meant to be used every day in short sittings: a lesson of about five to ten minutes, a few flashcards, a step on the Ma’alot ladder, a look at a 3D figure or a Torah scene, or a handful of interview questions. Nothing here replaces a teacher. The materials, the figures and the scenes need review by a rabbi of your community; the app helps you study.</p>
   <figure class="shot">
     <div class="frame"><img src="shots/welcome.jpg" alt="The Shorashim welcome screen"></div>
     <figcaption>The welcome screen, shown the first time you open the app.</figcaption>
@@ -56,13 +58,16 @@
 
 <section class="section" id="install">
   <h2 data-running="Install and first launch"><span class="num">2</span>Install and first launch</h2>
-  <p>Shorashim runs on Windows&nbsp;10 or Windows&nbsp;11. You do not need administrator rights. The only file you need is the installer, <span class="file">Shorashim-Setup.exe</span>.</p>
+  <p>The current builds are test builds from 3&nbsp;December&nbsp;2026 (<a href="https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c">test-2026-12-03c</a>). They are not a production release. The last production release is <a href="https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.0.0">v1.0.0</a>.</p>
+  <p>On Windows&nbsp;10 or Windows&nbsp;11 you do not need administrator rights. The only file you need is the installer, <span class="file">Shorashim-Setup.exe</span>. Builds for macOS (Apple Silicon only, no Intel) and Linux (an AppImage) are provided as well. So far we have tested Shorashim only on Windows; we have not yet tested the macOS and Linux builds ourselves. A debug-signed Android APK is also in the same test release, for testing only, not a store build.</p>
   <ol>
-    <li>Open the latest release: <a href="https://github.com/Mitroshenkov87/shorashim/releases/latest">github.com/Mitroshenkov87/shorashim/releases/latest</a>.</li>
-    <li>Download <span class="file">Shorashim-Setup.exe</span>.</li>
-    <li>Run the installer. It unpacks the program, the <span class="file">content</span> folder (lessons, cards, questions, prayers and the calendar) and the music, creates shortcuts, and starts Shorashim.</li>
+    <li>Open the test release: <a href="https://github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c">github.com/Mitroshenkov87/shorashim/releases/tag/test-2026-12-03c</a>.</li>
+    <li>On Windows, download <span class="file">Shorashim-Setup.exe</span>. On a Mac, download <span class="file">Shorashim-macOS.dmg</span>. On Linux, download <span class="file">Shorashim-x86_64.AppImage</span>.</li>
+    <li>Windows: run the installer. It unpacks the program, the <span class="file">content</span> folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts Shorashim.</li>
+    <li>macOS: open the disk image and drag Shorashim onto Applications. The app is not signed with an Apple developer ID yet, so the first time you must right-click (or Control-click) it and choose <span class="ui">Open</span>, then <span class="ui">Open</span> again. On macOS&nbsp;15 or later, if there is no Open button, go to System Settings → Privacy &amp; Security and click Open Anyway.</li>
+    <li>Linux: make the AppImage executable (<span class="file">chmod +x Shorashim-x86_64.AppImage</span>) and run it. If your system has no FUSE, run it as <span class="file">./Shorashim-x86_64.AppImage --appimage-extract-and-run</span>.</li>
   </ol>
-  <p>Progress is stored separately, in <span class="path">%APPDATA%\Shorashim</span>, and is left as it is if you install the app again. Everything works offline: once the installer has finished, you do not need a network connection to study.</p>
+  <p>Progress is stored separately — on Windows in <span class="path">%APPDATA%\Shorashim</span>, on macOS in <span class="path">~/Library/Application Support/Shorashim</span>, on Linux in <span class="path">~/.local/share/Shorashim</span> — and is left as it is if you install the app again. Everything works offline: once the files are in place, you do not need a network connection to study.</p>
   <p>The first time the app opens, you will see the welcome screen. Read the short note about rabbi review, then press <span class="ui">Start</span>. You will be asked to choose a movement — Orthodox, Conservative (Masorti), or Reform. Each movement is presented on its own terms, with equal care, and each keeps its own progress. You can change this later in Settings, or with the level switch at the top of the home screen.</p>
 </section>
 
@@ -71,7 +76,7 @@
   <p>After the welcome screen, Shorashim opens on <span class="ui">Lessons</span> — the home view. The left sidebar is the main way around the app. The main pane shows today’s study at a glance.</p>
   <figure class="shot">
     <div class="frame"><img src="shots/home.jpg" alt="The Shorashim home screen"></div>
-    <figcaption>Home: the daily goal, Ma’alot, the interview trainer, and the item of the day.</figcaption>
+    <figcaption>Home: the literacy path, the daily goal, and today’s study.</figcaption>
   </figure>
   <h3>The daily strip</h3>
   <p>At the top you will see today’s <span class="ui">XP</span> toward the daily goal (20&nbsp;XP), how many days in a row you have met the goal, and how many flashcards are due today. One lesson marked as read gives 10&nbsp;XP. A hint under the strip tells you how much is still needed for the day.</p>
@@ -79,12 +84,14 @@
   <ul>
     <li><span class="ui">Lessons</span> — the eight sections of the course, and this home view.</li>
     <li><span class="ui">Calendar</span> — the Jewish date, the day’s meaning, the weekly Torah portion, and candle and fast times.</li>
-    <li><span class="ui">The Land</span> — a map of Eretz Israel. The default view, <span class="ui">Israel today</span>, follows official Israeli maps. Separate layers show the bounds of the Land in the Torah and the tribal allotments. This guide does not walk through the map; open it from the sidebar or from the card on the home screen when you want it.</li>
+    <li><span class="ui">The Land</span> — a map of Eretz Israel. This guide does not walk through it; open it from the sidebar when you want it.</li>
+    <li><span class="ui">Clothing</span> — thirty-four 3D figures in eight eras, from the Exodus to today, that you can turn.</li>
+    <li><span class="ui">Torah, places and objects</span> — twenty-four 3D models, including the days of Creation and the parting of the sea.</li>
     <li><span class="ui">Prayers</span> — prayers and blessings for each day, with Hebrew, a translation and a transliteration.</li>
     <li><span class="ui">Flashcards</span> — spaced repetition of what you have already read.</li>
     <li><span class="ui">Quiz</span> — Ma’alot, the fifteen-step ladder of knowledge.</li>
     <li><span class="ui">Tests</span> — a knowledge check for each section, and a general exam.</li>
-    <li><span class="ui">Progress</span> — your level, statistics, and the collection of objects you have unlocked.</li>
+    <li><span class="ui">Progress</span> — the literacy path, your statistics, and the collection of objects you have unlocked.</li>
     <li><span class="ui">Settings</span> — movement, theme, font, reviewer mode, and other options.</li>
     <li><span class="ui">Sources</span> — a reading list for going further.</li>
   </ul>
@@ -105,6 +112,10 @@
     <li>Beit din</li>
   </ol>
   <p>Open a section, then open a lesson. The text is written at the movement you chose: Orthodox, Conservative (Masorti), or Reform. Where the movements differ, the lesson says so plainly, and each is described on its own terms.</p>
+  <figure class="shot">
+    <div class="frame"><img src="shots/section.jpg" alt="A course section, with its lessons"></div>
+    <figcaption>A course section. Open a lesson from the list, or switch to Prepare when you are ready for the test.</figcaption>
+  </figure>
   <figure class="shot">
     <div class="frame"><img src="shots/lesson.jpg" alt="A lesson in the Foundations section"></div>
     <figcaption>A lesson in Foundations. The badge “Awaiting a rabbi’s review” means the wording is still to be checked.</figcaption>
@@ -151,6 +162,10 @@
     <li><span class="ui">Ask the rabbi</span> — a steer toward the source, not the letter of the answer.</li>
   </ul>
   <p>A timer is optional: no timer, 30 seconds, or 20 seconds for each question. If the time runs out, the answer is counted as wrong. You can set this on the Ma’alot start screen or in Settings. Answers can also be chosen from the keyboard (A–D or 1–4).</p>
+  <figure class="shot">
+    <div class="frame"><img src="shots/quiz.jpg" alt="Ma’alot, the quiz ladder"></div>
+    <figcaption>Ma’alot: a fifteen-step ladder, with hints when you need them.</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="tests">
@@ -208,8 +223,13 @@
 </section>
 
 <section class="section" id="progress">
-  <h2 data-running="Progress"><span class="num">11</span>Progress</h2>
-  <p>Open <span class="ui">Progress</span> in the sidebar for a picture of your study: the daily goal, your streak, total XP, and how ready you are in each part of the course.</p>
+  <h2 data-running="Progress"><span class="num">11</span>Progress and the literacy path</h2>
+  <p>Open <span class="ui">Progress</span> in the sidebar for a picture of your study: the daily goal, your streak, total XP, and the one literacy path that grows with everything you complete.</p>
+  <p>The path has seven named stages: <strong>Beginning</strong> (from the start), <strong>Foundations</strong> (15%), <strong>Practice</strong> (35%), <strong>Depth</strong> (60%), <strong>Ready for giyur</strong> (80%, once the beit din section has been read), <strong>Going further</strong> (92%), and <strong>Talmid</strong> (the whole course, and 3&nbsp;000&nbsp;XP of steady study). Lessons and course sections carry most of the weight; Ma’alot, the interview trainer and the exams each add a smaller share. Ready for giyur is a high stage, not the last one.</p>
+  <figure class="shot">
+    <div class="frame"><img src="shots/progress.jpg" alt="The literacy path on the Progress screen"></div>
+    <figcaption>The literacy path on Progress. Ready for giyur is a high stage; Going further and Talmid come after it.</figcaption>
+  </figure>
   <p><strong>XP</strong> is given for the work itself: 10 for a lesson marked as read, 1 for each graded flashcard (a “Didn’t recall” still counts, because the work was done), 5 for a finished deck, 20 for a passed section test (plus 10 for a perfect score), 2 for each correct answer on Ma’alot, 15 for a practice beit din, and 1 for each correct answer in a self-check, a rehearsal, or a review of mistakes.</p>
   <p>The <strong>streak</strong> is how many days in a row you have met the daily goal. If today’s goal is not yet met, the streak is safe until the end of the day. Every seven days of a streak earns a <strong>streak freeze</strong> (you can hold up to two). If you miss a day, a freeze is used automatically and the streak survives.</p>
   <p>The same screen also shows readiness for the interview trainer, and the <span class="ui">Item collection</span>. Each object is added to the shelf when you read the lesson that mentions it — a Torah scroll, a tallit, Shabbat candles, and others. Open an object to turn it with the mouse and read a short note about it. Here the Second Temple is open. The <span class="ui">Item of the Day</span> on the home screen is drawn from this collection.</p>
@@ -220,8 +240,23 @@
   <p>Each movement keeps its own progress. If you switch from Orthodox to Reform, or the other way, you will see the path you have already walked in that movement, not a shared score mixed together.</p>
 </section>
 
+<section class="section" id="threed">
+  <h2 data-running="Clothing and Torah scenes"><span class="num">12</span>Clothing, Torah scenes, and the collection</h2>
+  <p>The <span class="ui">Clothing</span> page shows how Jews dressed in different ages and communities, from the Exodus to today: 34 figures in eight eras, as 3D models you can turn. Open a figure, drag to turn it, scroll to zoom, and double-click to reset the view.</p>
+  <figure class="shot">
+    <div class="frame"><img src="shots/clothing.jpg" alt="The Clothing page, a 3D figure you can turn"></div>
+    <figcaption>Clothing: a 3D figure you can turn. Every caption must be checked by a rabbi.</figcaption>
+  </figure>
+  <p><span class="ui">Torah, places and objects</span> gathers 24 models — the days of Creation, the parting of the sea, Sinai, the Mishkan, the mikveh, and objects of Shabbat and the festivals. Each caption says this is a study aid and an artistic image, not a ruling, and that it must be checked by a rabbi.</p>
+  <figure class="shot">
+    <div class="frame"><img src="shots/scenes.jpg" alt="The parting of the sea, a 3D scene you can turn"></div>
+    <figcaption>The parting of the sea, on the Torah, places and objects page.</figcaption>
+  </figure>
+  <p>Some section pages also offer a short link, <span class="ui">In 3D: on this topic</span>, when a model belongs with that lesson.</p>
+</section>
+
 <section class="section" id="settings">
-  <h2 data-running="Settings"><span class="num">12</span>Settings</h2>
+  <h2 data-running="Settings"><span class="num">13</span>Settings</h2>
   <p><span class="ui">Settings</span> is where you fit the app to how you study. The options below are the ones you will use most.</p>
   <figure class="shot">
     <div class="frame"><img src="shots/settings.jpg" alt="The Settings screen"></div>
@@ -243,8 +278,8 @@
 </section>
 
 <section class="section" id="rabbi">
-  <h2 data-running="Rabbi review"><span class="num">13</span>Rabbi review</h2>
-  <p>All course content must be checked by a rabbi. A lesson, a card, a question or a prayer may still show the badge <span class="ui">Awaiting a rabbi’s review</span> until that check is complete. The checklists, with a stable id for every item (lessons, cards, questions, interview items, prayers, calendar days and map notes), are in the project documentation:</p>
+  <h2 data-running="Rabbi review"><span class="num">14</span>Rabbi review</h2>
+  <p>All course content must be checked by a rabbi. A lesson, a card, a question or a prayer may still show the badge <span class="ui">Awaiting a rabbi’s review</span> until that check is complete. The same is true of every 3D figure and every scene: the caption on the model itself says it must be checked by a rabbi. The checklists, with a stable id for every item (lessons, cards, questions, interview items, prayers, calendar days, figures and scenes), are in the project documentation:</p>
   <ul>
     <li><a href="https://github.com/Mitroshenkov87/shorashim/blob/main/docs/RABBI-REVIEW.md">docs/RABBI-REVIEW.md</a></li>
     <li><a href="https://github.com/Mitroshenkov87/shorashim/blob/main/docs/RABBI-REVIEW.en.md">docs/RABBI-REVIEW.en.md</a></li>
