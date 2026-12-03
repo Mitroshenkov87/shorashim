@@ -111,3 +111,30 @@ belongs in «Кашрут» (signs of kosher fish) and in «Предмет дн�
 Runtime: `src/ui/model3d` (GLB reader, wgpu shader widget). Debug hooks: `SHORASHIM_3D_STATS=1` (fps and 3D-pass
 time to stderr), `SHORASHIM_3D_YAW=<rad>` (fixed angle, no idle spin), `SHORASHIM_3D_MSAA=1` (no MSAA),
 `SHORASHIM_3D_SIZE=<px>` (fixed model size on all cards; by default 190–280 px, scaled with the reading column).
+
+## Where the GLB files live (run time, not in the binary)
+
+The `.glb` files are **not** compiled into the program (`include_bytes!` is used only for the small WebP
+stills). They are read at run time from a `models/` folder (`src/ui/model3d/files.rs`): next to the
+exe (Windows installer, portable zip), `Contents/Resources/models` (macOS app), `usr/share/shorashim/models`
+(AppImage) and `models/` in the app's `res` folder on Android (APK assets, `android/apk-assets/models`).
+In a checkout the files are read from `assets/3d/` (ritual objects) and `assets/3d/figures/` (clothing
+figures). Packaging copies both folders flat into `models/`. A missing file only leaves the model as
+its still picture. `SHORASHIM_MODELS=<dir>` points the app at another folder.
+
+## Clothing figures («Одежда», `assets/3d/figures/fig-<id>.glb`)
+
+Thirty-four standing figures made with Tripo Studio (the full-size sources are not kept in this
+repository). Each is shrunk with
+
+    blender -b --factory-startup --python tools/3d/optimize_figure.py -- in.glb fig-<id>.glb 80000 2048 1024 [yaw_deg]
+
+which decimates to ~80k triangles, bakes the node transform and a yaw into the vertices (Tripo's
+exports face +X in Blender, so `-90` makes them face the camera in glTF; the site downloads already
+face the right way, `0`), keeps the base colour at 2048 px and normal/ORM at 1024 px, and writes WebP
+textures. About 2–4 MB per figure. The stills (`fig-<id>.webp`, 512 px) come from `still.py` with
+pitch `0.1`.
+
+The ids and the order of the figures are in `src/figures.rs` (`IDS`); the texts (title, place,
+caption in the two languages) are in `content/<lang>/figures.json`. A test requires every caption to
+end with «Нужно проверить у раввина.» / "Must be checked by a rabbi."

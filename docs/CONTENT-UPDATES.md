@@ -92,7 +92,7 @@ stay. `SHORASHIM_LANG=en|ru` overrides the language for one run
 ## Ship a content fix (installer only)
 
 People get the app only as **`Shorashim-Setup.exe`**: a small setup program
-with the app, `content/`, music and licences appended to it. Running it
+with the app, `content/`, music, the 3D models (`models/`) and licences appended to it. Running it
 installs (or updates) everything into `%LOCALAPPDATA%\Programs\Shorashim`.
 The `content` folder is replaced whole, so removed files do not linger.
 Progress (`%APPDATA%\Shorashim\progress.json`) is never touched.
@@ -118,8 +118,8 @@ A full build (what CI does on Windows after `cargo build --release`):
 ```sh
 python tools/make_setup.py --stub target/release/shorashim-setup.exe \
     --exe target/release/shorashim.exe --ctl target/release/shorashim-ctl.exe \
-    --content content --music assets/music --extra LICENSE NOTICE \
-    --out dist/Shorashim-Setup.exe
+    --content content --music assets/music --models assets/3d assets/3d/figures \
+    --extra LICENSE NOTICE --out dist/Shorashim-Setup.exe
 ```
 
 Publishing a release is a separate, explicit step. Neither tool uploads

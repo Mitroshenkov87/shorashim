@@ -3,6 +3,7 @@ pub mod calendar;
 pub mod cards;
 pub mod eretz;
 pub mod exam;
+pub mod figures;
 pub mod interview;
 pub mod lesson;
 pub mod level;
@@ -49,6 +50,7 @@ pub enum Current {
     Settings(settings::Screen),
     Interview(interview::Screen),
     Prayers(prayers::Screen),
+    Figures(figures::Screen),
 }
 
 #[derive(Debug, Clone)]
@@ -68,6 +70,7 @@ pub enum Msg {
     Settings(settings::Msg),
     Interview(interview::Msg),
     Prayers(prayers::Msg),
+    Figures(figures::Msg),
 }
 
 impl Current {
@@ -88,6 +91,7 @@ impl Current {
             Route::Settings => Current::Settings(settings::Screen::new(ctx, route)),
             Route::Interview(_) => Current::Interview(interview::Screen::new(ctx, route)),
             Route::Prayers(_) => Current::Prayers(prayers::Screen::new(ctx, route)),
+            Route::Figures(_) => Current::Figures(figures::Screen::new(ctx, route)),
         }
     }
 
@@ -108,6 +112,7 @@ impl Current {
             (Current::Settings(s), Msg::Settings(m)) => s.update(ctx, m),
             (Current::Interview(s), Msg::Interview(m)) => s.update(ctx, m),
             (Current::Prayers(s), Msg::Prayers(m)) => s.update(ctx, m),
+            (Current::Figures(s), Msg::Figures(m)) => s.update(ctx, m),
             _ => Action::None, // stale message from a previous screen
         }
     }
@@ -129,6 +134,7 @@ impl Current {
             Current::Settings(s) => s.view(ctx).map(Msg::Settings),
             Current::Interview(s) => s.view(ctx).map(Msg::Interview),
             Current::Prayers(s) => s.view(ctx).map(Msg::Prayers),
+            Current::Figures(s) => s.view(ctx).map(Msg::Figures),
         }
     }
 
@@ -162,6 +168,7 @@ impl Current {
             Current::Settings(s) => s.subscription().map(Msg::Settings),
             Current::Interview(s) => s.subscription().map(Msg::Interview),
             Current::Prayers(s) => s.subscription().map(Msg::Prayers),
+            Current::Figures(s) => s.subscription().map(Msg::Figures),
         }
     }
 

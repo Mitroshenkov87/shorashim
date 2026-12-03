@@ -315,15 +315,30 @@ fn with_mips(img: image::RgbaImage) -> Texture {
 
 #[cfg(test)]
 mod tests {
+    /// Every shipped GLB decodes (56 files; the decode is slow in a debug
+    /// build, so the files are spread over the available cores).
     #[test]
-    fn embedded_models_parse() {
-        for model in super::super::ALL {
-            check(super::parse(model.glb()).unwrap_or_else(|e| panic!("{model:?}: {e}")));
-            assert!(
-                image::load_from_memory(model.still()).is_ok(),
-                "{model:?} still"
-            );
-        }
+    fn shipped_models_parse() {
+        let figures = (0..crate::figures::IDS.len() as u8).map(super::super::Model::Figure);
+        let all: Vec<_> = super::super::ALL.into_iter().chain(figures).collect();
+        let threads = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        std::thread::scope(|s| {
+            for _ in 0..threads {
+                s.spawn(|| {
+                    loop {
+                        let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                        let Some(&model) = all.get(i) else { break };
+                        let bytes = model.glb().unwrap_or_else(|e| panic!("{model:?}: {e}"));
+                        check(super::parse(&bytes).unwrap_or_else(|e| panic!("{model:?}: {e}")));
+                        assert!(
+                            image::load_from_memory(model.still()).is_ok(),
+                            "{model:?} still"
+                        );
+                    }
+                });
+            }
+        });
     }
 
     fn check(m: super::Mesh) {

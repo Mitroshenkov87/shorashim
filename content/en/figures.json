@@ -1,0 +1,268 @@
+{
+ "version": 1,
+ "reviewStatus": "needs rabbinic review",
+ "intro": "How Jews dressed in different ages and communities, from the shepherds of Canaan to today. You can turn and zoom each figure. This is a teaching aid, not a ruling and not a guarantee of accuracy.",
+ "note": "Dress tied to commandments (tzitzit, tallit, tefillin, the vestments of the kohanim) and the question of who wears what are matters of halakha and communal custom. Every caption must be checked by a rabbi.",
+ "groups": [
+  {
+   "id": "torah-era",
+   "title": "The patriarchs and the Exodus",
+   "lead": "The world of the Torah: shepherds of Canaan and the generation that left Egypt. The Torah tells of events, not of tailoring, so these are cautious reconstructions.",
+   "figures": [
+    {
+     "id": "patriarch",
+     "title": "A shepherd of the patriarchs’ age",
+     "place": "Canaan, Middle Bronze Age",
+     "caption": "A herdsman from the world of Avraham, Yitzchak and Yaakov (Bereshit): a coarse woollen wrap over a short linen tunic, a belt, sandals, a staff and a water jug at the hip. None of the later rabbinic dress exists yet. This is a cautious reconstruction, not a halakhic model. Must be checked by a rabbi."
+    },
+    {
+     "id": "exodus-man",
+     "title": "An Israelite of the Exodus",
+     "place": "Egypt and Sinai, Late Bronze Age",
+     "caption": "A man of the Exodus generation (Shemot): a tunic, a rectangular mantle (simlah) with fringes at the corners, a belt, sandals, a linen head wrap and a staff. The fringes are shown as a possible early form; this is not a model for how tzitzit are made or worn. Must be checked by a rabbi."
+    },
+    {
+     "id": "exodus-woman",
+     "title": "An Israelite woman of the Exodus",
+     "place": "Egypt and Sinai, Late Bronze Age",
+     "caption": "A woman of the same generation: a long tunic, a mantle with a veil over her head, a belt and sandals, with a clay water jar in her arm. Plain, modest dress without theatrical show. Must be checked by a rabbi."
+    },
+    {
+     "id": "exodus-child",
+     "title": "A child of the Exodus",
+     "place": "Egypt and Sinai, Late Bronze Age",
+     "caption": "A boy of about nine in a plain linen tunic and sandals, with a travel bundle beside him. Children left Egypt with everyone else, and they belong on this page too. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "first-temple",
+   "title": "The First Temple",
+   "lead": "Judea in the days of the First Temple: priests and householders. Sacred vestments are easy to get wrong, so the caveat matters most here.",
+   "figures": [
+    {
+     "id": "kohen-gadol",
+     "title": "The High Priest (Kohen Gadol)",
+     "place": "The Temple in Jerusalem",
+     "caption": "The vestments of the High Priest are described in the Torah (Shemot, Tetzaveh): a linen tunic, a blue robe with bells, the ephod, the breastplate with twelve stones, a sash, a turban and a gold frontlet. The frontlet is shown here with no inscription. This model only illustrates the description; the exact look of the vestments is not known. Must be checked by a rabbi."
+    },
+    {
+     "id": "judean-elder",
+     "title": "A Judean elder",
+     "place": "Kingdom of Judah, late First Temple period",
+     "caption": "A grey-bearded householder of Judah, not a priest: a long linen tunic, a heavy striped woollen mantle, a belt, sandals, a head cloth and a staff. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "second-temple",
+   "title": "The Second Temple and the Talmud",
+   "lead": "From Jerusalem in the days of the Second Temple to the academies of Babylonia, where the Talmud took shape.",
+   "figures": [
+    {
+     "id": "second-temple-man",
+     "title": "A man of Jerusalem",
+     "place": "Judea, late Second Temple period",
+     "caption": "A Judean layman: a pale linen tunic to the knee, a woollen mantle with fringes at the corners (the Torah mentions the fringes, Bamidbar 15), a belt and sandals. No hats and none of the later European dress. Must be checked by a rabbi."
+    },
+    {
+     "id": "second-temple-woman",
+     "title": "A woman of Jerusalem",
+     "place": "Judea, late Second Temple period",
+     "caption": "A pilgrim or a woman of the city: a long sleeved tunic, a mantle, a linen veil over her hair, a belt, sandals and a woven basket. The only ornament is a simple ring. Must be checked by a rabbi."
+    },
+    {
+     "id": "amora-babylonia",
+     "title": "A Babylonian sage (amora)",
+     "place": "Sasanian Iraq, 3rd–5th century",
+     "caption": "An elderly teacher of the Oral Torah: a large wrapped turban, a long sleeved woollen robe, a cloak, a sash and soft shoes. He is a teacher of the Talmud, not a Temple priest; the reconstruction follows the dress of the region. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "medieval",
+   "title": "The Middle Ages",
+   "lead": "Sephardim, Ashkenazim and the Jews of the Muslim East: communities lived in different lands and dressed differently.",
+   "figures": [
+    {
+     "id": "sephardi-man",
+     "title": "A Sephardi scholar",
+     "place": "Spain, 13th–14th century",
+     "caption": "A scholar or householder of Castile and Aragon: a long blue tunic, a sleeveless red-brown mantle, a soft red cap, a belt with a pouch and leather shoes. This is not the Ottoman dress of a later age. Must be checked by a rabbi."
+    },
+    {
+     "id": "sephardi-woman",
+     "title": "A Sephardi woman",
+     "place": "Spain, 13th–14th century",
+     "caption": "A long sleeved teal gown, an ochre sleeveless bodice, a belt and a white veil covering her hair and neck. Modest, with no theatrical excess. Must be checked by a rabbi."
+    },
+    {
+     "id": "ashkenazi-man",
+     "title": "An Ashkenazi man in Germany",
+     "place": "Holy Roman Empire, 13th–14th century",
+     "caption": "A bearded man in a tunic, a mantle and a pointed “Jewish hat” (Judenhut). The hat was often imposed by the authorities as a mark of difference, not a custom the community chose; it is shown to explain history, not as a model. Must be checked by a rabbi."
+    },
+    {
+     "id": "mizrahi-man",
+     "title": "A Jew of Baghdad",
+     "place": "Iraq or Syria, 11th–13th century",
+     "caption": "A scholar of the Muslim East: a white turban, a long blue-grey robe, a light cloak over it, a wide sash and soft shoes. Unlike both Iberian Sephardi dress and later Ottoman dress. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "communities",
+   "title": "Communities around the world",
+   "lead": "Jewish communities from Yemen and Ethiopia to India and China, in the dress of the 18th to early 20th century. Each is a full part of the Jewish people.",
+   "figures": [
+    {
+     "id": "yemenite-man",
+     "title": "A Yemenite Jew",
+     "place": "Yemen, early 20th century",
+     "caption": "A man of the Temani community: a white turban, a long white shirt, a leather belt, a striped shawl over the shoulder and sandals. Must be checked by a rabbi."
+    },
+    {
+     "id": "yemenite-woman",
+     "title": "A Yemenite Jewish woman",
+     "place": "Yemen, early 20th century",
+     "caption": "An everyday or Shabbat dress: dark and long, with embroidered cuffs and hem and a scarf on the head. Temani festive dress has many variants; this is only one of them. Must be checked by a rabbi."
+    },
+    {
+     "id": "beta-israel-man",
+     "title": "Beta Israel",
+     "place": "Ethiopia, the Gondar highlands",
+     "caption": "A man of the Beta Israel community (Ethiopian Jews): a white cotton shamma draped over a shirt, a head cloth and a walking staff. This is a full Jewish community, not an exotic aside. Must be checked by a rabbi."
+    },
+    {
+     "id": "bukharan-man",
+     "title": "A Bukharan Jew",
+     "place": "Central Asia, late 19th century",
+     "caption": "A striped chapan in blue, red and white, a sash, a small cap wound with a turban and boots. Must be checked by a rabbi."
+    },
+    {
+     "id": "georgian-woman",
+     "title": "A Georgian Jewish woman",
+     "place": "Georgia, 19th century",
+     "caption": "A long burgundy dress with a belt and embroidered trim, and a white veil over her head. Dress of the Georgian Jewish community of the Caucasus, whose roots go back to antiquity. Must be checked by a rabbi."
+    },
+    {
+     "id": "mountain-jew-man",
+     "title": "A Mountain Jew",
+     "place": "Eastern Caucasus, late 19th century",
+     "caption": "A long dark woollen coat (chokha), a tall fur cap, a belt and soft boots. No weapons are shown. Must be checked by a rabbi."
+    },
+    {
+     "id": "bene-israel-man",
+     "title": "Bene Israel",
+     "place": "India, the Konkan coast, 19th century",
+     "caption": "A man of the Bene Israel community: a white shirt and trousers, a simple white cap, a white cloth over the shoulder and sandals. Distinct from the Cochin Jews. Must be checked by a rabbi."
+    },
+    {
+     "id": "cochin-woman",
+     "title": "A Cochin Jewish woman",
+     "place": "India, Kerala, 19th century",
+     "caption": "A white sari with a gold border over a green blouse, and a white cloth on the head. The Cochin (Malabar) Jews are a community of their own and are not to be merged with the Bene Israel. Must be checked by a rabbi."
+    },
+    {
+     "id": "moroccan-woman",
+     "title": "A Moroccan Jewish woman",
+     "place": "Morocco, 19th century",
+     "caption": "A festive wine-red velvet kaftan with gold embroidery, a golden belt, a veil over her hair and shoes. Must be checked by a rabbi."
+    },
+    {
+     "id": "ottoman-man",
+     "title": "An Ottoman Jew",
+     "place": "Istanbul or Salonica, 18th century",
+     "caption": "A blue turban, a long pale blue robe (entari), a fur coat over it, a sash and yellow boots. The world that received the exiles from Spain. Must be checked by a rabbi."
+    },
+    {
+     "id": "kaifeng-man",
+     "title": "A Jew of Kaifeng",
+     "place": "China, Qing dynasty, 18th century",
+     "caption": "A dark blue silk robe with wide sleeves, a belt, a dark cap and cloth shoes. Few pictures of the Kaifeng community survive, and no ritual objects are invented here. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "modern-europe",
+   "title": "The modern age: Europe",
+   "lead": "Eastern Europe and Germany in the 19th century: three different looks, three paths of one people.",
+   "figures": [
+    {
+     "id": "hasidic-man",
+     "title": "A Hasidic man",
+     "place": "Eastern Europe, 19th century",
+     "caption": "A long black coat, a broad fur hat, a belt, white stockings and a beard. Nineteenth-century dress without later details. Must be checked by a rabbi."
+    },
+    {
+     "id": "litvak-scholar",
+     "title": "A Lithuanian scholar (Litvak)",
+     "place": "Lithuania, 19th century",
+     "caption": "A long dark frock coat, a waistcoat, a brimmed hat, boots and a greying beard; no gartel and no fur hat. Clearly different from the Hasidic man. Must be checked by a rabbi."
+    },
+    {
+     "id": "yekke-man",
+     "title": "A German Jew (Yekke)",
+     "place": "Germany, turn of the 20th century",
+     "caption": "The western look of an Orthodox Jew: a three-piece suit, a tie, a hat and a trimmed beard. This is not Eastern European dress. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "title": "The return to the Land",
+   "lead": "Builders and defenders of the State of Israel, from the first settlements to today.",
+   "figures": [
+    {
+     "id": "halutza",
+     "title": "A halutza (pioneer woman)",
+     "place": "The Land of Israel, early 20th century",
+     "caption": "A pioneer woman of the early Yishuv: a work shirt and skirt, a straw sun hat, boots and a hoe. A builder of the Land. Must be checked by a rabbi."
+    },
+    {
+     "id": "idf-soldier",
+     "title": "An IDF soldier",
+     "place": "The State of Israel, today",
+     "caption": "A soldier in the ordinary uniform of the Israel Defense Forces, without slogans or unit marks. A defender of the State. Must be checked by a rabbi."
+    },
+    {
+     "id": "secular-israeli",
+     "title": "A secular Israeli",
+     "place": "The State of Israel, today",
+     "caption": "Everyday civilian clothes, no kippah: this is how many Jews in Israel look. He is here so that it is plain that the Jewish people are not only religious dress. Must be checked by a rabbi."
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "title": "Today: the streams",
+   "lead": "Living communities of today. Different ways of observance are shown here; each deserves respect.",
+   "figures": [
+    {
+     "id": "modern-orthodox-man",
+     "title": "A Modern Orthodox man",
+     "place": "Today",
+     "caption": "Ordinary everyday clothes with a kippah; tzitzit worn under or over the shirt as is customary. A weekday look, not Shabbat finery. Must be checked by a rabbi."
+    },
+    {
+     "id": "haredi-man",
+     "title": "A Haredi man (Ashkenazi look)",
+     "place": "Today",
+     "caption": "A dark suit, a white shirt and a hat. “Haredi” is not one costume; this is one recognisable weekday look of an Ashkenazi community. Must be checked by a rabbi."
+    },
+    {
+     "id": "masorti-woman",
+     "title": "A Masorti (Conservative) woman",
+     "place": "Today",
+     "caption": "Modern clothes and a large tallit with blue stripes drawn over the head, as is customary in Masorti communities. This is the living practice of the movement; the question is debated within Judaism itself. Must be checked by a rabbi."
+    },
+    {
+     "id": "reform-woman",
+     "title": "A Reform woman",
+     "place": "Today",
+     "caption": "A woman in a tallit and modern clothes for a service. This is the living practice of Reform communities and deserves respect. Other communities take a different view, so the question is best discussed with a rabbi. Must be checked by a rabbi."
+    }
+   ]
+  }
+ ]
+}

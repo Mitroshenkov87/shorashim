@@ -259,12 +259,14 @@ pub fn ctl_name() -> String {
     format!("shorashim-ctl{}", std::env::consts::EXE_SUFFIX)
 }
 
-/// Copy LICENSE, NOTICE, the console companion, the `music/` playlist and
-/// the course files `content/` from beside a portable exe (or the unpacked
-/// setup) into the install folder. Missing optional sidecars are skipped;
-/// the course files replace the installed ones as a whole (an edited or
-/// removed card does not linger), and a failure there is an error, since
-/// the app cannot run without them.
+/// Copy LICENSE, NOTICE, the console companion, the `music/` playlist, the
+/// 3D models `models/` and the course files `content/` from beside a
+/// portable exe (or the unpacked setup) into the install folder. Missing
+/// optional sidecars are skipped; the course files and the models replace
+/// the installed ones as a whole (an edited or removed card, a renamed
+/// model does not linger), and a failure there is an error, since the app
+/// cannot run without the course files and would show only still pictures
+/// without the models.
 pub fn copy_sidecars(from_parent: &Path, to_dir: &Path) -> Result<(), String> {
     let same = match (from_parent.canonicalize(), to_dir.canonicalize()) {
         (Ok(a), Ok(b)) => a == b,
@@ -282,6 +284,15 @@ pub fn copy_sidecars(from_parent: &Path, to_dir: &Path) -> Result<(), String> {
     if let Some(src) = crate::music::sidecar_dir(from_parent) {
         let dest = to_dir.join("music");
         let _ = crate::music::copy_dir(&src, &dest);
+    }
+    let models = from_parent.join("models");
+    if models.is_dir() {
+        replace_dir(&models, &to_dir.join("models")).map_err(|e| {
+            crate::trf!(
+                "Не удалось скопировать объёмные модели: {e}",
+                "Could not copy the 3D models: {e}"
+            )
+        })?;
     }
     let content = from_parent.join(crate::content_store::DIR_NAME);
     if content.is_dir() {
@@ -548,6 +559,10 @@ mod tests {
         std::fs::write(from.join("NOTICE"), b"N").unwrap();
         std::fs::write(from.join("music").join("manifest.json"), b"{}").unwrap();
         std::fs::write(from.join("music").join("a.ogg"), b"ogg").unwrap();
+        std::fs::create_dir_all(from.join("models")).unwrap();
+        std::fs::write(from.join("models/a.glb"), b"glb").unwrap();
+        std::fs::create_dir_all(to.join("models")).unwrap();
+        std::fs::write(to.join("models/renamed.glb"), b"old").unwrap();
         std::fs::create_dir_all(from.join("content/ru")).unwrap();
         std::fs::write(from.join("content/ru/manifest.json"), b"new").unwrap();
         // An old install has a file the new content no longer has.
@@ -567,6 +582,9 @@ mod tests {
         assert_eq!(std::fs::read(to.join("NOTICE")).unwrap(), b"N");
         assert!(to.join("music").join("manifest.json").is_file());
         assert!(to.join("music").join("a.ogg").is_file());
+        assert!(to.join("models/a.glb").is_file());
+        assert!(!to.join("models/renamed.glb").exists());
+        assert!(!to.join("models.old").exists() && !to.join("models.new").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 }
