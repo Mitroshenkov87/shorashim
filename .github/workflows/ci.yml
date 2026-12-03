@@ -241,6 +241,14 @@ jobs:
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
       - name: cargo-apk
         run: command -v cargo-apk || cargo install cargo-apk --locked
+      - name: versionCode in android/version-code.txt matches the package version
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' android/Cargo.toml | head -n1)
+          IFS=. read -r major minor patch <<< "${v%%[-+]*}"
+          expected=$(( (1 << 24) | (major << 16) | (minor << 8) | patch ))
+          actual=$(tr -d '[:space:]' < android/version-code.txt)
+          echo "version $v -> versionCode $expected (file: $actual)"
+          test "$expected" = "$actual"
       - name: Debug keystore (standard public Android debug key, not a secret)
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         run: |
