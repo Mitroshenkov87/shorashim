@@ -108,6 +108,27 @@ The still uses pitch 0.55 (the app start view matches). The object
 belongs in «Кашрут» (signs of kosher fish) and in «Предмет дня».
 
 
+## Ritual objects, second squeeze (2026-12-03)
+
+The 22 ritual objects in `assets/3d/*.glb` were squeezed again from the shipped files
+(`optimize_figure.py`, yaw `0` so the existing orientation is kept):
+
+    blender -b --factory-startup --python tools/3d/optimize_figure.py -- in.glb out.glb 40000 1024 512 0
+
+Most objects go to ~40k triangles with 1K colour and 512 px normal/ORM, about 1.3–1.8 MB
+each. Exceptions, after side-by-side stills against the unsqueezed original:
+
+- `tefillin` was already 1.4 MB (50k triangles, modelled shin and straps) and is left as it is.
+- `siddur` is left as it is (200k, 7.1 MB): any decimation warps the stacked pages.
+- `wedding-glass` uses 100k / 1K (3.7 MB) so the rim stays smooth; 40k faceted the bowl.
+- `temple-complex` uses 120k / 2K (5.6 MB) so the altar, courtyards and steps still read;
+  80k softened the front steps and the smaller courts.
+- `torah-scroll` and `ketubah` keep 2K colour at 40k triangles so the decorative letters stay sharp.
+
+The WebP stills were not regenerated: they are 512 px placeholders from the high-quality
+originals. Side-by-side comparisons: `/workspace/projects/shorashim/art/previews/ritual-compare-*.png`.
+
+
 Runtime: `src/ui/model3d` (GLB reader, wgpu shader widget). Debug hooks: `SHORASHIM_3D_STATS=1` (fps and 3D-pass
 time to stderr), `SHORASHIM_3D_YAW=<rad>` (fixed angle, no idle spin), `SHORASHIM_3D_MSAA=1` (no MSAA),
 `SHORASHIM_3D_SIZE=<px>` (fixed model size on all cards; by default 190–280 px, scaled with the reading column).
