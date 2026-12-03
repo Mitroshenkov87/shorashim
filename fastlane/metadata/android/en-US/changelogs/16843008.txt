@@ -1,0 +1,4 @@
+Shorashim is now a path to literacy in Judaism with one progress scale and seven stages; Ready for giyur is a high stage on it.
+New: Clothing (34 3D figures in eight eras) and Torah, places and objects (24 3D models).
+Older ritual 3D models are lighter. Models are published in the repository under Apache 2.0.
+Built with Rust 1.100 and the latest libraries.
