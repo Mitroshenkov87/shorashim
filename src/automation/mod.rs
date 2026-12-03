@@ -431,7 +431,10 @@ pub fn inspect(host: &dyn Host) -> View {
 fn progress_json(ctx: &Ctx) -> Value {
     let s = ctx.real_state();
     let today = ctx.today();
+    let lit = crate::literacy::compute(&ctx.lib, s, today);
     json!({
+        "literacy_score": lit.pct(),
+        "literacy_stage": lit.current().key,
         "xp_total": s.xp_total,
         "xp_today": crate::game::today_xp(s, today),
         "daily_goal": crate::game::goal(s),

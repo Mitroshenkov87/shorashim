@@ -257,8 +257,8 @@ pub fn app_name() -> &'static str {
 /// Window title / shortcut description in the current language.
 pub fn app_tagline() -> &'static str {
     tr_or(
-        "основы иудаизма и подготовка к гиюру",
-        "foundations of Judaism and preparation for giyur",
+        "изучение иудаизма — от основ до гиюра",
+        "learning Judaism — from the basics to giyur",
     )
 }
 

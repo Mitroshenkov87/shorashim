@@ -3,7 +3,7 @@
 //! section nodes. Also hosts the small canvas icon/emblem helpers shared by
 //! the sibling screens (welcome, level, section, sources).
 
-use iced::widget::{Column, button, column, container, row, space, stack, text};
+use iced::widget::{Column, Row, button, column, container, row, space, stack, text};
 use iced::{Alignment, Background, Border, Color, Element, Length};
 
 use crate::content::{self, Library, SectionMeta};
@@ -759,6 +759,7 @@ impl Screen {
         let mut page = Column::new().spacing(18).width(Length::Fill);
         page = page.push(header(ctx, p));
         page = page.push(reminders(ctx, p));
+        page = page.push(literacy_card(ctx, p));
         page = page.push(timed_cta(p));
         page = page.push(interview_cta(ctx));
         page = page.push(eretz_cta());
@@ -866,7 +867,7 @@ fn header<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
     })
     .on_press(Msg::Go(Route::Level { reopened: true }));
 
-    let left = column![chip, widgets::heading(tr("Уроки"), 1)]
+    let left = column![chip, widgets::heading(tr("Изучение иудаизма"), 1)]
         .spacing(10)
         .align_x(Alignment::Start);
 
@@ -1156,6 +1157,119 @@ fn timed_cta<'a>(_p: theme::Palette) -> Element<'a, Msg> {
     })
     .on_press(Msg::Go(Route::Timed))
     .into()
+}
+
+/// «Ваш путь в изучении иудаизма»: the one overall scale with its named
+/// stages (src/literacy.rs). Shown on the main screen and on «Успехи».
+pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
+    ctx: &'a Ctx,
+    p: theme::Palette,
+) -> Element<'a, Message> {
+    use crate::literacy::{self, STAGES};
+    let lit = literacy::compute(&ctx.lib, &ctx.state, ctx.today());
+    let cur = lit.current();
+
+    let title = row![
+        icons::icon(icons::Kind::StarDavid, 26.0, p.gold2),
+        column![
+            txt(tr("Ваш путь в изучении иудаизма").to_uppercase())
+                .size(theme::text::KICKER)
+                .font(fonts::SANS_BOLD)
+                .color(p.gold2),
+            txt(cur.title())
+                .size(theme::text::H2)
+                .font(fonts::SERIF_BOLD)
+                .color(p.text),
+        ]
+        .spacing(2)
+        .width(Length::Fill),
+        txt(format!("{}%", lit.pct()))
+            .size(theme::text::H3)
+            .font(fonts::SANS_BOLD)
+            .color(p.gold2),
+    ]
+    .spacing(12)
+    .align_y(Alignment::Center);
+
+    // One bar per stage (reached ones gold). Wide: every stage name under
+    // its bar; narrow: only «Этап n из 7».
+    let stage = lit.stage;
+    let dots = iced::widget::responsive(move |size| {
+        let narrow = size.width < 560.0;
+        let mut bars = Row::new().spacing(4).width(Length::Fill);
+        for (i, st) in STAGES.iter().enumerate() {
+            let reached = i <= stage;
+            let here = i == stage;
+            let bar = container(space::vertical().height(6.0))
+                .width(Length::Fill)
+                .style(move |_| container::Style {
+                    background: Some(Background::Color(if reached { p.gold } else { p.surface3 })),
+                    border: Border {
+                        radius: theme::radius::PILL.into(),
+                        ..Border::default()
+                    },
+                    ..container::Style::default()
+                });
+            let mut cell = Column::new()
+                .spacing(4)
+                .width(Length::FillPortion(1))
+                .push(bar);
+            if !narrow {
+                cell = cell.push(
+                    txt(st.title())
+                        .size(theme::text::SMALL - 1.0)
+                        .font(if here { fonts::SANS_BOLD } else { fonts::SANS })
+                        .color(if here { p.text } else { p.muted }),
+                );
+            }
+            bars = bars.push(cell);
+        }
+        let mut col = Column::new().spacing(6).push(bars);
+        if narrow {
+            col = col.push(
+                txt(crate::trf!(
+                    "Этап {n} из {total}",
+                    "Stage {n} of {total}",
+                    n = stage + 1,
+                    total = STAGES.len()
+                ))
+                .size(theme::text::SMALL)
+                .color(p.muted),
+            );
+        }
+        col.into()
+    })
+    .height(Length::Fixed(34.0));
+
+    let mut body = Column::new()
+        .spacing(12)
+        .width(Length::Fill)
+        .push(title)
+        .push(dots);
+    body = body.push(txt(cur.hint()).size(theme::text::SMALL + 1.0).color(p.text));
+    if lit.needs_beit_din {
+        body = body.push(
+            txt(tr("Знаний уже достаточно. Осталось прочитать раздел «Бейт-дин», и откроется «Готов к гиюру»."))
+                .size(theme::text::SMALL)
+                .color(p.gold2),
+        );
+    } else if let Some(next) = lit.next() {
+        body = body.push(
+            txt(crate::trf!(
+                "Следующий этап: {next}",
+                "Next stage: {next}",
+                next = next.title()
+            ))
+            .size(theme::text::SMALL)
+            .color(p.muted),
+        );
+    }
+    body = body.push(
+        txt(tr("Шкала растёт от всего, что вы проходите: уроки, праздники, культура, Тора, история, тесты и тренажёр бейт-дина. Гиюр — один из высоких этапов этого пути."))
+            .size(theme::text::SMALL)
+            .color(p.muted),
+    );
+    widgets::card(body)
 }
 
 /// «Тренажёр собеседования с бейт-дином» banner: a lighter card under the

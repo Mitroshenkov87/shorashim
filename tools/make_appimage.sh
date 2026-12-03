@@ -42,7 +42,7 @@ cat > "$appdir/usr/share/applications/shorashim.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
 Name=Shorashim
-Comment=Foundations of Judaism and preparation for giyur
+Comment=Learning Judaism, from the foundations to giyur
 Exec=shorashim
 Icon=shorashim
 Categories=Education;
