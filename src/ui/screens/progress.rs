@@ -813,6 +813,7 @@ impl Screen {
                 widgets::heading(tr("Успехи"), 1),
             ]
             .spacing(6),
+            super::map::literacy_card(ctx, p),
             self.kpis(p),
             self.game_card(p),
             interview_card(ctx, p),

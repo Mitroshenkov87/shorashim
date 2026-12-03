@@ -176,7 +176,7 @@ fn view(state: &Gallery) -> Element<'_, Message> {
     let typography = section(
         "Типографика и markdown-lite",
         column![
-            widgets::kicker("Подготовка к гиюру"),
+            widgets::kicker("Изучение иудаизма"),
             widgets::heading("Шма Исраэль — основа молитвы", 1),
             widgets::heading("Раздел 3 · Шаббат", 2),
             widgets::heading("Уроки и карточки", 3),

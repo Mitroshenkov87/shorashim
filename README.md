@@ -2,7 +2,7 @@
 
 **[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS and Linux.
 
-Shorashim means “roots.” It is an offline app for Windows, macOS and Linux for studying the foundations of Judaism and for calm, step-by-step preparation for **giyur** and the **beit din** interview.
+Shorashim means “roots.” It is an offline app for Windows, macOS and Linux for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time. One overall path with named stages carries you from “Beginning” to “Ready for giyur” and on to further study; preparing for **giyur** and the **beit din** interview is one stage on that path.
 
 The course is written in the language of Torah and Tanakh — the Written and Oral Torah. It is consistently pro-Israel: Eretz Israel is the heritage the Torah gives the Jewish people, Jerusalem is the eternal undivided capital, and the State of Israel is the Jewish people’s return home.
 
@@ -18,15 +18,15 @@ So far we have tested Shorashim only on Windows. The macOS and Linux builds are 
 
 ![Welcome](docs/screenshots/welcome.webp)
 
-Giyur is a path, not a cram session. Shorashim walks with you: short lessons, honest practice, and the questions a beit din actually asks — so you can answer in your own words, not from a memorized script.
+Learning Judaism is a path, not a cram session. Shorashim walks with you: short lessons, honest practice, and the questions a beit din actually asks — so you can answer in your own words, not from a memorized script.
 
 ![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
 
 Open a 3D **Second Temple** and turn it with the mouse — look at it from every side. Other objects join your collection as you study.
 
-## Prepare for the beit din
+## One stage on the path: the beit din
 
-The judges want to know who you are, why you have come, and how you already live. The **beit din interview trainer** gathers the questions rabbis ask, and explains what lies behind them. These are not ready-made answers to memorize. You can read the topics at your own pace, practice with multiple-choice questions, and rehearse — including out loud.
+For those heading to giyur, the judges want to know who you are, why you have come, and how you already live. The **beit din interview trainer** gathers the questions rabbis ask, and explains what lies behind them. These are not ready-made answers to memorize. You can read the topics at your own pace, practice with multiple-choice questions, and rehearse — including out loud.
 
 ![Beit din interview trainer](docs/screenshots/interview.webp)
 

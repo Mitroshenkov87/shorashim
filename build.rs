@@ -27,7 +27,7 @@ fn embed(ico: &std::path::Path) {
     res.set("ProductName", "Шорашим (Shorashim)");
     res.set(
         "FileDescription",
-        "Шорашим — основы иудаизма и подготовка к гиюру",
+        "Шорашим — изучение иудаизма: от основ до гиюра",
     );
     res.set(
         "LegalCopyright",
@@ -49,7 +49,7 @@ fn embed_cross(ico: &std::path::Path, out: &std::path::Path) {
 1 VERSIONINFO\nFILEVERSION {v},0\nPRODUCTVERSION {v},0\nBEGIN\n\
 BLOCK \"StringFileInfo\"\nBEGIN\nBLOCK \"040904B0\"\nBEGIN\n\
 VALUE \"ProductName\", \"Шорашим (Shorashim)\"\n\
-VALUE \"FileDescription\", \"Шорашим — основы иудаизма и подготовка к гиюру\"\n\
+VALUE \"FileDescription\", \"Шорашим — изучение иудаизма: от основ до гиюра\"\n\
 VALUE \"OriginalFilename\", \"shorashim.exe\"\n\
 VALUE \"InternalName\", \"shorashim\"\n\
 VALUE \"FileVersion\", \"{ver}\"\nVALUE \"ProductVersion\", \"{ver}\"\n\

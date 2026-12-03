@@ -13,6 +13,7 @@ pub mod i18n;
 pub mod install;
 pub mod interview;
 pub mod ladder;
+pub mod literacy;
 pub mod music;
 pub mod prayers;
 pub mod quotes;
