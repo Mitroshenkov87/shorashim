@@ -215,8 +215,10 @@ jobs:
         run: target/release/shorashim --headless --script tests/scripts/01-navigate.jsonl --today 2026-11-22
 
   android:
-    # Test APK of the same app (android/), signed with a throwaway debug key;
-    # it is never attached to a release.
+    # On pull requests and on main: a test APK signed with the public debug
+    # key, uploaded as an artifact, never attached to a v* release.
+    # On v* tags: a release-profile APK signed with the official key
+    # (apksigner v2/v3) and attached as Shorashim-Android-arm64.apk.
     runs-on: ubuntu-latest
     env:
       CARGO_TARGET_DIR: ${{ github.workspace }}/target
@@ -240,6 +242,7 @@ jobs:
       - name: cargo-apk
         run: command -v cargo-apk || cargo install cargo-apk --locked
       - name: Debug keystore (standard public Android debug key, not a secret)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         run: |
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
             mkdir -p "$HOME/.android"
@@ -251,10 +254,51 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
       - name: Build test APK
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         run: tools/make_apk.sh aarch64-linux-android apk-out
       - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         with:
           name: shorashim-android-test-apk
           path: apk-out/*.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Load the official release key
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set +x
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "Missing Android release signing secrets."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/shorashim-signing"
+          chmod 700 "$RUNNER_TEMP/shorashim-signing"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shorashim-signing/release.keystore"
+          printf '%s' "$ANDROID_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/shorashim-signing/store.pass"
+          printf '%s' "$ANDROID_KEY_PASSWORD" > "$RUNNER_TEMP/shorashim-signing/key.pass"
+          chmod 600 "$RUNNER_TEMP/shorashim-signing"/*
+          echo "SHORASHIM_RELEASE_KEYSTORE=$RUNNER_TEMP/shorashim-signing/release.keystore" >> "$GITHUB_ENV"
+          echo "SHORASHIM_RELEASE_STORE_PASS_FILE=$RUNNER_TEMP/shorashim-signing/store.pass" >> "$GITHUB_ENV"
+          echo "SHORASHIM_RELEASE_KEY_PASS_FILE=$RUNNER_TEMP/shorashim-signing/key.pass" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          SHORASHIM_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: tools/make_apk.sh --release aarch64-linux-android apk-out
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: Shorashim-Android
+          path: apk-out/Shorashim-Android-arm64.apk
+          if-no-files-found: error
+          compression-level: 0
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            apk-out/Shorashim-Android-arm64.apk

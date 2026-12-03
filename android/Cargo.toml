@@ -29,8 +29,12 @@ android_logger = "0.15"
 [patch.crates-io]
 iced_winit = { path = "patches/iced_winit" }
 
-# Test APKs are built with the dev profile, so cargo-apk signs them with
-# the local debug key; the code itself is optimised like a release.
+# Test APKs use the dev profile so cargo-apk signs them with the local
+# debug key; the code itself is optimised like a release.
+# Official APKs use the release profile and are then signed with the
+# official key (see tools/make_apk.sh --release). cargo-apk also derives
+# versionName from this package version and versionCode from it
+# (1.1.0 -> versionCode 16843008). Do not set version_code in this file.
 [profile.dev]
 opt-level = 3
 debug = false
