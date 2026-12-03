@@ -48,7 +48,7 @@ Open a 3D **Second Temple** in your collection and turn it with the mouse — lo
 
 ![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
 
-The figures, the Torah scenes and the ritual objects are also published on their own, so anyone can download and reuse them: **[shorashim-models](https://github.com/Mitroshenkov87/shorashim-models)**. The collection has the copies that ship in the app and, where we still have them, the higher-quality originals. Credit **Shorashim project / Aleksandr Mitroshenkov**. They are offered under CC BY 4.0, with one additional restriction described in that repository (they may not be used to train a model that competes with Tripo). Every caption must still be checked by a rabbi.
+The figures, the Torah scenes and the ritual objects can be downloaded from the **[models](models/README.md)** folder in this repository — each one has a card with a picture and a link to the file. They are under the same Apache License 2.0 as the rest of the project. Every caption must be checked by a rabbi.
 
 ## One stage on the path: the beit din
 
@@ -154,4 +154,4 @@ Fonts: Noto (SIL OFL 1.1), DejaVu Sans (DejaVu Fonts license).
 
 ## License
 
-Copyright 2026 Aleksandr Mitroshenkov. [Apache License 2.0](LICENSE) — see also [`NOTICE`](NOTICE). The 3D models are published separately in [shorashim-models](https://github.com/Mitroshenkov87/shorashim-models) under the licence described there.
+Copyright 2026 Aleksandr Mitroshenkov. [Apache License 2.0](LICENSE) — see also [`NOTICE`](NOTICE). The 3D models in this repository, listed in [`models/README.md`](models/README.md), are under the same licence.
