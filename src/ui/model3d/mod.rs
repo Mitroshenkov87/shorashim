@@ -84,6 +84,8 @@ pub enum Model {
     KosherFish,
     /// A clothing figure: index into [`crate::figures::IDS`].
     Figure(u8),
+    /// A scene, place or custom object of «Тора, места и предметы»: index into [`crate::scenes::IDS`].
+    Scene(u8),
 }
 
 /// Card texts and view limits of one model.
@@ -208,8 +210,22 @@ impl Model {
     fn bit(self) -> u64 {
         match self {
             Model::Figure(i) => 1 << (ALL.len() + (i as usize).min(crate::figures::IDS.len() - 1)),
+            Model::Scene(_) => 0,
             _ => 1 << ALL.iter().position(|m| *m == self).unwrap_or(0),
         }
+    }
+
+    /// Bit of a scene in the second GPU-ready word.
+    fn scene_bit(self) -> u64 {
+        match self {
+            Model::Scene(i) => 1 << (i as usize).min(crate::scenes::IDS.len() - 1),
+            _ => 0,
+        }
+    }
+
+    /// The scene with this id in [`crate::scenes::IDS`].
+    pub fn scene(id: &str) -> Option<Model> {
+        crate::scenes::index_of(id).map(|i| Model::Scene(i as u8))
     }
 
     /// The figure with this id in [`crate::figures::IDS`].
@@ -250,6 +266,7 @@ impl Model {
             Model::Figure(i) => {
                 crate::figures::KEYS[(i as usize).min(crate::figures::KEYS.len() - 1)]
             }
+            Model::Scene(i) => crate::scenes::KEYS[(i as usize).min(crate::scenes::KEYS.len() - 1)],
         }
     }
 
@@ -288,6 +305,9 @@ impl Model {
             Model::KosherFish => asset!("kosher-fish.webp"),
             Model::Figure(i) => {
                 crate::figures::STILLS[(i as usize).min(crate::figures::STILLS.len() - 1)]
+            }
+            Model::Scene(i) => {
+                crate::scenes::STILLS[(i as usize).min(crate::scenes::STILLS.len() - 1)]
             }
         }
     }
@@ -502,6 +522,16 @@ impl Model {
                 section_title: "",
                 zoom_max: 2.4,
             },
+            // The page «Тора, места и предметы» takes the texts from `scenes::book()`.
+            Model::Scene(_) => Info {
+                kicker: "Тора",
+                title: "",
+                lead: "",
+                caption: "",
+                section: "",
+                section_title: "",
+                zoom_max: 2.6,
+            },
         }
     }
 
@@ -545,6 +575,8 @@ impl Model {
             Model::Tefillin => (YAW0, 0.32),
             // A standing person: front view, camera at chest height.
             Model::Figure(_) => (FIGURE_YAW0, 0.08),
+            // Scenes and places are seen from a little above.
+            Model::Scene(_) => (YAW0, 0.42),
             _ => (YAW0, PITCH0),
         }
     }
@@ -650,11 +682,14 @@ impl Model {
     /// True once this model has been uploaded and drawn by wgpu.
     pub fn gpu_ready(self) -> bool {
         GPU_READY.load(Ordering::Relaxed) & self.bit() != 0
+            || GPU_READY_SCENES.load(Ordering::Relaxed) & self.scene_bit() != 0
     }
 }
 
 /// Per-model bits: drawn by wgpu (see [`Model::gpu_ready`]).
 static GPU_READY: AtomicU64 = AtomicU64::new(0);
+/// The same for the scenes (a second word: objects and figures fill the first).
+static GPU_READY_SCENES: AtomicU64 = AtomicU64::new(0);
 /// `ICED_BACKEND` forces the tiny-skia renderer, where custom shaders never draw.
 pub(crate) fn software_forced() -> bool {
     std::env::var("ICED_BACKEND")
@@ -1651,6 +1686,7 @@ impl shader::Primitive for Primitive {
             t.drawn = Some(key);
         }
         GPU_READY.fetch_or(self.model.bit(), Ordering::Relaxed);
+        GPU_READY_SCENES.fetch_or(self.model.scene_bit(), Ordering::Relaxed);
         if stats_enabled() {
             // Stats mode waits for the GPU after every render, so the number
             // is the whole 3D pass (CPU + GPU), not just command recording.

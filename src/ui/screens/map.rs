@@ -763,6 +763,7 @@ impl Screen {
         page = page.push(timed_cta(p));
         page = page.push(interview_cta(ctx));
         page = page.push(eretz_cta());
+        page = page.push(scenes_cta());
         page = page.push(object_of_the_day(ctx, &self.captions, self.day_shift));
 
         if !ctx.lib.sections.iter().any(|s| s.available) {
@@ -1645,6 +1646,58 @@ fn eretz_cta<'a>() -> Element<'a, Msg> {
         }
     })
     .on_press(Msg::Go(Route::Eretz))
+    .into()
+}
+
+/// «Тора, места и предметы»: a banner with a still of the parting sea.
+fn scenes_cta<'a>() -> Element<'a, Msg> {
+    let p = theme::current();
+    let still = crate::ui::model3d::Model::scene("sea-parting")
+        .unwrap_or(crate::ui::model3d::Model::Scene(0));
+    button(
+        row![
+            iced::widget::image(still.still_image())
+                .width(Length::Fixed(120.0))
+                .height(Length::Fixed(120.0)),
+            column![
+                txt(tr("Тора, места и предметы"))
+                    .size(theme::text::BODY)
+                    .font(fonts::SANS_BOLD)
+                    .color(p.text),
+                txt(tr("Сотворение мира, расступившееся море, Синай, Мишкан, миква и предметы Шаббата и праздников в 3D."))
+                    .size(theme::text::SMALL)
+                    .color(p.muted),
+                widgets::pill(tr("Открыть"), widgets::Pill::Cta),
+            ]
+            .spacing(8)
+            .width(Length::Fill),
+        ]
+        .spacing(16)
+        .align_y(Alignment::Center)
+        .width(Length::Fill),
+    )
+    .width(Length::Fill)
+    .padding(14.0)
+    .style(move |_, status| {
+        let p = theme::current();
+        let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
+        button::Style {
+            background: Some(Background::Color(if hovered {
+                p.surface2
+            } else {
+                p.surface
+            })),
+            text_color: p.text,
+            border: Border {
+                color: if hovered { p.gold } else { p.line },
+                width: 1.0,
+                radius: theme::radius::CARD.into(),
+            },
+            shadow: iced::Shadow::default(),
+            snap: true,
+        }
+    })
+    .on_press(Msg::Go(Route::Scenes(None)))
     .into()
 }
 

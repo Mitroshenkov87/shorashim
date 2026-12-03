@@ -18,6 +18,7 @@ pub mod music;
 pub mod prayers;
 pub mod quotes;
 pub mod reviewer;
+pub mod scenes;
 pub mod srs;
 pub mod storage;
 pub mod study;

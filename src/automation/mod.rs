@@ -141,7 +141,7 @@ pub const COMMANDS: &[(&str, &str)] = &[
     ),
     (
         "navigate",
-        "Go to a route: to = \"map\" | \"calendar[:today|month|settings|YYYY-MM-DD]\" | \"section:<id>\" | \"lesson:<id>\" | \"cards:<lessonId>\" | \"deck:<sectionId>\" | \"cards:review\" | \"exam[:<sectionId>]\" | \"examrun:section:<id>[:n]\" | \"examrun:general[:n]\" | \"examrun:beitdin[:n]\" | \"timed\" | \"timedrun\" | \"progress\" | \"settings\" | \"sources\" | \"interview[:practice|rehearsal]\" | \"prayers[:<prayerId>]\" | \"figures[:<figureId>]\" | \"level\" | \"welcome\", or a sidebar label, current or old («Уроки» / «Карта», «Карточки» / «Повторение», «Викторина» / «Экзамен», «Успехи» / «Прогресс», «Календарь», «Молитвы», «Одежда», «Тесты», «Настройки», «Источники»).",
+        "Go to a route: to = \"map\" | \"calendar[:today|month|settings|YYYY-MM-DD]\" | \"section:<id>\" | \"lesson:<id>\" | \"cards:<lessonId>\" | \"deck:<sectionId>\" | \"cards:review\" | \"exam[:<sectionId>]\" | \"examrun:section:<id>[:n]\" | \"examrun:general[:n]\" | \"examrun:beitdin[:n]\" | \"timed\" | \"timedrun\" | \"progress\" | \"settings\" | \"sources\" | \"interview[:practice|rehearsal]\" | \"prayers[:<prayerId>], scenes[:<id>]\" | \"figures[:<figureId>]\" | \"level\" | \"welcome\", or a sidebar label, current or old («Уроки» / «Карта», «Карточки» / «Повторение», «Викторина» / «Экзамен», «Успехи» / «Прогресс», «Календарь», «Молитвы», «Одежда», «Тесты», «Настройки», «Источники»).",
     ),
     ("back", "«Назад»: previous screen."),
     (
@@ -269,6 +269,12 @@ pub fn parse_route(r: &str) -> Option<(Route, Option<screens::calendar::Msg>)> {
             crate::figures::book().find(&v)?;
             Some(v)
         }),
+        "scenes" | "scene" | "torah-scenes" => Route::Scenes(if v.is_empty() {
+            None
+        } else {
+            crate::scenes::book().find(&v)?;
+            Some(v)
+        }),
         _ => return None,
     };
     Some((route, follow))
@@ -308,6 +314,8 @@ pub fn route_str(r: &Route) -> String {
         Route::Prayers(Some(id)) => format!("prayers:{id}"),
         Route::Figures(None) => "figures".into(),
         Route::Figures(Some(id)) => format!("figures:{id}"),
+        Route::Scenes(None) => "scenes".into(),
+        Route::Scenes(Some(id)) => format!("scenes:{id}"),
     }
 }
 
@@ -329,6 +337,7 @@ pub fn screen_name(s: &Current) -> &'static str {
         Current::Interview(_) => "interview",
         Current::Prayers(_) => "prayers",
         Current::Figures(_) => "figures",
+        Current::Scenes(_) => "scenes",
     }
 }
 
@@ -597,6 +606,10 @@ fn screens_json(ctx: &Ctx) -> Value {
             .map(|p| json!({"id": p.id, "title": p.title, "groups": p.groups}))
             .collect::<Vec<_>>(),
         "figures": crate::figures::book()
+            .all()
+            .map(|f| json!({"id": f.id, "title": f.title}))
+            .collect::<Vec<_>>(),
+        "scenes": crate::scenes::book()
             .all()
             .map(|f| json!({"id": f.id, "title": f.title}))
             .collect::<Vec<_>>(),

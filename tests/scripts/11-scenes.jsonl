@@ -1,0 +1,9 @@
+# «Тора, места и предметы»: the page from the main screen, one model by id, and the links on a section page.
+{"cmd":"press","label":"Начать"}
+{"cmd":"press","contains":"Ортодоксальный","expect":{"screen":"map"}}
+{"cmd":"navigate","to":"scenes","expect":{"screen":"scenes","route":"scenes","text":"Тора, места и предметы"}}
+{"cmd":"state","expect":{"text":"Нужно проверить у раввина"}}
+{"cmd":"navigate","to":"scenes:sinai","expect":{"screen":"scenes","route":"scenes:sinai","text":"Гора Синай"}}
+{"cmd":"set","key":"unlock_all","value":true}
+{"cmd":"navigate","to":"section:prazdniki","expect":{"screen":"section"}}
+{"cmd":"state","expect":{"text":"В 3D: к этой теме","control":"Section(Go(Scenes(Some(\"matzah\"))))"}}

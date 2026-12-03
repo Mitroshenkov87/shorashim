@@ -126,6 +126,7 @@ pub fn group(r: &Route) -> Option<usize> {
         Route::Eretz => 2,
         Route::Prayers(_) => 3,
         Route::Figures(_) => 4,
+        Route::Scenes(_) => 0,
         Route::Cards(Deck::Review) => 5,
         Route::Cards(_) => 0,
         Route::Timed | Route::TimedRun { .. } => 6,

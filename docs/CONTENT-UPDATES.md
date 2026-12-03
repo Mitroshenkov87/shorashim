@@ -118,7 +118,7 @@ A full build (what CI does on Windows after `cargo build --release`):
 ```sh
 python tools/make_setup.py --stub target/release/shorashim-setup.exe \
     --exe target/release/shorashim.exe --ctl target/release/shorashim-ctl.exe \
-    --content content --music assets/music --models assets/3d assets/3d/figures \
+    --content content --music assets/music --models assets/3d assets/3d/figures assets/3d/scenes \
     --extra LICENSE NOTICE --out dist/Shorashim-Setup.exe
 ```
 

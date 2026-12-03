@@ -23,7 +23,7 @@ mkdir -p "$stage/music"
 cp "$repo"/assets/music/manifest.json "$repo"/assets/music/*.ogg "$stage/music/"
 # 3D models (ritual objects + clothing figures), flat, read at run time.
 mkdir -p "$stage/models"
-cp "$repo"/assets/3d/*.glb "$repo"/assets/3d/figures/*.glb "$stage/models/"
+cp "$repo"/assets/3d/*.glb "$repo"/assets/3d/figures/*.glb "$repo"/assets/3d/scenes/*.glb "$stage/models/"
 find "$stage" -name '*.md' -delete
 (
   cd "$stage"

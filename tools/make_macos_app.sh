@@ -24,7 +24,7 @@ cp -R "$root/content" "$app/Contents/Resources/content"
 cp -R "$root/assets/music" "$app/Contents/Resources/music"
 # 3D models (ritual objects + clothing figures), flat, read at run time.
 mkdir -p "$app/Contents/Resources/models"
-cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$app/Contents/Resources/models/"
+cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$root"/assets/3d/scenes/*.glb "$app/Contents/Resources/models/"
 cp "$root/LICENSE" "$root/NOTICE" "$app/Contents/Resources/"
 
 # Icon: WebP → .icns with Pillow in a throwaway venv.
