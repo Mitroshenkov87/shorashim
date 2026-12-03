@@ -360,7 +360,7 @@ impl App {
                         .font(fonts::SERIF_BOLD)
                         .size(18)
                         .shaping(text::Shaping::Advanced),
-                    text(tr("основы иудаизма"))
+                    text(tr("грамотность в иудаизме"))
                         .size(12)
                         .color(p.muted)
                         .shaping(text::Shaping::Advanced),

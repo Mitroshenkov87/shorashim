@@ -25,10 +25,7 @@ fn embed(ico: &std::path::Path) {
     let mut res = winresource::WindowsResource::new();
     res.set_icon(ico.to_str().unwrap());
     res.set("ProductName", "Шорашим (Shorashim)");
-    res.set(
-        "FileDescription",
-        "Шорашим — изучение иудаизма: от основ до гиюра",
-    );
+    res.set("FileDescription", "Шорашим — путь к грамотности в иудаизме");
     res.set(
         "LegalCopyright",
         "Copyright 2026 Aleksandr Mitroshenkov. Apache-2.0",
@@ -49,7 +46,7 @@ fn embed_cross(ico: &std::path::Path, out: &std::path::Path) {
 1 VERSIONINFO\nFILEVERSION {v},0\nPRODUCTVERSION {v},0\nBEGIN\n\
 BLOCK \"StringFileInfo\"\nBEGIN\nBLOCK \"040904B0\"\nBEGIN\n\
 VALUE \"ProductName\", \"Шорашим (Shorashim)\"\n\
-VALUE \"FileDescription\", \"Шорашим — изучение иудаизма: от основ до гиюра\"\n\
+VALUE \"FileDescription\", \"Шорашим — путь к грамотности в иудаизме\"\n\
 VALUE \"OriginalFilename\", \"shorashim.exe\"\n\
 VALUE \"InternalName\", \"shorashim\"\n\
 VALUE \"FileVersion\", \"{ver}\"\nVALUE \"ProductVersion\", \"{ver}\"\n\
