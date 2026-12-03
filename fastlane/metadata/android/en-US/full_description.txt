@@ -1,0 +1,20 @@
+Shorashim means "roots". It is a free, offline app for growing literacy in Judaism, one calm step at a time: the foundations, the holidays, culture, Torah and history.
+
+<b>One path, seven stages.</b> Your progress grows on a single scale: Beginning, Foundations, Practice, Depth, Ready for giyur, Going further and Talmid. Preparing for giyur and the beit din interview is a high stage on this path, not the end of it. The decision of a giyur always rests with the beit din.
+
+<b>What is inside</b>
+• Short lessons in sections, from the first steps to real depth
+• Flashcards with spaced repetition
+• The Ma'alot quiz ladder and exams
+• A beit din interview trainer
+• Prayers, the Jewish calendar and the weekly Torah portion
+• 3D Clothing: 34 figures in eight eras, from the Exodus to today, that you can turn
+• Torah, places and objects: 24 3D models, from the days of Creation and the parting of the sea to Sinai, the Mishkan and the mikveh
+• A 3D Second Temple and ritual objects
+• English and Russian
+
+<b>Offline and private.</b> Everything works without the internet. The app has no accounts, no ads, no tracking and no network access. Your progress stays on your phone.
+
+<b>Open source.</b> Apache License 2.0. The 3D models are in the source repository under the same license, each with a card and a picture.
+
+<b>Please note.</b> All course content and every 3D caption must be checked by a rabbi. The app is a study aid and does not replace a teacher. The 3D images are artistic reconstructions, not rulings.

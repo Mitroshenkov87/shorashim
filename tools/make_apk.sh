@@ -7,6 +7,12 @@
 #       (~/.android/debug.keystore). Test build, not a store release.
 #       The APK is copied to outdir as shorashim-<arch>.apk.
 #
+#   tools/make_apk.sh --fdroid [target] [outdir]
+#       The release build for third-party builders such as F-Droid: it
+#       needs no official key. The APK is copied to outdir as
+#       Shorashim-Android-arm64.apk, signed only with a throwaway key
+#       that the builder replaces.
+#
 #   tools/make_apk.sh --release [target] [outdir]
 #       Release profile, then signed with the official release key
 #       (apksigner v2 and v3). Needs:
@@ -23,8 +29,15 @@
 set -euo pipefail
 
 release=0
+fdroid=0
 if [ "${1:-}" = "--release" ]; then
   release=1
+  shift
+elif [ "${1:-}" = "--fdroid" ]; then
+  # Same release build, but not signed with the official key: F-Droid
+  # (or anyone else) builds from source and signs the result themselves.
+  release=1
+  fdroid=1
   shift
 fi
 target="${1:-aarch64-linux-android}"
@@ -48,7 +61,9 @@ cp "$repo"/assets/3d/*.glb "$repo"/assets/3d/figures/*.glb "$repo"/assets/3d/sce
 find "$stage" -name '*.md' -delete
 (
   cd "$stage"
-  echo "# shorashim $(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo dev) $(date -u +%Y%m%d%H%M%S)"
+  # The stamp only has to differ between builds; it is the commit and the
+  # commit time (not the build time), so the same source gives the same APK.
+  echo "# shorashim $(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo dev) $(git -C "$repo" show -s --format=%ct HEAD 2>/dev/null || echo 0)"
   find content music models -type f | LC_ALL=C sort
 ) > "$stage/files.txt.tmp"
 mv "$stage/files.txt.tmp" "$stage/files.txt"
@@ -71,6 +86,16 @@ case "$target" in
     ;;
 esac
 export RUSTFLAGS="${RUSTFLAGS:-} $flag"
+if [ "$release" -eq 1 ]; then
+  # Same source, same bytes, wherever it is built: no build paths and no
+  # build id in the library.
+  rel="-C link-arg=-Wl,--build-id=none --remap-path-prefix=$repo=/build --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+  export RUSTFLAGS="$RUSTFLAGS $rel"
+  case "$target" in
+    aarch64-linux-android) export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="${CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS:-} $rel" ;;
+    x86_64-linux-android) export CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS="${CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS:-} $rel" ;;
+  esac
+fi
 
 if [ "$release" -eq 1 ]; then
   # cargo-apk requires *a* release keystore. Use a throwaway so the official
@@ -101,6 +126,14 @@ PY
   unset CARGO_APK_RELEASE_KEYSTORE_PASSWORD
   cleanup_throwaway
   trap - EXIT
+
+  if [ "$fdroid" -eq 1 ]; then
+    dest="${outdir:-$(dirname "$apk")}/Shorashim-Android-${abi}.apk"
+    mkdir -p "$(dirname "$dest")"
+    cp "$apk" "$dest"
+    echo "$dest"
+    exit 0
+  fi
 
   : "${SHORASHIM_RELEASE_KEYSTORE:?set SHORASHIM_RELEASE_KEYSTORE to the official release keystore}"
   : "${SHORASHIM_RELEASE_STORE_PASS_FILE:?set SHORASHIM_RELEASE_STORE_PASS_FILE}"
