@@ -5,6 +5,7 @@ pub mod content;
 pub mod content_store;
 pub mod eretz;
 pub mod exam;
+pub mod figures;
 pub mod game;
 pub mod gui;
 #[macro_use]

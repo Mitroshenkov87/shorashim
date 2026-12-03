@@ -4,7 +4,7 @@
 #   tools/make_appimage.sh <shorashim binary> <out dir>
 #
 # AppDir layout: usr/bin/shorashim, and its course files (content/) and
-# music in usr/share/shorashim, where the app looks for them. The icon is
+# music and 3D models in usr/share/shorashim, where the app looks for them. The icon is
 # converted from assets/icon/shorashim.webp at build time (nothing
 # committed). System libraries (GPU drivers, X11/Wayland, ALSA) come from
 # the user's system, as with any desktop app.
@@ -24,6 +24,9 @@ cp "$bin" "$appdir/usr/bin/shorashim"
 chmod +x "$appdir/usr/bin/shorashim"
 cp -R "$root/content" "$appdir/usr/share/shorashim/content"
 cp -R "$root/assets/music" "$appdir/usr/share/shorashim/music"
+# 3D models (ritual objects + clothing figures), flat, read at run time.
+mkdir -p "$appdir/usr/share/shorashim/models"
+cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$appdir/usr/share/shorashim/models/"
 cp "$root/LICENSE" "$root/NOTICE" "$appdir/usr/share/shorashim/"
 
 # Icon: WebP → PNG for the desktop (AppImage tools need PNG or SVG).

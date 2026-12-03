@@ -57,6 +57,8 @@ pub enum Route {
     Interview(crate::interview::Mode),
     /// «Молитвы»: the list, or one prayer by id (src/prayers.rs).
     Prayers(Option<String>),
+    /// «Одежда»: figures in the dress of different ages; optionally one by id (src/figures.rs).
+    Figures(Option<String>),
 }
 
 /// Which flashcards to study.

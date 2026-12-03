@@ -221,6 +221,11 @@ mod tests {
         let d = scratch("py");
         std::fs::write(d.join("stub.exe"), b"MZstub").unwrap();
         std::fs::write(d.join("app.exe"), b"app").unwrap();
+        std::fs::create_dir_all(d.join("m1")).unwrap();
+        std::fs::create_dir_all(d.join("m2")).unwrap();
+        std::fs::write(d.join("m1/a.glb"), b"glb-a").unwrap();
+        std::fs::write(d.join("m2/b.glb"), b"glb-b").unwrap();
+        std::fs::write(d.join("m2/b.webp"), b"not a model").unwrap();
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let tool = root.join("tools/make_setup.py");
         let out = d.join("Shorashim-Setup.exe");
@@ -232,6 +237,9 @@ mod tests {
             .arg(d.join("app.exe"))
             .args(["--content"])
             .arg(root.join("content"))
+            .args(["--models"])
+            .arg(d.join("m1"))
+            .arg(d.join("m2"))
             .args(["--out"])
             .arg(&out)
             .status()
@@ -242,6 +250,16 @@ mod tests {
         assert_eq!(std::fs::read(d.join("full/shorashim.exe")).unwrap(), b"app");
         let c = crate::content_store::load_dir(&d.join("full/content/ru"), "ru").unwrap();
         assert_eq!(c.meta.content_version, u.content_version);
+        // The 3D models of every folder go flat into models/ (.glb only).
+        assert_eq!(
+            std::fs::read(d.join("full/models/a.glb")).unwrap(),
+            b"glb-a"
+        );
+        assert_eq!(
+            std::fs::read(d.join("full/models/b.glb")).unwrap(),
+            b"glb-b"
+        );
+        assert!(!d.join("full/models/b.webp").exists());
 
         // Content fix: repack from the setup, programs kept, content new.
         let fixed = d.join("fixed");
@@ -272,6 +290,8 @@ mod tests {
             std::fs::read(d.join("full2/shorashim.exe")).unwrap(),
             b"app"
         );
+        // A content fix keeps the models of the setup it started from.
+        assert!(d.join("full2/models/a.glb").is_file());
         let _ = std::fs::remove_dir_all(d);
     }
 }

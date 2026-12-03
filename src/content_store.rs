@@ -8,7 +8,7 @@
 //! <install>\shorashim.exe
 //! <install>\content\ru\manifest.json
 //! <install>\content\ru\sections\01-osnovy.json …
-//! <install>\content\ru\interview.json, prayers.json, quotes.json
+//! <install>\content\ru\interview.json, prayers.json, figures.json, quotes.json
 //! <install>\content\ru\calendar\cities.json, days.json, parashot.json
 //! ```
 //!
@@ -48,6 +48,7 @@ pub const FORMAT: u32 = 1;
 pub const INTERVIEW: &str = "interview.json";
 pub const PRAYERS: &str = "prayers.json";
 pub const QUOTES: &str = "quotes.json";
+pub const FIGURES: &str = "figures.json";
 pub const CITIES: &str = "calendar/cities.json";
 pub const DAYS: &str = "calendar/days.json";
 pub const PARASHOT: &str = "calendar/parashot.json";
@@ -84,6 +85,7 @@ pub struct Content {
     pub library: Library,
     pub interview: Bank,
     pub prayers: Book,
+    pub figures: crate::figures::Book,
     pub quotes: Vec<Quote>,
     pub calendar: Texts,
     pub cities: Vec<City>,
@@ -497,6 +499,15 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
         }
     }
     let prayers: Book = parse(dir, PRAYERS, &read(dir, PRAYERS)?)?;
+    let figures: crate::figures::Book = parse(dir, FIGURES, &read(dir, FIGURES)?)?;
+    let note = if lang == "ru" {
+        crate::figures::RABBI_NOTE_RU
+    } else {
+        crate::figures::RABBI_NOTE_EN
+    };
+    if let Some(problem) = crate::figures::check(&figures, note).into_iter().next() {
+        return Err(LoadError::new(dir.join(FIGURES), problem));
+    }
     let quotes = crate::quotes::parse(&read(dir, QUOTES)?)
         .map_err(|e| LoadError::new(dir.join(QUOTES), json_reason(&e)))?;
     let cities: Vec<City> = parse(dir, CITIES, &read(dir, CITIES)?)?;
@@ -514,6 +525,7 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
         library,
         interview,
         prayers,
+        figures,
         quotes,
         calendar,
         cities,

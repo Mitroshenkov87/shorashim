@@ -70,7 +70,7 @@ fn tools(attach: bool) -> Vec<Value> {
         ),
         (
             "navigate",
-            "Go to a screen. Routes: map, calendar[:today|month|settings|YYYY-MM-DD], section:<id>, lesson:<id>, cards:<lessonId>, deck:<sectionId>, cards:review, exam[:<sectionId>], examrun:section:<id>[:n], examrun:general[:n], examrun:beitdin[:n], timed, timedrun, progress, settings, sources, interview[:practice|rehearsal], level, welcome; or a sidebar label like «Уроки» or «Календарь» (old labels such as «Карта» also work).",
+            "Go to a screen. Routes: map, calendar[:today|month|settings|YYYY-MM-DD], section:<id>, lesson:<id>, cards:<lessonId>, deck:<sectionId>, cards:review, exam[:<sectionId>], examrun:section:<id>[:n], examrun:general[:n], examrun:beitdin[:n], timed, timedrun, progress, settings, sources, interview[:practice|rehearsal], prayers[:<id>], figures[:<figureId>], level, welcome; or a sidebar label like «Уроки» or «Календарь» (old labels such as «Карта» also work).",
             obj(
                 json!({"to": {"type": "string"}, "state": state_flag}),
                 &["to"],

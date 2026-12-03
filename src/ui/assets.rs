@@ -336,6 +336,22 @@ const ART: &[(&str, &[u8])] = &[
         include_bytes!("../../assets/img/icons/sources-leather-hover-128.webp"),
     ),
     (
+        "icon-figures-wood",
+        include_bytes!("../../assets/img/icons/figures-wood-128.webp"),
+    ),
+    (
+        "icon-figures-wood-hover",
+        include_bytes!("../../assets/img/icons/figures-wood-hover-128.webp"),
+    ),
+    (
+        "icon-figures-leather",
+        include_bytes!("../../assets/img/icons/figures-leather-128.webp"),
+    ),
+    (
+        "icon-figures-leather-hover",
+        include_bytes!("../../assets/img/icons/figures-leather-hover-128.webp"),
+    ),
+    (
         "icon-land-wood",
         include_bytes!("../../assets/img/icons/land-wood-128.webp"),
     ),

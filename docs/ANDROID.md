@@ -24,7 +24,8 @@ Build:
 
     tools/make_apk.sh aarch64-linux-android apk-out
 
-The script stages the course files and music as APK assets and runs
+The script stages the course files, the music and the 3D models (`models/`, about
+100 MB) as APK assets and runs
 `cargo apk build`; the finished APK is copied to `apk-out/`. Use
 `x86_64-linux-android` instead of the first argument for an emulator.
 
