@@ -12,9 +12,9 @@ The course is written in the language of Torah and Tanakh — the Written and Or
 
 **Linux:** `Shorashim-x86_64.AppImage` from this release (64-bit x86_64), no installation needed. Make it executable and run it: `chmod +x Shorashim-x86_64.AppImage`, then `./Shorashim-x86_64.AppImage`. Progress is stored in `~/.local/share/Shorashim`.
 
-So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel) and Linux (AppImage) builds are provided as well, but have not been tested by us yet.
+So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel), Linux (AppImage) and Android builds are provided as well, but have not been tested by us yet.
 
-There is no production Android build in this release. Earlier debug-signed test APKs exist on the test pre-releases; they are for testing only and are not a store release.
+**Android:** `Shorashim-Android-arm64.apk` from this release, for Android 8.0 or later on 64-bit ARM phones (arm64). Open the file on the phone to install it (a sideload); this is not a store build. If a debug-signed test APK is already installed, uninstall it first: the official APK is signed with a different key and cannot update that test build in place.
 
 **User guide:** [Shorashim-User-Guide.pdf](https://github.com/Mitroshenkov87/shorashim/blob/main/docs/Shorashim-User-Guide.pdf) — a short illustrated guide to installing the app and using each part of it.
 
@@ -83,9 +83,9 @@ Send only via the TRON (TRC-20) network; other networks lose funds permanently.
 
 **Linux:** `Shorashim-x86_64.AppImage` из этого выпуска (64-бит x86_64), установка не нужна. Сделайте файл исполняемым и запустите: `chmod +x Shorashim-x86_64.AppImage`, затем `./Shorashim-x86_64.AppImage`. Прогресс хранится в `~/.local/share/Shorashim`.
 
-Пока мы проверяли Шорашим только на Windows. Сборки для macOS (только Apple Silicon, не Intel) и Linux (AppImage) тоже выложены, но сами мы их ещё не проверяли.
+Пока мы проверяли Шорашим только на Windows. Сборки для macOS (только Apple Silicon, не Intel), Linux (AppImage) и Android тоже выложены, но сами мы их ещё не проверяли.
 
-Официальной сборки для Android в этом выпуске нет. Ранее на тестовых сборках были отладочные APK, подписанные отладочным ключом; они только для проверки и не предназначены для магазина приложений.
+**Android:** `Shorashim-Android-arm64.apk` из этого выпуска, для Android 8.0 и новее на 64-битных телефонах ARM (arm64). Откройте файл на телефоне, чтобы установить программу (установка с файла, не из магазина). Если уже установлена отладочная тестовая сборка, сначала удалите её: официальный APK подписан другим ключом и не может обновить ту сборку на месте.
 
 **Руководство:** [Shorashim-User-Guide.pdf](https://github.com/Mitroshenkov87/shorashim/blob/main/docs/Shorashim-User-Guide.pdf) — короткое иллюстрированное руководство по установке и по каждой части программы.
 

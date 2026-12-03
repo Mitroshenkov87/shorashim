@@ -1,6 +1,6 @@
 # Shorashim
 
-**[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS and Linux.
+**[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS, Linux and Android.
 
 Shorashim means “roots.” It is a free, offline, native app (Rust and iced, Apache-2.0) for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time.
 
@@ -16,9 +16,9 @@ The current production release is **[v1.1.0](https://github.com/Mitroshenkov87/s
 
 **[Download Shorashim-x86_64.AppImage](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-x86_64.AppImage)** — Linux, 64-bit (x86_64); make it executable and run it, no installation needed.
 
-There is no production Android build in this release. A debug-signed test APK remains on the earlier [test pre-releases](https://github.com/Mitroshenkov87/shorashim/releases); it is for testing only and is not a store release.
+**[Download Shorashim-Android-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-Android-arm64.apk)** — Android 8.0 or later, 64-bit (arm64). Open the file on the phone to install (a sideload); this is not a store build. If a debug-signed test APK is already installed, uninstall it first: the official APK is signed with a different key and cannot update that test build in place.
 
-So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel) and Linux (AppImage) builds are provided as well, but have not been tested by us yet.
+So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel), Linux (AppImage) and Android builds are provided as well, but have not been tested by us yet.
 
 **[User guide](docs/Shorashim-User-Guide.pdf)** — a short PDF on installing the app and using each part of it.
 
@@ -111,6 +111,14 @@ Progress is stored in `~/Library/Application Support/Shorashim`. The macOS build
    Or right-click the file → Properties → allow it to run as a program, then double-click it. If your system has no FUSE, run it as `./Shorashim-x86_64.AppImage --appimage-extract-and-run`.
 
 Progress is stored in `~/.local/share/Shorashim` (or `$XDG_DATA_HOME/Shorashim`).
+
+### Android
+
+1. Download **`Shorashim-Android-arm64.apk`** from the **[same release](https://github.com/Mitroshenkov87/shorashim/releases/latest)**.
+2. Open the file on the phone to install it (a sideload). Android may ask you to allow installs from this source. This is not a store build.
+3. If a debug-signed test APK of Shorashim is already on the phone, uninstall it first. The official APK is signed with a different key and cannot update that test build in place.
+
+The app runs on Android 8.0 or later, on 64-bit ARM phones (arm64). Progress is stored in the app's private storage.
 
 ## Course content
 
