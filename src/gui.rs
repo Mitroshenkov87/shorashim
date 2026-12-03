@@ -998,6 +998,9 @@ fn parse_route(r: &str) -> Option<Route> {
         "sources" => Route::Sources,
         "interview" => Route::Interview(crate::interview::Mode::parse(&v)?),
         "prayers" | "prayer" => Route::Prayers((!v.is_empty()).then_some(v)),
+        "figures" | "figure" | "clothing" => Route::Figures(
+            (!v.is_empty() && crate::figures::book().find(&v).is_some()).then_some(v),
+        ),
         // A sidebar label, current or pre-v0.5 («Уроки», «Карта», …).
         _ => return nav::find(r).map(nav::route),
     })

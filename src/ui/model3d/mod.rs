@@ -7,10 +7,11 @@
 //! a static WebP render underneath until [`gpu_ready`] turns true.
 
 pub mod card;
+mod files;
 mod glb;
 
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, OnceLock};
 
 use iced::mouse;
@@ -24,10 +25,10 @@ use iced::{Element, Length, Point, Rectangle};
 
 pub use glb::Mesh;
 
-/// An embedded file under assets/3d. Each one sits behind its own `static`,
-/// so the bytes exist once in the binary even when `glb()` / `still()` are
-/// inlined into several codegen units (otherwise the Windows exe carried the
-/// models twice).
+/// An embedded still under assets/3d (the GLB files are read at run time,
+/// see [`files`]). Each one sits behind its own `static`, so the bytes exist
+/// once in the binary even when `still()` is inlined into several codegen
+/// units.
 macro_rules! asset {
     ($f:literal) => {{
         static BYTES: &[u8] = include_bytes!(concat!("../../../assets/3d/", $f));
@@ -54,7 +55,9 @@ pub fn set_enabled(ctx: &mut crate::ui::app::Ctx, on: bool) {
         .insert(SETTING_KEY.to_string(), serde_json::Value::Bool(on));
 }
 
-/// The embedded models (Tripo AI, decimated; see tools/3d).
+/// The models (Tripo AI, decimated; see tools/3d): the ritual objects and
+/// the clothing figures of «Одежда». The GLB files are `models/<key>.glb`;
+/// the stills are embedded.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Model {
     KiddushCup,
@@ -79,6 +82,8 @@ pub enum Model {
     KosherDishes,
     WeddingGlass,
     KosherFish,
+    /// A clothing figure: index into [`crate::figures::IDS`].
+    Figure(u8),
 }
 
 /// Card texts and view limits of one model.
@@ -97,7 +102,7 @@ pub struct Info {
     pub zoom_max: f32,
 }
 
-/// Bit per model for the per-model GPU-ready flags.
+/// The ritual objects (the figures are listed in [`crate::figures`]).
 pub(crate) const ALL: [Model; 22] = [
     Model::KiddushCup,
     Model::ShabbatCandles,
@@ -198,35 +203,23 @@ impl Model {
         }
     }
 
-    fn bit(self) -> u32 {
-        1 << ALL.iter().position(|m| *m == self).unwrap_or(0)
+    /// Bit per model for the per-model GPU-ready flags: the ritual objects
+    /// first, then the figures.
+    fn bit(self) -> u64 {
+        match self {
+            Model::Figure(i) => 1 << (ALL.len() + (i as usize).min(crate::figures::IDS.len() - 1)),
+            _ => 1 << ALL.iter().position(|m| *m == self).unwrap_or(0),
+        }
     }
 
-    pub(crate) fn glb(self) -> &'static [u8] {
-        match self {
-            Model::KiddushCup => asset!("kiddush-cup.glb"),
-            Model::ShabbatCandles => asset!("shabbat-candlesticks.glb"),
-            Model::Menorah => asset!("menorah.glb"),
-            Model::TorahScroll => asset!("torah-scroll.glb"),
-            Model::Shofar => asset!("shofar.glb"),
-            Model::Temple => asset!("temple-complex.glb"),
-            Model::MagenDavid => asset!("magen-david.glb"),
-            Model::Hanukkiah => asset!("hanukkiah.glb"),
-            Model::SederPlate => asset!("seder-plate.glb"),
-            Model::LulavEtrog => asset!("lulav-etrog.glb"),
-            Model::MegillatEsther => asset!("megillat-esther.glb"),
-            Model::Sukkah => asset!("sukkah.glb"),
-            Model::Tallit => asset!("tallit.glb"),
-            Model::Mezuzah => asset!("mezuzah.glb"),
-            Model::Siddur => asset!("siddur.glb"),
-            Model::Tefillin => asset!("tefillin.glb"),
-            Model::Kotel => asset!("kotel.glb"),
-            Model::Chuppah => asset!("chuppah.glb"),
-            Model::Ketubah => asset!("ketubah.glb"),
-            Model::KosherDishes => asset!("kosher-dishes.glb"),
-            Model::WeddingGlass => asset!("wedding-glass.glb"),
-            Model::KosherFish => asset!("kosher-fish.glb"),
-        }
+    /// The figure with this id in [`crate::figures::IDS`].
+    pub fn figure(id: &str) -> Option<Model> {
+        crate::figures::index_of(id).map(|i| Model::Figure(i as u8))
+    }
+
+    /// The GLB bytes (`models/<key>.glb`), read from disk.
+    pub(crate) fn glb(self) -> Result<Vec<u8>, String> {
+        files::read(self.key())
     }
 
     /// Stable key (the asset name), used by the «Успехи» collection.
@@ -254,6 +247,9 @@ impl Model {
             Model::KosherDishes => "kosher-dishes",
             Model::WeddingGlass => "wedding-glass",
             Model::KosherFish => "kosher-fish",
+            Model::Figure(i) => {
+                crate::figures::KEYS[(i as usize).min(crate::figures::KEYS.len() - 1)]
+            }
         }
     }
 
@@ -290,6 +286,9 @@ impl Model {
             Model::KosherDishes => asset!("kosher-dishes.webp"),
             Model::WeddingGlass => asset!("wedding-glass.webp"),
             Model::KosherFish => asset!("kosher-fish.webp"),
+            Model::Figure(i) => {
+                crate::figures::STILLS[(i as usize).min(crate::figures::STILLS.len() - 1)]
+            }
         }
     }
 
@@ -493,6 +492,16 @@ impl Model {
                 section_title: "Кашрут",
                 zoom_max: 2.0,
             },
+            // The page «Одежда» takes the texts from `figures::book()`.
+            Model::Figure(_) => Info {
+                kicker: "Одежда",
+                title: "",
+                lead: "",
+                caption: "",
+                section: "",
+                section_title: "",
+                zoom_max: 2.4,
+            },
         }
     }
 
@@ -534,6 +543,8 @@ impl Model {
             Model::WeddingGlass => (YAW0, 0.35),
             // Slightly higher so the titura, maabarta and the strap loop are visible; the 3/4 view shows the three-headed shin.
             Model::Tefillin => (YAW0, 0.32),
+            // A standing person: front view, camera at chest height.
+            Model::Figure(_) => (FIGURE_YAW0, 0.08),
             _ => (YAW0, PITCH0),
         }
     }
@@ -572,7 +583,7 @@ impl Model {
         drop(s);
         std::thread::spawn(move || {
             let t = Instant::now();
-            let load = match glb::parse(self.glb()) {
+            let load = match self.glb().and_then(|b| glb::parse(&b)) {
                 Ok(m) => {
                     if stats_enabled() {
                         eprintln!(
@@ -643,7 +654,7 @@ impl Model {
 }
 
 /// Per-model bits: drawn by wgpu (see [`Model::gpu_ready`]).
-static GPU_READY: AtomicU32 = AtomicU32::new(0);
+static GPU_READY: AtomicU64 = AtomicU64::new(0);
 /// `ICED_BACKEND` forces the tiny-skia renderer, where custom shaders never draw.
 pub(crate) fn software_forced() -> bool {
     std::env::var("ICED_BACKEND")
@@ -735,6 +746,8 @@ struct Viewer<M> {
 }
 
 const YAW0: f32 = 0.7;
+/// Figures face +Z; a small turn shows a 3/4 view.
+const FIGURE_YAW0: f32 = 0.35;
 const PITCH0: f32 = 0.28;
 const ZOOM_MIN: f32 = 0.8;
 const DOUBLE_CLICK: Duration = Duration::from_millis(350);
@@ -1380,7 +1393,13 @@ impl Pipeline {
             .lock()
             .ok()
             .and_then(|mut t| t.take())
-            .or_else(|| glb::parse(model.glb()).ok()?.textures.into_inner().ok()?);
+            .or_else(|| {
+                glb::parse(&model.glb().ok()?)
+                    .ok()?
+                    .textures
+                    .into_inner()
+                    .ok()?
+            });
         let tex = tex.unwrap_or(glb::Textures {
             base_color: None,
             metal_rough: None,

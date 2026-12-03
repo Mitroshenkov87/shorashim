@@ -50,7 +50,7 @@ The **Jewish calendar** shows the date, the meaning of the day, the weekly Torah
 
 ![Jewish calendar](docs/screenshots/calendar.webp)
 
-The collection also holds other **3D objects** you can turn — a Torah scroll, a sukkah, and more. If you like, you can play quiet instrumental music (off by default, in Settings).
+The collection also holds other **3D objects** you can turn — a Torah scroll, a sukkah, and more. The **Clothing** page shows how Jews dressed in different ages and communities, from the Exodus to today, as 3D figures you can turn; every caption there says it must be checked by a rabbi. If you like, you can play quiet instrumental music (off by default, in Settings).
 
 A **reviewer mode** lets a rabbi or a tester open any part of the app without changing a student’s progress.
 

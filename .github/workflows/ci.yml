@@ -43,13 +43,14 @@ jobs:
         run: target/release/shorashim-ctl.exe validate-content content
       - name: Language content parity (content/en vs content/ru)
         run: target/release/shorashim-ctl.exe validate-parity content
-      - name: Package Shorashim-Setup.exe (stub + app + content/ + music)
+      - name: Package Shorashim-Setup.exe (stub + app + content/ + music + models/)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           python tools/make_setup.py --stub target/release/shorashim-setup.exe `
             --exe target/release/shorashim.exe --ctl target/release/shorashim-ctl.exe `
-            --content content --music assets/music --extra LICENSE NOTICE `
+            --content content --music assets/music --models assets/3d assets/3d/figures `
+            --extra LICENSE NOTICE `
             --out dist/Shorashim-Setup.exe
           if ($LASTEXITCODE -ne 0) { exit 1 }
           python tools/make_setup.py --list dist/Shorashim-Setup.exe
@@ -62,6 +63,10 @@ jobs:
           Get-ChildItem $dir | Format-Table Name, Length
           if (-not (Test-Path (Join-Path $dir 'content\ru\manifest.json'))) { Write-Error "no content in $dir"; exit 1 }
           if (-not (Test-Path (Join-Path $dir 'content\en\manifest.json'))) { Write-Error "no English content in $dir"; exit 1 }
+          # The 3D models are files beside the program, not inside it.
+          foreach ($m in 'menorah', 'fig-exodus-man', 'fig-reform-woman') {
+            if (-not (Test-Path (Join-Path $dir "models\$m.glb"))) { Write-Error "no models\$m.glb in $dir"; exit 1 }
+          }
           # With no folder given the installed copy must pick content\ beside itself.
           $out = & (Join-Path $dir 'shorashim-ctl.exe') validate-content
           if ($LASTEXITCODE -ne 0) { exit 1 }

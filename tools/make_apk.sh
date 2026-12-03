@@ -13,7 +13,7 @@ if [ -n "$outdir" ]; then mkdir -p "$outdir" && outdir="$(cd "$outdir" && pwd)";
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 stage="$repo/android/apk-assets"
 
-# Course files and music go in as assets; the app copies them out on the
+# Course files, music and 3D models go in as assets; the app copies them out on the
 # first start and reads them like the desktop does (content/ stays outside
 # the binary).
 rm -rf "$stage"
@@ -21,11 +21,14 @@ mkdir -p "$stage"
 cp -r "$repo/content" "$stage/content"
 mkdir -p "$stage/music"
 cp "$repo"/assets/music/manifest.json "$repo"/assets/music/*.ogg "$stage/music/"
+# 3D models (ritual objects + clothing figures), flat, read at run time.
+mkdir -p "$stage/models"
+cp "$repo"/assets/3d/*.glb "$repo"/assets/3d/figures/*.glb "$stage/models/"
 find "$stage" -name '*.md' -delete
 (
   cd "$stage"
   echo "# shorashim $(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo dev) $(date -u +%Y%m%d%H%M%S)"
-  find content music -type f | LC_ALL=C sort
+  find content music models -type f | LC_ALL=C sort
 ) > "$stage/files.txt.tmp"
 mv "$stage/files.txt.tmp" "$stage/files.txt"
 

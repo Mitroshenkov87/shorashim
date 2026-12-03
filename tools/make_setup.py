@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build Shorashim-Setup.exe: the setup stub + the app + content/ + music.
+"""Build Shorashim-Setup.exe: the setup stub + the app + content/ + music + models/.
 
 Two ways (docs/CONTENT-UPDATES.md):
 
   # Full build (CI, after `cargo build --release` on Windows):
   python tools/make_setup.py --stub target/release/shorashim-setup.exe \\
       --exe target/release/shorashim.exe --ctl target/release/shorashim-ctl.exe \\
-      --content content --music assets/music --extra LICENSE NOTICE \\
-      --out dist/Shorashim-Setup.exe
+      --content content --music assets/music --models assets/3d assets/3d/figures \\
+      --extra LICENSE NOTICE --out dist/Shorashim-Setup.exe
 
   # Content fix: take an existing Shorashim-Setup.exe, keep its programs,
   # put in the current content/ (no Rust build, a few seconds, any OS):
@@ -68,6 +68,22 @@ def walk(src, prefix):
     return out
 
 
+def model_entries(dirs):
+    """The 3D models (`*.glb`) of every folder in `dirs`, flat under models/.
+    The app reads them at run time (src/ui/model3d/files.rs)."""
+    seen = {}
+    for d in dirs:
+        if not os.path.isdir(d):
+            sys.exit(f"{d}: no such folder")
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith(".glb"):
+                with open(os.path.join(d, fn), "rb") as f:
+                    seen[f"models/{fn}"] = f.read()
+    if not seen:
+        sys.exit(f"{', '.join(dirs)}: no .glb files")
+    return sorted(seen.items())
+
+
 def content_entries(content):
     """content/ with language folders (content/ru/manifest.json …).
     Every manifest is checked to be valid JSON with a contentVersion."""
@@ -122,6 +138,7 @@ def main():
     ap.add_argument("--from", dest="base", help="existing Shorashim-Setup.exe to reuse the programs of")
     ap.add_argument("--content", default=os.path.join(ROOT, "content"))
     ap.add_argument("--music")
+    ap.add_argument("--models", nargs="*", default=[], help="folders with the .glb 3D models (installed as models/)")
     ap.add_argument("--extra", nargs="*", default=[])
     ap.add_argument("--version", help="app version shown by the setup (default: from the base setup or Cargo.toml)")
     ap.add_argument("--out")
@@ -148,10 +165,12 @@ def main():
         old_info = dict(old).get(INFO)
         if old_info and not version:
             version = json.loads(old_info).get("version", "")
-        # Keep the programs, music and licences; replace all course files.
+        # Keep the programs, music, models and licences; replace all course files.
         keep = [(n, d) for n, d in old if n != INFO and not n.startswith("content/")]
         if a.music:
             keep = [(n, d) for n, d in keep if not n.startswith("music/")] + walk(a.music, "music")
+        if a.models:
+            keep = [(n, d) for n, d in keep if not n.startswith("models/")] + model_entries(a.models)
     else:
         if not (a.stub and a.exe):
             ap.error("--stub and --exe are required (or --from an existing setup)")
@@ -167,6 +186,8 @@ def main():
                 keep.append(("shorashim-ctl.exe", f.read()))
         if a.music and os.path.isdir(a.music):
             keep += walk(a.music, "music")
+        if a.models:
+            keep += model_entries(a.models)
         for e in a.extra:
             with open(e, "rb") as f:
                 keep.append((os.path.basename(e), f.read()))

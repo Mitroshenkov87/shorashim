@@ -4,7 +4,7 @@
 #   tools/make_macos_app.sh <shorashim binary> <out dir>
 #
 # The bundle holds the app binary in Contents/MacOS and its course files
-# (content/) and music in Contents/Resources, where the app looks for them.
+# (content/), music and 3D models in Contents/Resources, where the app looks for them.
 # The icon comes from assets/icon/shorashim.webp (converted at build time,
 # nothing committed). The app is ad-hoc signed only (no Apple ID, free);
 # Gatekeeper will still call it an unidentified developer's app.
@@ -22,6 +22,9 @@ cp "$bin" "$app/Contents/MacOS/shorashim"
 chmod +x "$app/Contents/MacOS/shorashim"
 cp -R "$root/content" "$app/Contents/Resources/content"
 cp -R "$root/assets/music" "$app/Contents/Resources/music"
+# 3D models (ritual objects + clothing figures), flat, read at run time.
+mkdir -p "$app/Contents/Resources/models"
+cp "$root"/assets/3d/*.glb "$root"/assets/3d/figures/*.glb "$app/Contents/Resources/models/"
 cp "$root/LICENSE" "$root/NOTICE" "$app/Contents/Resources/"
 
 # Icon: WebP → .icns with Pillow in a throwaway venv.
