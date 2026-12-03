@@ -2,7 +2,7 @@
 """Build docs/Shorashim-User-Guide.pdf from docs/user-guide/.
 
 Screenshots stay WebP in the repository. This script converts them to JPEG
-in a temporary build directory (and crops one Settings row out of the printed figure). Nothing but the finished PDF is written into docs/.
+in a temporary build directory. The Settings screenshot is already cropped in the repository, so the guide does not show the language row. Nothing but the finished PDF is written into docs/.
 """
 
 from __future__ import annotations
@@ -16,24 +16,22 @@ from pathlib import Path
 from PIL import Image
 from weasyprint import HTML
 
-# Card-only splice: drop the first Settings row so the printed guide does not
-# show it. Coordinates are for docs/screenshots/settings.webp at 1280x860,
-# version 1.0.0.
-SETTINGS_CARD_X0 = 352
-SETTINGS_CARD_X1 = 1248
-SETTINGS_KEEP_END = 112
-SETTINGS_SRC_START = 170
-SETTINGS_FILL_FROM = 806  # after the shifted Shema bar
-SETTINGS_FILL = (48, 31, 21)
+# Settings.webp is already cropped (the language row is not shown). Convert
+# every screenshot with to_jpeg; do not re-crop.
 
 SHOTS = (
     "welcome",
     "home",
+    "section",
     "lesson",
     "flashcards",
+    "quiz",
     "interview",
     "exam",
     "calendar",
+    "progress",
+    "clothing",
+    "scenes",
     "settings",
     "temple",
 )
@@ -53,18 +51,6 @@ def repo_root_from(start: Path) -> Path:
         if (p / "Cargo.toml").is_file() and (p / "docs").is_dir():
             return p
     raise SystemExit(f"Cannot find the Shorashim repository root from {start}")
-
-
-def crop_settings(src: Path, dest: Path) -> None:
-    im = Image.open(src).convert("RGB")
-    out = im.copy()
-    band = im.crop((SETTINGS_CARD_X0, SETTINGS_SRC_START, SETTINGS_CARD_X1, im.height))
-    out.paste(band, (SETTINGS_CARD_X0, SETTINGS_KEEP_END))
-    draw_h = out.height - SETTINGS_FILL_FROM
-    if draw_h > 0:
-        fill = Image.new("RGB", (SETTINGS_CARD_X1 - SETTINGS_CARD_X0, draw_h), SETTINGS_FILL)
-        out.paste(fill, (SETTINGS_CARD_X0, SETTINGS_FILL_FROM))
-    out.save(dest, format="JPEG", quality=90, optimize=True, subsampling=0)
 
 
 def to_jpeg(src: Path, dest: Path) -> None:
@@ -165,10 +151,7 @@ def prepare_shots(repo: Path, shot_dir: Path) -> None:
         if not src.is_file():
             raise SystemExit(f"Missing screenshot: {src}")
         dest = shot_dir / f"{name}.jpg"
-        if name == "settings":
-            crop_settings(src, dest)
-        else:
-            to_jpeg(src, dest)
+        to_jpeg(src, dest)
     icon = repo / "assets" / "icon" / "shorashim-256.webp"
     if not icon.is_file():
         icon = repo / "assets" / "icon" / "shorashim.webp"

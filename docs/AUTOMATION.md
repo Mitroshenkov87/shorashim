@@ -86,7 +86,8 @@ failure, `error`. Action commands reply with a short summary (`screen`,
 `timed`, `timedrun`, `progress`, `settings`, `sources`, `interview`
 («Тренажёр собеседования»: `interview:practice`, `interview:rehearsal` open
 its tabs), `prayers`, `prayers:<id>` (e.g. `prayers:shma`; `screens` lists
-the ids). Until the first-run
+the ids), `figures` / `clothing`, `figures:<id>`, `scenes` / `torah-scenes`,
+`scenes:<id>`. Until the first-run
 level choice is made, every route goes to the welcome screen, as in the app.
 
 **Sidebar labels.** `navigate` takes the sidebar names from the app's own
@@ -99,6 +100,8 @@ subtitles and tooltips.
 | Уроки | Карта | `map` |
 | Календарь | | `calendar` |
 | Земля | | `eretz` |
+| Одежда | | `figures` |
+| Тора, места и предметы | | `scenes` |
 | Молитвы | | `prayers` |
 | Карточки | Повторение | `cards:review` |
 | Викторина | Экзамен | `timed` |
