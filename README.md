@@ -48,6 +48,8 @@ Open a 3D **Second Temple** in your collection and turn it with the mouse — lo
 
 ![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
 
+The figures, the Torah scenes and the ritual objects are also published on their own, so anyone can download and reuse them: **[shorashim-models](https://github.com/Mitroshenkov87/shorashim-models)**. The collection has the copies that ship in the app and, where we still have them, the higher-quality originals. Credit **Shorashim project / Aleksandr Mitroshenkov**. They are offered under CC BY 4.0, with one additional restriction described in that repository (they may not be used to train a model that competes with Tripo). Every caption must still be checked by a rabbi.
+
 ## One stage on the path: the beit din
 
 For those heading to giyur, the judges want to know who you are, why you have come, and how you already live. The **beit din interview trainer** gathers the questions rabbis ask, and explains what lies behind them. These are not ready-made answers to memorize. You can read the topics at your own pace, practice with multiple-choice questions, and rehearse — including out loud.
@@ -152,4 +154,4 @@ Fonts: Noto (SIL OFL 1.1), DejaVu Sans (DejaVu Fonts license).
 
 ## License
 
-Copyright 2026 Aleksandr Mitroshenkov. [Apache License 2.0](LICENSE) — see also [`NOTICE`](NOTICE).
+Copyright 2026 Aleksandr Mitroshenkov. [Apache License 2.0](LICENSE) — see also [`NOTICE`](NOTICE). The 3D models are published separately in [shorashim-models](https://github.com/Mitroshenkov87/shorashim-models) under the licence described there.
