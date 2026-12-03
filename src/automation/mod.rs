@@ -349,7 +349,14 @@ pub fn page<'a>(screen: &'a Current, ctx: &'a Ctx) -> Element<'a, screens::Msg> 
     let p = theme::current();
     let inner = container(
         container(screen.view(ctx))
-            .padding([28, 32])
+            .padding([
+                28.0,
+                if crate::ui::layout::narrow() {
+                    crate::ui::layout::COMPACT_PAD
+                } else {
+                    32.0
+                },
+            ])
             .width(Length::Fill)
             .max_width(PROBE_WIDTH),
     )
@@ -1193,6 +1200,13 @@ pub fn headless_screenshot(
     };
     let kind = theme_kind(ctx);
     let p = theme::current();
+    // A phone-sized width gets the phone layout (stacked cards, small
+    // padding), as the real window does under `COMPACT_BELOW`.
+    let phone = crate::ui::layout::is_compact(size.width);
+    if phone {
+        crate::ui::layout::set_compact(true);
+        crate::ui::layout::set_reading_width(size.width - 2.0 * crate::ui::layout::COMPACT_PAD);
+    }
     let (rgba, w, h) = probe::render(
         page(screen, ctx),
         size,
@@ -1200,6 +1214,10 @@ pub fn headless_screenshot(
         &theme::iced_theme(kind),
         p.bg0,
     );
+    if phone {
+        crate::ui::layout::set_compact(false);
+        crate::ui::layout::set_reading_width(crate::ui::layout::CONTENT);
+    }
     probe::write_webp(path, &rgba, w, h)?;
     Ok((w, h))
 }
