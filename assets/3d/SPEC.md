@@ -1,6 +1,6 @@
 # Shorashim object art — procedural 3D spec
 
-Shorashim («Шорашим») is a study app on the basics of Judaism and giyur prep.
+Shorashim («Шорашим») is a study app for growing literacy in Judaism; giyur readiness is a high stage on that path.
 Visual world: a dark, expensive library — walnut wood, dark leather, brass/gold
 details, warm lamp light; plus a light theme of matte leather / kosher hide.
 We need a coherent SET of Jewish ritual objects, modelled procedurally in
