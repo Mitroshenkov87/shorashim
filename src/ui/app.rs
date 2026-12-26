@@ -333,7 +333,7 @@ impl Ctx {
 
     /// Toasts are shown one at a time: each queued toast gets its own full
     /// display time after the previous one ends.
-    fn next_slot(&self, ms: u64) -> Instant {
+    pub(crate) fn next_slot(&self, ms: u64) -> Instant {
         let now = Instant::now();
         let start = self.toasts.last().map_or(now, |t| t.until.max(now));
         start + Duration::from_millis(ms)

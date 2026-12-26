@@ -269,7 +269,7 @@ fn celebrate_award(ctx: &mut Ctx, award: &AwardOutcome) {
             text: c.text,
             icon: c.icon,
             badge_id: Some(b.id.clone()),
-            until: Instant::now() + Duration::from_millis(5200),
+            until: ctx.next_slot(5200),
         });
     }
 }
