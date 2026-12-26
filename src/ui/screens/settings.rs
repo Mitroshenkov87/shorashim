@@ -58,7 +58,12 @@ pub struct Screen {
     install: install::Status,
     /// «Ярлык на рабочем столе» for the next install / update.
     desktop_shortcut: bool,
+    /// «Копировать» in «Поддержка» was pressed: show «Адрес скопирован».
+    wallet_copied: bool,
 }
+
+/// Donation address (TRON TRC-20, USDT or TRX), the same as in README.md.
+pub const SUPPORT_WALLET: &str = "TYveZBXaSpM4FEHa6iGrc7A6zuLfS4z3x6";
 
 #[derive(Debug, Clone)]
 pub enum Msg {
@@ -91,6 +96,8 @@ pub enum Msg {
     SetVolume(i64),
     NextTrack,
     Esc,
+    /// «Копировать» next to the donation address in «О приложении».
+    CopyWallet,
 }
 
 impl Screen {
@@ -102,6 +109,7 @@ impl Screen {
             confirm: None,
             install,
             desktop_shortcut,
+            wallet_copied: false,
         }
     }
 
@@ -278,6 +286,11 @@ impl Screen {
             Msg::ConfirmCancel | Msg::Esc => {
                 self.confirm = None;
                 Action::None
+            }
+            Msg::CopyWallet => {
+                self.wallet_copied = true;
+                ctx.toast(tr("Адрес скопирован"), SUPPORT_WALLET, "");
+                Action::CopyClipboard(SUPPORT_WALLET.to_string())
             }
             Msg::GoProgress => Action::Go(Route::Progress),
             Msg::GoSources => Action::Go(Route::Sources),
@@ -935,9 +948,50 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .color(p.muted),
                 sources_btn,
+                rule::horizontal(1),
+                self.support_block(p),
             ]
             .spacing(12),
         )
+    }
+
+    /// «Поддержка»: the donation address with a «Копировать» button.
+    fn support_block<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
+        let mut lines = column![
+            widgets::heading(tr("Поддержка"), 4),
+            txt(tr(
+                "Пожертвования идут на токены ИИ, с помощью которых разрабатывается приложение."
+            ))
+            .size(theme::text::SMALL + 0.5)
+            .color(p.text)
+            .width(Length::Fill),
+            txt(tr("TRON TRC-20 (USDT или TRX):"))
+                .size(theme::text::SMALL + 0.5)
+                .color(p.muted),
+            txt(SUPPORT_WALLET)
+                .size(theme::text::SMALL + 1.5)
+                .color(p.gold)
+                .width(Length::Fill),
+        ]
+        .spacing(6);
+        if self.wallet_copied {
+            lines = lines.push(
+                txt(tr("Адрес скопирован"))
+                    .size(theme::text::SMALL)
+                    .color(p.muted),
+            );
+        }
+        column![
+            lines,
+            widgets::btn(
+                tr("Копировать"),
+                widgets::Btn::Secondary,
+                widgets::BtnSize::Sm,
+                Some(Msg::CopyWallet),
+            ),
+        ]
+        .spacing(10)
+        .into()
     }
 
     /// The §0.3 confirm dialog as a standalone overlay layer.

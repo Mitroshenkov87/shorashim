@@ -227,6 +227,10 @@ impl App {
                         iced::widget::operation::RelativeOffset::START,
                     );
                 }
+                Action::CopyClipboard(text) => {
+                    self.sync_music();
+                    return iced::clipboard::write(text);
+                }
             },
             Message::ToggleNav => self.nav_open = !self.nav_open,
             Message::Back => {
