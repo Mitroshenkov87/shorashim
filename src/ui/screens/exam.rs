@@ -7,7 +7,6 @@
 //! `crate::exam` / `crate::game`; this screen owns only view state.
 
 use std::sync::{Mutex, OnceLock};
-use std::time::{Duration, Instant};
 
 use iced::keyboard::{self, key};
 use iced::widget::canvas::{self, Canvas, Frame, Path, Stroke};
@@ -225,7 +224,7 @@ fn celebrate_award(ctx: &mut Ctx, award: &AwardOutcome) {
             text: c.text,
             icon: c.icon,
             badge_id: Some(b.id.clone()),
-            until: Instant::now() + Duration::from_millis(5200),
+            until: ctx.next_slot(5200),
         });
     }
 }

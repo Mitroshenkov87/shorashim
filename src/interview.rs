@@ -407,7 +407,10 @@ pub struct Stats {
 }
 
 pub fn stats(state: &State, today: NaiveDate) -> Stats {
-    let p = load(state);
+    stats_from(&load(state), today)
+}
+
+pub fn stats_from(p: &Progress, today: NaiveDate) -> Stats {
     let b = bank();
     let total = b.questions.len();
     let today_key = util::day_key(today);
@@ -441,7 +444,10 @@ pub fn stats(state: &State, today: NaiveDate) -> Stats {
 
 /// Per-topic share of questions whose last rating is «Готов» (0..=100).
 pub fn topic_ready(state: &State, topic: &str) -> (usize, usize) {
-    let p = load(state);
+    topic_ready_from(&load(state), topic)
+}
+
+pub fn topic_ready_from(p: &Progress, topic: &str) -> (usize, usize) {
     let items: Vec<&Item> = bank().in_topic(topic).collect();
     let ready = items
         .iter()

@@ -337,13 +337,20 @@ impl Screen {
                 }
                 self.geo_pending = None;
                 self.prefs.location_mode = prefs::LocationMode::Manual;
+                // A nearby bundled city supplies the time-zone rule.
+                // Far from every city, use the longitude's standard offset
+                // instead of this computer's zone or a distant city's zone.
+                let (tz, utc_offset_min) = match geo::nearest_with_km(lat, lon) {
+                    Some((c, km)) if km <= 400.0 => (c.tz.clone(), c.utc_offset_min),
+                    _ => ("none".into(), (lon / 15.0).round() as i32 * 60),
+                };
                 self.prefs.place = Some(prefs::Place {
                     // Russian on purpose: translated in display_place_name.
                     name: "Координаты вручную".into(),
                     lat,
                     lon,
-                    tz: "local".into(),
-                    utc_offset_min: 0,
+                    tz,
+                    utc_offset_min,
                 });
                 self.prefs.consent_asked = true;
                 self.prefs.apply_place_customs();
@@ -568,8 +575,8 @@ impl Screen {
             col = col.push(
                 column![
                     txt(trf!(
-                        "Счёт омера: сегодня вечером — {n}-й день омера",
-                        "Omer count: tonight is day {n} of the Omer"
+                        "Счёт омера: {n}-й день омера",
+                        "Omer count: day {n} of the Omer"
                     ))
                         .size(theme::text::BODY)
                         .font(SANS_BOLD)

@@ -160,7 +160,14 @@ pub fn compute(lib: &Library, state: &State, today: NaiveDate) -> Literacy {
     } else {
         0.0
     };
-    let exams_f = (state.exams.len() as f64 / EXAMS_FULL).clamp(0.0, 1.0);
+    // Self-checks and section rehearsals are practice, not exams
+    // (same rule as the exam count on the Progress screen).
+    let exams_taken = state
+        .exams
+        .iter()
+        .filter(|e| !matches!(e["mode"].as_str(), Some("selfcheck" | "rehearsal")))
+        .count();
+    let exams_f = (exams_taken as f64 / EXAMS_FULL).clamp(0.0, 1.0);
     let score = (W_SECTIONS * sections
         + W_LADDER * ladder_f
         + W_INTERVIEW * interview_f
@@ -244,6 +251,37 @@ mod tests {
         let top = from_score(100.0, TALMID_XP, true);
         assert_eq!(top.stage, 6);
         assert_eq!(top.to_next, 1.0);
+    }
+
+    #[test]
+    fn practice_runs_do_not_count_as_taken_exams() {
+        let lib = Library::current();
+        let mut state = State::default();
+        for _ in 0..5 {
+            state.exams.push(serde_json::json!({"mode": "selfcheck"}));
+            state.exams.push(serde_json::json!({"mode": "rehearsal"}));
+        }
+        let practice_only = compute(
+            &lib,
+            &state,
+            chrono::NaiveDate::from_ymd_opt(2026, 11, 22).unwrap(),
+        );
+        state.exams.clear();
+        let none = compute(
+            &lib,
+            &state,
+            chrono::NaiveDate::from_ymd_opt(2026, 11, 22).unwrap(),
+        );
+        assert_eq!(practice_only.score, none.score);
+        for _ in 0..5 {
+            state.exams.push(serde_json::json!({"mode": "section"}));
+        }
+        let exams = compute(
+            &lib,
+            &state,
+            chrono::NaiveDate::from_ymd_opt(2026, 11, 22).unwrap(),
+        );
+        assert!(exams.score > none.score);
     }
 
     #[test]

@@ -474,3 +474,16 @@ fn texts_cover_every_portion_and_day() {
         assert!(!all.contains(bad), "{bad}");
     }
 }
+
+#[test]
+fn diaspora_22_tishrei_lists_shmini_atzeret_once() {
+    let d = HebrewDate::new(5787, TISHREI, 22).to_gregorian();
+    for diaspora in [true, false] {
+        let n = day_info(d, diaspora)
+            .events
+            .iter()
+            .filter(|e| e.id == "shmini-atzeret")
+            .count();
+        assert_eq!(n, 1, "diaspora={diaspora}");
+    }
+}

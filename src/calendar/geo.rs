@@ -141,6 +141,14 @@ pub fn cities() -> &'static [City] {
     &crate::content_store::get().cities
 }
 
+/// The bundled city closest to a point, with its distance in km.
+pub fn nearest_with_km(lat: f64, lon: f64) -> Option<(&'static City, f64)> {
+    cities()
+        .iter()
+        .map(|c| (c, distance_km(lat, lon, c.lat, c.lon)))
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+}
+
 /// The bundled city closest to a point, if it is within `max_km`.
 pub fn nearest(lat: f64, lon: f64, max_km: f64) -> Option<&'static City> {
     cities()

@@ -265,6 +265,7 @@ impl Screen {
                 let rating = if ok { Rating::Ready } else { Rating::NotYet };
                 interview::rate(&mut ctx.state, &id, rating, day);
                 if ok {
+                    // award() already saves the progress file.
                     ctx.award(interview::XP_READY);
                 }
                 if self.mode == Mode::Rehearsal
@@ -272,7 +273,9 @@ impl Screen {
                 {
                     reh.ratings.push(rating);
                 }
-                ctx.save();
+                if !ok {
+                    ctx.save();
+                }
             }
             Msg::Speak => {
                 if self.mode == Mode::Rehearsal
@@ -356,7 +359,8 @@ impl Screen {
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = theme::current();
         let bank = interview::bank();
-        let st = interview::stats(&ctx.state, today(ctx));
+        let progress = interview::load(&ctx.state);
+        let st = interview::stats_from(&progress, today(ctx));
 
         let mut page = Column::new().spacing(16).width(Length::Fill);
         page = page.push(widgets::back_button(tr("Уроки"), Msg::Go(Route::Map)));
@@ -476,9 +480,10 @@ impl Screen {
 
     fn topic_list<'a>(&'a self, ctx: &'a Ctx, p: Palette, pickable: bool) -> Element<'a, Msg> {
         let bank = interview::bank();
+        let progress = interview::load(&ctx.state);
         let mut col = Column::new().spacing(12).width(Length::Fill);
         for t in &bank.topics {
-            let (ready, n) = interview::topic_ready(&ctx.state, &t.id);
+            let (ready, n) = interview::topic_ready_from(&progress, &t.id);
             let selected = self.topic.as_deref() == Some(t.id.as_str());
             let body = column![
                 row![
@@ -633,12 +638,13 @@ impl Screen {
 
     fn practice_topics<'a>(&'a self, ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
         let bank = interview::bank();
+        let progress = interview::load(&ctx.state);
         let mut chips = Row::new().spacing(8);
         chips = chips.push(
             column![chip(tr("Все темы"), self.topic.is_none(), Msg::Topic(None),)].spacing(4),
         );
         for t in &bank.topics {
-            let (ready, n) = interview::topic_ready(&ctx.state, &t.id);
+            let (ready, n) = interview::topic_ready_from(&progress, &t.id);
             let selected = self.topic.as_deref() == Some(t.id.as_str());
             chips = chips.push(
                 column![
