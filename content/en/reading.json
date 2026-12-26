@@ -1,0 +1,486 @@
+{
+  "reviewStatus": "Must be checked by a rabbi",
+  "rabbiNote": "All materials in the Everyday Judaism section are educational and introductory, present the three major streams of Judaism with equal depth, and must be checked by a rabbi. Specific halakhic and communal questions should be clarified with your community rabbi.",
+  "categories": [
+    {
+      "id": "daily-rhythm",
+      "title": "Daily Rhythm",
+      "hint": "Morning awakening, gratitude, and evening reflection"
+    },
+    {
+      "id": "shabbat",
+      "title": "Shabbat",
+      "hint": "Friday preparation, the atmosphere of rest, and Havdalah"
+    },
+    {
+      "id": "berakhot",
+      "title": "Blessings",
+      "hint": "Mindfulness at the table and gratitude for the wonders of the world"
+    },
+    {
+      "id": "home-ethics",
+      "title": "Home & Ethics",
+      "hint": "The Jewish home, kitchen, speech, honesty, and tzedakah"
+    },
+    {
+      "id": "weekly-cycle",
+      "title": "Weekly & Yearly Rhythm",
+      "hint": "The weekly Torah portion, Rosh Chodesh, and life milestones"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "morning-awakening",
+      "category": "daily-rhythm",
+      "title": "Morning Rhythm: Awakening & Gratitude",
+      "heTitle": "סֵדֶר הַבֹּקֶר",
+      "subtitle": "How a Jewish day begins: from the first words of Modeh Ani to morning focus",
+      "readMinutes": 6,
+      "summary": "Jewish tradition invites us to greet the morning not with anxiety or a news feed, but with a brief acknowledgement of the gift of life, symbolic renewal, and a few minutes of focus.",
+      "sections": [
+        {
+          "id": "modeh-ani",
+          "heading": "The First Words of the Day: Modeh Ani",
+          "paragraphs": [
+            "In Jewish tradition, the day opens with gratitude before one even steps out of bed. The short declaration Modeh Ani (feminine: Modah Ani) does not contain God's Name, so it is recited immediately upon waking, even before washing the hands.",
+            "Its meaning is simple and profound: life is not taken for granted. Waking up is a renewed trust—a sign that the day ahead holds room for meaning, kindness, and learning."
+          ],
+          "hebrew": {
+            "he": "מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ",
+            "translit": "Modeh ani lefanecha, Melech chai vekayam, shehechezarta bi nishmati bechemlah, rabbah emunatecha.",
+            "translation": "I give thanks before You, living and eternal Sovereign, for You have compassionately restored my soul within me; great is Your faithfulness.",
+            "ref": "Siddur, morning waking liturgy"
+          },
+          "reflection": "What is one simple thing you can sincerely give thanks for this morning before reaching for your phone?"
+        },
+        {
+          "id": "netilat-and-order",
+          "heading": "Handwashing, Morning Blessings, and Study",
+          "paragraphs": [
+            "Waking is followed by ritual handwashing (Netilat Yadayim) and the cycle of morning blessings (Birkot HaShachar). They draw attention to ordinary wonders: sight, movement, clothing, distinguishing day from night, and standing on solid ground.",
+            "The sages of the Talmud emphasized touching Torah every day—even a few lines or a single thought from the weekly portion. This sets an inner compass for the workday and links daily tasks with an enduring tradition."
+          ],
+          "hebrew": null,
+          "reflection": "Which small morning step (five minutes of reading, a blessing, or a line of Torah) can realistically become a steady habit?"
+        }
+      ],
+      "streams": {
+        "orthodox": "The morning order includes Modeh Ani, Netilat Yadayim with its blessing, Birkot HaShachar, Torah blessings, and the full Shacharit service (on weekdays men wear tallit and tefillin; women's obligations regarding time-bound prayer follow distinct halakhic rules—details must be checked with a rabbi).",
+        "conservative": "Preserves the traditional structure of Shacharit, Modeh Ani, and morning blessings as a daily discipline. In many communities women take on tallit, tefillin, and full daily prayer equally alongside men.",
+        "reform": "Focuses on an intentional start to the day: Modeh Ani, a personal selection of morning blessings, brief Torah study, or quiet reflection (kavanah). Prayer may be recited in Hebrew and/or a language one understands; wearing tallit and tefillin is a matter of informed personal choice."
+      },
+      "sources": [
+        "Shulchan Aruch, Orach Chaim 1–46 (waking order and morning blessings)",
+        "Babylonian Talmud, Berakhot 60b",
+        "Mishneh Torah, Laws of Prayer, ch. 7"
+      ],
+      "rabbiNote": "Morning prayer order, obligations for conversion candidates, and local community customs must be checked by a rabbi."
+    },
+    {
+      "id": "evening-reflection",
+      "category": "daily-rhythm",
+      "title": "Evening Rhythm: Reflection & Bedtime Shema",
+      "heTitle": "קְרִיאַת שְׁמַע עַל הַמִּטָּה",
+      "subtitle": "Closing the day in peace: forgiveness, cheshbon hanefesh, and the bedtime Shema",
+      "readMinutes": 5,
+      "summary": "A Jewish evening is more than turning off the lights—it is a gentle threshold where we release the day's grievances, review our actions honestly, and entrust our sleep to God.",
+      "sections": [
+        {
+          "id": "cheshbon-hanefesh",
+          "heading": "Cheshbon HaNefesh — An Honest Accounting of the Day",
+          "paragraphs": [
+            "Jewish ethical tradition (Mussar) teaches cheshbon hanefesh—a calm accounting of the soul before sleep. It is not self-punishment, but an attentive review of the day: what went well, where a word was too sharp, and whom to call or apologize to tomorrow.",
+            "Before the bedtime Shema, tradition offers a formula of forgiveness: 'Sovereign of the universe, I forgive anyone who angered or wronged me.' Even when forgiveness takes time, the intention itself lightens the heart."
+          ],
+          "hebrew": null,
+          "reflection": "Which moment from today would you like to carry with gratitude, and which resentment can you let go before sleep?"
+        },
+        {
+          "id": "shema-bedtime",
+          "heading": "Bedtime Shema and the HaMapil Blessing",
+          "paragraphs": [
+            "Reciting the bedtime Shema (Kriat Shema al HaMitah) completes the daily circle. The words 'Hear, O Israel' link evening with morning and recall the unity of the world even in hours of fatigue and darkness.",
+            "The HaMapil blessing gives thanks for the gift of peaceful sleep and asks that the night pass in safety and the morning bring renewed clarity."
+          ],
+          "hebrew": {
+            "he": "שְׁמַע יִשְׂרָאֵל יְיָ אֱלֹהֵינוּ יְיָ אֶחָד",
+            "translit": "Shema Yisrael, Adonai Eloheinu, Adonai Echad.",
+            "translation": "Hear, O Israel: the Eternal is our God, the Eternal is One.",
+            "ref": "Devarim 6:4; Talmud, Berakhot 60b"
+          },
+          "reflection": "Does a brief evening ritual of quiet help separate daytime worries from restful sleep?"
+        }
+      ],
+      "streams": {
+        "orthodox": "The evening service Maariv (Arvit) is recited after nightfall, followed right before sleep by the full Kriat Shema al HaMitah order, including the forgiveness formula, Shema, and HaMapil.",
+        "conservative": "Encourages Maariv (in community or at home) and Kriat Shema al HaMitah as a regular evening spiritual practice combining traditional liturgy with personal cheshbon hanefesh.",
+        "reform": "Centers the evening rhythm on reciting the Shema (in Hebrew or translation), brief reflection on the day, a practice of forgiveness, and blessing children before sleep."
+      },
+      "sources": [
+        "Torah, Devarim 6:4–9",
+        "Babylonian Talmud, Berakhot 60b",
+        "Shulchan Aruch, Orach Chaim 239"
+      ],
+      "rabbiNote": "The exact text and customs of the bedtime Shema and HaMapil (including conventions for reciting God's Name) must be checked by a rabbi."
+    },
+    {
+      "id": "shabbat-preparation",
+      "category": "shabbat",
+      "title": "Preparing for Shabbat: From Friday Morning to Candle Lighting",
+      "heTitle": "עֶרֶב שַׁבָּת",
+      "subtitle": "Shaping Friday so Shabbat truly becomes a 'palace in time'",
+      "readMinutes": 6,
+      "summary": "Shabbat does not arrive abruptly at the last minute: its beauty begins in Friday preparation, as the home fills with the aroma of challah, order, and anticipation of rest.",
+      "sections": [
+        {
+          "id": "friday-rhythm",
+          "heading": "Friday as the Threshold of Rest",
+          "paragraphs": [
+            "In Jewish tradition, days of the week are counted toward Shabbat: 'first day toward Shabbat,' 'second day,' and so on. Friday (Erev Shabbat) is a time to wrap up weekday errands early, prepare food, tidy the home, and shift from haste to hospitality.",
+            "Before lighting candles, it is customary to set aside tzedakah for those in need—linking the warmth of one's own home with care for others."
+          ],
+          "hebrew": null,
+          "reflection": "What single task could you move to Thursday so Friday evening feels calmer and less rushed?"
+        },
+        {
+          "id": "candle-lighting",
+          "heading": "Lighting Candles and Welcoming the Shabbat Queen",
+          "paragraphs": [
+            "Candles are lit shortly before sunset (commonly 18 minutes before sunset, or 40 minutes in Jerusalem; exact times appear in the Calendar screen). Candlelight symbolizes shalom bayit—peace, light, and warmth in the home.",
+            "Candle lighting ushers in Kabbalat Shabbat, the joyful welcome of the Sabbath, when weekday anxieties stay at the door and family or community greet one another with 'Shabbat Shalom.'"
+          ],
+          "hebrew": {
+            "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת",
+            "translit": "Baruch Atah Adonai, Eloheinu Melech ha-olam, asher kidshanu bemitzvotav vetzivanu lehadlik ner shel Shabbat.",
+            "translation": "Blessed are You, Eternal our God, Sovereign of the universe, who has sanctified us with commandments and commanded us to kindle the Shabbat light.",
+            "ref": "Shulchan Aruch, Orach Chaim 263"
+          },
+          "reflection": "What brings a true sense of festivity and peace to your home on Friday evening?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Candles are lit strictly before the designated time prior to sunset; once Shabbat is accepted, all 39 categories of creative labor (melakhot) cease, including operating electrical devices and cooking on a flame.",
+        "conservative": "Observes candle-lighting time, traditional Kiddush, and refraining from creative labor; on specific modern questions (such as electricity or driving to synagogue), communities rely on responsa of the Committee on Jewish Law and Standards.",
+        "reform": "Candle lighting, challah, Kiddush, and a festive meal anchor the separation of Shabbat from weekdays. Consciously stepping back from work, screens, and hurry is tailored to cultivate rest (menuchah) and delight (oneg Shabbat)."
+      },
+      "sources": [
+        "Torah, Shemot 20:8–11; Devarim 5:12–15",
+        "Babylonian Talmud, Shabbat 25b, 119a",
+        "Shulchan Aruch, Orach Chaim 250–263"
+      ],
+      "rabbiNote": "Specific laws of Shabbat preparation, candle-lighting times, and participation by conversion candidates must be checked by a rabbi."
+    },
+    {
+      "id": "shabbat-observance",
+      "category": "shabbat",
+      "title": "Living Shabbat: Rest, Meals & Havdalah",
+      "heTitle": "עונג שַׁבָּת וְהַבְדָּלָה",
+      "subtitle": "Three festive meals, unhurried time for Torah and loved ones, and a luminous farewell",
+      "readMinutes": 6,
+      "summary": "Shabbat is not merely a list of restrictions, but a space of freedom: time for shared meals, unhurried reading of the weekly Torah portion, conversation, and gratitude.",
+      "sections": [
+        {
+          "id": "oneg-shabbat",
+          "heading": "Oneg Shabbat: Delight, Meals, and Conversation",
+          "paragraphs": [
+            "The prophet Yeshayahu calls Shabbat 'a delight' (oneg). Tradition honors the day with three meals, festive clothing, two loaves of challah (recalling the double portion of manna in the wilderness), and table songs (zemirot).",
+            "Sharing a thought on the weekly Torah portion (dvar Torah) at the table turns dinner into a living conversation across generations and friendships, where every question is welcome."
+          ],
+          "hebrew": null,
+          "reflection": "What question from this week's Torah portion could you bring to the Shabbat table?"
+        },
+        {
+          "id": "havdalah",
+          "heading": "Havdalah: Bidding Farewell to Shabbat",
+          "paragraphs": [
+            "When three stars appear on Saturday night, Shabbat concludes with Havdalah ('distinction'). The ceremony engages every sense: sight (a braided candle), smell (fragrant spices—besamim), taste (a cup of wine or grape juice), and sound (the blessings).",
+            "The fragrance of spices symbolically comforts the soul as the special atmosphere of Shabbat departs, and the candlelight sends us into the week with the greeting 'Shavua Tov!'—a good week."
+          ],
+          "hebrew": {
+            "he": "בָּרוּךְ אַתָּה יְיָ הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל",
+            "translit": "Baruch Atah Adonai, haMavdil bein kodesh lechol.",
+            "translation": "Blessed are You, Eternal One, who distinguishes between the sacred and the everyday.",
+            "ref": "Shulchan Aruch, Orach Chaim 296"
+          },
+          "reflection": "What piece of Shabbat calm would you like to carry with you into the coming workweek?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Full observance of Shabbat laws across all 25 hours: synagogue prayers, Torah reading, three festive meals, refraining from all melakhot, and concluding with Havdalah after nightfall.",
+        "conservative": "Synagogue attendance, family meals, Torah study, refraining from weekday labor and commerce, and closing the day with home or communal Havdalah.",
+        "reform": "Focus on oneg Shabbat and menuchah: communal worship, Torah study, stepping away from work routines, time for family, culture, and charity, and a warm home Havdalah ceremony."
+      },
+      "sources": [
+        "Tanakh, Yeshayahu 58:13–14",
+        "Babylonian Talmud, Shabbat 117b–118b; Pesachim 103a–105a",
+        "Shulchan Aruch, Orach Chaim 271–299"
+      ],
+      "rabbiNote": "Details of Shabbat meals, Kiddush, Havdalah, and Shabbat observance before completing conversion must be checked by a rabbi."
+    },
+    {
+      "id": "food-blessings",
+      "category": "berakhot",
+      "title": "Blessings Over Food & Gratitude for the World",
+      "heTitle": "בִּרְכוֹת הַנֶּהֱנִין",
+      "subtitle": "How a brief phrase before eating turns an ordinary snack into an act of mindfulness",
+      "readMinutes": 6,
+      "summary": "The Talmud teaches that enjoying the world without gratitude is like taking without asking. Blessings before and after food train us to notice the source of life behind every meal.",
+      "sections": [
+        {
+          "id": "six-blessings",
+          "heading": "The Main Categories of Food Blessings",
+          "paragraphs": [
+            "Jewish tradition distinguishes food blessings by origin: HaMotzi for bread, Mezonot for grain pastries and porridges, HaGafen for wine and grape juice, HaEtz for tree fruits, HaAdamah for vegetables and fruits of the earth, and Shehakol for water and other foods.",
+            "This attention to detail nurtures respect for the work of farmers, bakers, and the natural order itself: before taking a bite, one pauses for a moment to recognize the gift."
+          ],
+          "hebrew": {
+            "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ",
+            "translit": "Baruch Atah Adonai, Eloheinu Melech ha-olam, haMotzi lechem min ha-aretz.",
+            "translation": "Blessed are You, Eternal our God, Sovereign of the universe, who brings forth bread from the earth.",
+            "ref": "Mishnah, Berakhot 6:1"
+          },
+          "reflection": "How does a meal feel different when you take a three-second pause of gratitude before the first bite?"
+        },
+        {
+          "id": "after-meal",
+          "heading": "Gratitude After a Meal (Birkat HaMazon)",
+          "paragraphs": [
+            "The Torah links satisfaction directly with gratitude: 'You shall eat and be satisfied, and bless the Eternal your God' (Devarim 8:10). After a meal with bread, Birkat HaMazon gives thanks for nourishment, the Land of Israel, Jerusalem, and divine goodness.",
+            "After snacks without bread, a shorter concluding blessing (Me'ein Shalosh or Borei Nefashot) is recited, framing both the start and end of eating in gratitude."
+          ],
+          "hebrew": null,
+          "reflection": "Why do you think the Torah emphasizes giving thanks after we are already full, not only when we are hungry?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Each food receives its precise halakhic blessing beforehand (with ritual handwashing before bread), followed by the corresponding after-blessing or full Birkat HaMazon once the minimum measure (kezayit/revi'it) is eaten.",
+        "conservative": "Maintains the system of blessings before and after food and Birkat HaMazon (in full or traditional abbreviated form depending on setting), connecting mindful eating, kashrut, and gratitude.",
+        "reform": "Values blessings over bread, wine, and everyday food as an accessible daily practice of gratitude and ethical awareness of the earth's resources, using concise traditional or contemporary wording in Hebrew and the vernacular."
+      },
+      "sources": [
+        "Torah, Devarim 8:10",
+        "Mishnah and Babylonian Talmud, Berakhot, ch. 6",
+        "Shulchan Aruch, Orach Chaim 167–212"
+      ],
+      "rabbiNote": "Exact blessing rules for mixed dishes and the order of Birkat HaMazon must be checked by a rabbi."
+    },
+    {
+      "id": "wonder-blessings",
+      "category": "berakhot",
+      "title": "Blessings for Nature, Encounters & Life Moments",
+      "heTitle": "בִּרְכוֹת הָרְאִיָּה וְהַשְּׁבָח",
+      "subtitle": "From rainbows and thunder to joyful news and reunions after a long absence",
+      "readMinutes": 5,
+      "summary": "Judaism invites us not to pass by wonder in silence: for lightning, the ocean, blossoming spring trees, a great scholar, and good news, tradition offers brief words of response.",
+      "sections": [
+        {
+          "id": "nature-wonder",
+          "heading": "The Practice of Wonder: The World as Creation",
+          "paragraphs": [
+            "Chapter 9 of Mishnah Berakhot gathers a remarkable collection of blessings for moments of awe: on seeing lightning, high mountains, or a vast ocean, one says 'Oseh ma'aseh vereishit' ('Maker of the work of creation'); on hearing thunder, 'Shekocho ugevurato malei olam' ('Whose strength and might fill the world').",
+            "There are also blessings for a rainbow, for fruit trees blossoming in spring (Birkat HaIlanot), and even on meeting an outstanding scholar—whether of Torah or of secular wisdom—thanking God for 'sharing wisdom with flesh and blood.'"
+          ],
+          "hebrew": {
+            "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית",
+            "translit": "Baruch Atah Adonai, Eloheinu Melech ha-olam, oseh ma'aseh vereishit.",
+            "translation": "Blessed are You, Eternal our God, Sovereign of the universe, Maker of the work of creation.",
+            "ref": "Mishnah, Berakhot 9:2"
+          },
+          "reflection": "When did you last pause for a full minute simply to marvel at nature or human wisdom?"
+        },
+        {
+          "id": "shehecheyanu",
+          "heading": "Shehecheyanu — The Blessing of Firsts",
+          "paragraphs": [
+            "One of the most cherished blessings is Shehecheyanu ('who has kept us alive, sustained us, and brought us to this season'). It is recited at the start of festivals, on reuniting with a dear friend after a long absence, tasting a new seasonal fruit, or marking a joyful milestone.",
+            "Conversely, upon hearing painful news, tradition teaches 'Baruch Dayan HaEmet' ('Blessed is the true Judge')—words that acknowledge the reality of loss and hold a person in grief."
+          ],
+          "hebrew": null,
+          "reflection": "What new milestone or reunion this month deserves a heartfelt Shehecheyanu?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Blessings on natural phenomena, scholars, and life events follow the rules of the Shulchan Aruch (including time intervals between sightings and exact conditions for reciting God's Name).",
+        "conservative": "Actively studied and practiced as a discipline of spiritual attentiveness—the 'radical amazement' described by Rabbi Abraham Joshua Heschel.",
+        "reform": "Traditional blessings for nature, science, Shehecheyanu, and new beginnings are widely used in home and communal life, alongside contemporary blessings for meaningful life thresholds."
+      },
+      "sources": [
+        "Mishnah and Talmud, Berakhot, ch. 9",
+        "Shulchan Aruch, Orach Chaim 222–229"
+      ],
+      "rabbiNote": "Conditions for reciting blessings over natural phenomena and life events (with or without God's Name) must be checked by a rabbi."
+    },
+    {
+      "id": "jewish-home-kitchen",
+      "category": "home-ethics",
+      "title": "The Jewish Home & Kitchen: Mezuzah, Kashrut & Hospitality",
+      "heTitle": "בַּיִת יְהוּדִי",
+      "subtitle": "How a 'small sanctuary' (mikdash me'at) takes shape in everyday life",
+      "readMinutes": 6,
+      "summary": "The Talmud calls the Jewish home and family table a 'small sanctuary.' Its character comes from visible signs—mezuzah, books, Shabbat candles—and invisible ones: warmth, kashrut, and open doors.",
+      "sections": [
+        {
+          "id": "mezuzah-and-space",
+          "heading": "Mezuzah, Books, and the Spirit of the Home",
+          "paragraphs": [
+            "A mezuzah on the doorpost is not a lucky charm, but a reminder. Inside its case is a parchment scroll containing passages of the Shema (Devarim 6:4–9 and 11:13–21), handwritten by a scribe (sofer). Crossing the threshold reminds us of the values we bring inside and carry out into the world.",
+            "Alongside the mezuzah, a Jewish home is shaped by books (Tanakh, siddur, history, and ethics), a tzedakah box (pushke) in plain sight, and hospitality (hachnasat orchim)—the open-hearted welcome inherited from Avraham and Sarah."
+          ],
+          "hebrew": null,
+          "reflection": "Which visible signs or habits make your home a place of peace, learning, and welcome?"
+        },
+        {
+          "id": "kitchen-and-kashrut",
+          "heading": "The Kitchen and Daily Mindfulness of Kashrut",
+          "paragraphs": [
+            "The laws of kashrut turn the everyday kitchen into a space of ethical and spiritual discipline: separating meat and dairy, choosing permitted foods, paying attention to where food comes from, and showing compassion toward living creatures.",
+            "While the level of kashrut practice varies across families and movements, the shared principle endures: eating ceases to be automatic consumption and becomes an expression of Jewish identity and care."
+          ],
+          "hebrew": null,
+          "reflection": "How can your kitchen become a welcoming place that brings together family and friends of different backgrounds?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Full home kashrut: certified kosher products (hechsher), strict separation of meat and dairy utensils, immersing new metal and glass tableware in a mikveh (tevilat kelim), and kosher mezuzot on all living rooms.",
+        "conservative": "Views kashrut as an essential foundation of a Jewish home (separating meat and dairy, kosher meat, checking ingredients), together with ethical food standards (eco-kashrut / Magen Tzedek) and a kosher mezuzah.",
+        "reform": "Mezuzah, Shabbat candles, tzedakah, and hospitality are core pillars of the Jewish home. Approach to kashrut rests on informed personal choice—ranging from traditional kashrut or kosher-style to vegetarianism and ethical eating."
+      },
+      "sources": [
+        "Torah, Vayikra 11; Devarim 6:9, 14:3–21",
+        "Babylonian Talmud, Shabbat 127a (hachnasat orchim); Chagigah 27a (the table as altar)",
+        "Shulchan Aruch, Yoreh Deah 87–111, 285–291"
+      ],
+      "rabbiNote": "Practical questions of kashering a kitchen, choosing hechsherim, and affixing a mezuzah must be checked by a rabbi."
+    },
+    {
+      "id": "everyday-ethics",
+      "category": "home-ethics",
+      "title": "Everyday Ethics: Speech, Honesty & Tzedakah",
+      "heTitle": "בֵּין אָדָם לַחֲבֵרוֹ",
+      "subtitle": "Commandments between person and person: guarding speech, fair dealing, and justice",
+      "readMinutes": 6,
+      "summary": "In Judaism, everyday ethics is not an add-on to ritual—it is the heart of Torah. How we speak about others, conduct business, and support those in need is tested every hour.",
+      "sections": [
+        {
+          "id": "guarding-speech",
+          "heading": "Shemirat HaLashon — Guarding One's Speech",
+          "paragraphs": [
+            "Jewish tradition treats words as a real force. The prohibition of lashon hara (harmful speech) applies even to true statements that demean or needlessly injure another person—whether in conversation, messaging, or social media.",
+            "Closely linked is ona'at devarim, the prohibition of verbal hurt: never reminding someone of past mistakes, mocking, or giving misleading advice. In its place, tradition encourages dan lekaf zechut—judging others favorably until proven otherwise."
+          ],
+          "hebrew": {
+            "he": "נְצֹר לְשׁוֹנְךָ מֵרָע וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה",
+            "translit": "Netzor leshoncha mera, usfatecha midaber mirmah.",
+            "translation": "Keep your tongue from evil and your lips from speaking deceit.",
+            "ref": "Tanakh, Tehillim 34:14"
+          },
+          "reflection": "Before sending a sharp comment or passing along gossip, ask yourself: will this genuinely help anyone?"
+        },
+        {
+          "id": "honesty-and-tzedakah",
+          "heading": "Integrity in Work and Tzedakah as Justice",
+          "paragraphs": [
+            "The Talmud (Shabbat 31a) teaches that the first question asked of a person in the heavenly court is: 'Did you deal faithfully in your business?' The Torah demands honest weights, prompt payment of wages, and avoiding geneivat da'at—deceiving another's judgment.",
+            "The word tzedakah comes from the root tzedek—justice, not mere charity. Supporting those in hardship is not a passing mood, but a steady obligation. In Rambam's famous eight-level ladder of tzedakah, the highest rung is helping someone become self-reliant."
+          ],
+          "hebrew": null,
+          "reflection": "What regular, concrete step of tzedakah (giving funds, time, or skill) can become part of your weekly rhythm?"
+        }
+      ],
+      "streams": {
+        "orthodox": "Interpersonal mitzvot (bein adam lachavero) carry full halakhic weight alongside ritual mitzvot: studying laws of shemirat halashon (following the Chafetz Chaim), strict business honesty, and regularly setting aside ma'aser (a tenth) for tzedakah.",
+        "conservative": "Halakhic accountability in business ethics, human dignity, and tzedakah is paired with active communal engagement in social justice and mutual-aid initiatives.",
+        "reform": "Ethical monotheism and tikkun olam (repairing the world) stand at the center: truthful speech, defending the dignity of every human being, regular tzedakah, and hands-on volunteering."
+      },
+      "sources": [
+        "Torah, Vayikra 19:11–18, 19:35–36; Devarim 15:7–11",
+        "Tanakh, Tehillim 34:14",
+        "Mishneh Torah, Laws of Gifts to the Poor, ch. 10 (eight levels of tzedakah)"
+      ],
+      "rabbiNote": "Halakhic boundaries of lashon hara (including when a warning is needed to protect others) and laws of ma'aser must be checked by a rabbi."
+    },
+    {
+      "id": "weekly-torah-rhythm",
+      "category": "weekly-cycle",
+      "title": "Living with the Weekly Torah Portion",
+      "heTitle": "פָּרָשַׁת הַשָּׁבוּעַ",
+      "subtitle": "How 54 Torah portions create a shared weekly reading calendar across the Jewish world",
+      "readMinutes": 5,
+      "summary": "Every week, synagogues around the world read the same Torah portion—from Bereshit in autumn to Vezot HaBeracha on Simchat Torah. Reading a small segment each day from Sunday to Shabbat turns Torah into a living companion.",
+      "sections": [
+        {
+          "id": "seven-aliyot",
+          "heading": "Seven Days of the Week and Seven Aliyot",
+          "paragraphs": [
+            "On Shabbat morning, the weekly portion is divided into seven sections (aliyot). From this grew a beloved home habit: reading one segment or commentary each day—from the first aliyah on Sunday to the seventh on Shabbat.",
+            "In this way the whole week shares one thread of meaning. In this app, the Today & Parasha tab automatically displays the current portion from the offline Hebrew calendar (respecting your Israel or diaspora setting) along with today's daily reading segment."
+          ],
+          "hebrew": null,
+          "reflection": "Which image or question from this week's Torah portion speaks most directly to your life right now?"
+        },
+        {
+          "id": "shnayim-mikra",
+          "heading": "Deep Reading and Asking Questions of the Text",
+          "paragraphs": [
+            "Jewish Torah reading is never passive: a classic Chumash page surrounds the text with commentaries by Rashi, Ibn Ezra, Ramban, and modern teachers debating one another across centuries.",
+            "In this reader you can save bookmarks and personal notes on any portion, chapter, or lesson. Writing down your own questions joins you to the centuries-long conversation of Torah study."
+          ],
+          "hebrew": null,
+          "reflection": "Try writing one question about this week's portion in the Personal Note box—and bring it to a rabbi or study group."
+        }
+      ],
+      "streams": {
+        "orthodox": "The classic practice of Shnayim Mikra ve-Echad Targum—reading the weekly portion twice in Hebrew and once in translation (Onkelos or with Rashi's commentary) before Shabbat ends, plus public readings on Monday, Thursday, and Shabbat.",
+        "conservative": "Many congregations follow a triennial Torah-reading cycle (dividing each portion over three years) or the full annual cycle; daily personal study of the weekly portion and commentaries is warmly encouraged.",
+        "reform": "The weekly portion anchors Shabbat readings, sermons, and Torah study groups, where the text is read in Hebrew and translation with open discussion of historical context and contemporary ethical meaning."
+      },
+      "sources": [
+        "Babylonian Talmud, Berakhot 8a–8b; Megillah 31b",
+        "Shulchan Aruch, Orach Chaim 285"
+      ],
+      "rabbiNote": "Details of annual vs. triennial Torah-reading cycles and the practice of Shnayim Mikra must be checked by a rabbi."
+    },
+    {
+      "id": "rosh-chodesh-seasons",
+      "category": "weekly-cycle",
+      "title": "Rosh Chodesh, the Months of the Year & Family Milestones",
+      "heTitle": "רֹאשׁ חֹדֶשׁ וּמַעְגַּל הַשָּׁנָה",
+      "subtitle": "How the Hebrew calendar teaches us to notice seasons, the new moon, and times of renewal",
+      "readMinutes": 5,
+      "summary": "Jewish time is not a flat line, but a spiral: every month opens with Rosh Chodesh (the new moon), and the annual cycle of festivals and days of memory returns us again and again to life's deepest questions.",
+      "sections": [
+        {
+          "id": "rosh-chodesh",
+          "heading": "Rosh Chodesh — A Festival of Renewal",
+          "paragraphs": [
+            "The word chodesh (month) comes from the root chadash—new. The start of each Hebrew month, Rosh Chodesh, is a semi-festive day recalling the capacity of every person and people to renew themselves like the waxing moon.",
+            "Since antiquity, Rosh Chodesh has held a special bond with women's tradition: according to Midrash, women received this day as a reward for refusing to take part in making the golden calf. In many communities, Rosh Chodesh gathers study circles and celebrations."
+          ],
+          "hebrew": null,
+          "reflection": "What in the coming month would you like to renew or begin with a clean slate?"
+        },
+        {
+          "id": "life-cycle-rhythm",
+          "heading": "Family Memory and the Rhythm of Generations",
+          "paragraphs": [
+            "The Jewish year weaves joy and remembrance together: the autumn Days of Awe and Sukkot, the winter light of Chanukah, the spring freedom of Pesach and giving of Torah on Shavuot, and the summer days of remembering Jerusalem.",
+            "Personal and family milestones live inside the same calendar: a Hebrew birthday, bar or bat mitzvah, a wedding beneath the chuppah, and a yahrzeit remembering loved ones. Keeping notes and bookmarks in the calendar and reader helps you stay rooted in this living rhythm."
+          ],
+          "hebrew": null,
+          "reflection": "Do you know your Hebrew birthday? You can look it up anytime in the Calendar section."
+        }
+      ],
+      "streams": {
+        "orthodox": "On Rosh Chodesh, Ya'aleh ve-Yavo, Half-Hallel, Musaf, and Torah reading are added to liturgy; many women follow the custom of refraining from certain household crafts (such as sewing). Yearly and life-cycle observances follow halakhic dates.",
+        "conservative": "Rosh Chodesh is marked liturgically (Hallel, Torah reading, Musaf) and through communal study circles; strong emphasis is placed on egalitarian life-cycle ceremonies (brit milah / simchat bat, bar and bat mitzvah).",
+        "reform": "Rosh Chodesh is often celebrated through creative study and women's or communal gatherings exploring the theme of the new month; seasonal and family milestones emphasize inclusivity and living continuity across generations."
+      },
+      "sources": [
+        "Torah, Shemot 12:2; Bemidbar 28:11–15",
+        "Pirkei de-Rabbi Eliezer, ch. 45 (Rosh Chodesh and women)",
+        "Shulchan Aruch, Orach Chaim 417–424"
+      ],
+      "rabbiNote": "Liturgical additions for Rosh Chodesh and life-cycle customs in your community must be checked by a rabbi."
+    }
+  ]
+}

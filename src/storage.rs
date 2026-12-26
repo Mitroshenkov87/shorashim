@@ -274,6 +274,9 @@ pub struct State {
     /// sectionId -> "read" | "prep": last study mode chosen in that section.
     #[serde(default)]
     pub study_mode: HashMap<String, String>,
+    /// Offline reader preferences, bookmarks, personal notes, and reading progress.
+    #[serde(default)]
+    pub reading: crate::reading::ReadingState,
     /// Unknown top-level keys kept for round-trip fidelity (js/storage.js fill).
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -309,6 +312,7 @@ impl Default for State {
             counters: HashMap::new(),
             goal_celebrated: None,
             study_mode: HashMap::new(),
+            reading: crate::reading::ReadingState::default(),
             extra: serde_json::Map::new(),
         }
     }
