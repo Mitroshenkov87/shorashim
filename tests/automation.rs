@@ -574,3 +574,82 @@ fn movement_tracks_reset_replay_and_the_torah_scroll_first() {
 fn scenes() {
     run_script("11-scenes.jsonl");
 }
+
+#[test]
+fn reading_hub_and_long_form_reader() {
+    let dir = std::env::temp_dir().join(format!("shorashim-reading-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("progress.json");
+    let mut s = Session::new(Options {
+        data: Some(path.clone()),
+        today: chrono::NaiveDate::from_ymd_opt(2026, 12, 26),
+        reviewer: false,
+    });
+    let ok = |s: &mut Session, c: Value| {
+        let r = s.run(&c);
+        assert_eq!(r["ok"], json!(true), "{c} → {r}");
+        r
+    };
+    ok(&mut s, json!({"cmd": "press", "label": "Начать"}));
+    ok(&mut s, json!({"cmd": "press", "contains": "Реформистский"}));
+
+    // Navigate to Reading hub via sidebar label
+    let r = ok(
+        &mut s,
+        json!({"cmd": "navigate", "to": "Чтение", "state": true}),
+    );
+    assert_eq!(r["screen"], json!("reading"));
+
+    // Open an Everyday Judaism chapter in the long-form reader
+    let r = ok(
+        &mut s,
+        json!({"cmd": "navigate", "to": "reading:everyday:morning-awakening", "state": true}),
+    );
+    assert_eq!(r["screen"], json!("reading"));
+    assert_eq!(
+        s.ctx.state.reading.last_target.as_deref(),
+        Some("everyday:morning-awakening")
+    );
+
+    // Adjust font size, toggle bookmark, and mark completed
+    ok(&mut s, json!({"cmd": "press", "label": "A+"}));
+    assert_eq!(s.ctx.state.reading.font_step, 1);
+
+    ok(&mut s, json!({"cmd": "press", "label": "☆ Закладка"}));
+    assert!(
+        s.ctx
+            .state
+            .reading
+            .is_bookmarked("everyday:morning-awakening", 0)
+    );
+
+    ok(
+        &mut s,
+        json!({"cmd": "press", "label": "Отметить прочитанным"}),
+    );
+    assert!(
+        s.ctx
+            .state
+            .reading
+            .is_completed("everyday:morning-awakening")
+    );
+
+    // Open a weekly Torah portion in the reader
+    let r = ok(
+        &mut s,
+        json!({"cmd": "navigate", "to": "reading:parasha:bereshit", "state": true}),
+    );
+    assert_eq!(r["screen"], json!("reading"));
+    assert_eq!(
+        s.ctx.state.reading.last_target.as_deref(),
+        Some("parasha:bereshit")
+    );
+
+    // Verify saved JSON contains the new reading state
+    let saved = file_json(&path);
+    assert_eq!(saved["reading"]["fontStep"], json!(1));
+    assert_eq!(saved["reading"]["lastTarget"], json!("parasha:bereshit"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

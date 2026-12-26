@@ -263,6 +263,12 @@ pub fn parse_route(r: &str) -> Option<(Route, Option<screens::calendar::Msg>)> {
             crate::prayers::book().prayer(&v)?;
             Some(v)
         }),
+        "reading" | "reader" => Route::Reading(if v.is_empty() {
+            None
+        } else {
+            crate::reading::Target::parse(&v)?;
+            Some(v)
+        }),
         "figures" | "figure" | "clothing" => Route::Figures(if v.is_empty() {
             None
         } else {
@@ -312,6 +318,8 @@ pub fn route_str(r: &Route) -> String {
         Route::Interview(m) => format!("interview:{}", m.key()),
         Route::Prayers(None) => "prayers".into(),
         Route::Prayers(Some(id)) => format!("prayers:{id}"),
+        Route::Reading(None) => "reading".into(),
+        Route::Reading(Some(id)) => format!("reading:{id}"),
         Route::Figures(None) => "figures".into(),
         Route::Figures(Some(id)) => format!("figures:{id}"),
         Route::Scenes(None) => "scenes".into(),
@@ -336,6 +344,7 @@ pub fn screen_name(s: &Current) -> &'static str {
         Current::Settings(_) => "settings",
         Current::Interview(_) => "interview",
         Current::Prayers(_) => "prayers",
+        Current::Reading(_) => "reading",
         Current::Figures(_) => "figures",
         Current::Scenes(_) => "scenes",
     }

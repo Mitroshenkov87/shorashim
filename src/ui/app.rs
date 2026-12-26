@@ -57,6 +57,8 @@ pub enum Route {
     Interview(crate::interview::Mode),
     /// «Молитвы»: the list, or one prayer by id (src/prayers.rs).
     Prayers(Option<String>),
+    /// «Чтение и Иудаизм на каждый день»: hub, or a target id in the reader (src/reading.rs).
+    Reading(Option<String>),
     /// «Одежда»: figures in the dress of different ages; optionally one by id (src/figures.rs).
     Figures(Option<String>),
     /// «Тора, места и предметы»: Torah scenes, places and custom objects; optionally one by id (src/scenes.rs).

@@ -998,6 +998,7 @@ fn parse_route(r: &str) -> Option<Route> {
         "sources" => Route::Sources,
         "interview" => Route::Interview(crate::interview::Mode::parse(&v)?),
         "prayers" | "prayer" => Route::Prayers((!v.is_empty()).then_some(v)),
+        "reading" | "reader" => Route::Reading((!v.is_empty()).then_some(v)),
         "figures" | "figure" | "clothing" => Route::Figures(
             (!v.is_empty() && crate::figures::book().find(&v).is_some()).then_some(v),
         ),

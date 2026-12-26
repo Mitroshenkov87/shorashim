@@ -99,6 +99,7 @@ pub enum Msg {
     PrevMonth,
     NextMonth,
     Lesson(String),
+    OpenParashaReader(String),
     SetDiaspora(bool),
     /// Start the native Windows permission request from the UI thread.
     AskGeo,
@@ -192,6 +193,7 @@ impl Screen {
                 self.month = m;
                 Action::None
             }
+            Msg::OpenParashaReader(id) => Action::Go(Route::Reading(Some(format!("parasha:{id}")))),
             Msg::Lesson(id) => Action::Go(Route::Lesson(id)),
             Msg::SetDiaspora(v) => {
                 self.prefs.diaspora = v;
@@ -815,6 +817,16 @@ impl Screen {
                         }
                     }
                 }
+            }
+            if let Some(&first_idx) = reading.indices().first()
+                && let Some((pid, _, _)) = parasha::PARASHOT.get(first_idx as usize)
+            {
+                col = col.push(widgets::btn(
+                    tr("Открыть в ридере"),
+                    widgets::Btn::Secondary,
+                    widgets::BtnSize::Sm,
+                    Some(Msg::OpenParashaReader((*pid).to_string())),
+                ));
             }
         }
         widgets::card(col)

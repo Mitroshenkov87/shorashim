@@ -10,6 +10,7 @@ pub mod level;
 pub mod map;
 pub mod prayers;
 pub mod progress;
+pub mod reading;
 pub mod scenes;
 pub mod section;
 pub mod settings;
@@ -51,6 +52,7 @@ pub enum Current {
     Settings(settings::Screen),
     Interview(interview::Screen),
     Prayers(prayers::Screen),
+    Reading(reading::Screen),
     Figures(figures::Screen),
     Scenes(scenes::Screen),
 }
@@ -72,6 +74,7 @@ pub enum Msg {
     Settings(settings::Msg),
     Interview(interview::Msg),
     Prayers(prayers::Msg),
+    Reading(reading::Msg),
     Figures(figures::Msg),
     Scenes(scenes::Msg),
 }
@@ -94,6 +97,7 @@ impl Current {
             Route::Settings => Current::Settings(settings::Screen::new(ctx, route)),
             Route::Interview(_) => Current::Interview(interview::Screen::new(ctx, route)),
             Route::Prayers(_) => Current::Prayers(prayers::Screen::new(ctx, route)),
+            Route::Reading(_) => Current::Reading(reading::Screen::new(ctx, route)),
             Route::Figures(_) => Current::Figures(figures::Screen::new(ctx, route)),
             Route::Scenes(_) => Current::Scenes(scenes::Screen::new(ctx, route)),
         }
@@ -116,6 +120,7 @@ impl Current {
             (Current::Settings(s), Msg::Settings(m)) => s.update(ctx, m),
             (Current::Interview(s), Msg::Interview(m)) => s.update(ctx, m),
             (Current::Prayers(s), Msg::Prayers(m)) => s.update(ctx, m),
+            (Current::Reading(s), Msg::Reading(m)) => s.update(ctx, m),
             (Current::Figures(s), Msg::Figures(m)) => s.update(ctx, m),
             (Current::Scenes(s), Msg::Scenes(m)) => s.update(ctx, m),
             _ => Action::None, // stale message from a previous screen
@@ -139,6 +144,7 @@ impl Current {
             Current::Settings(s) => s.view(ctx).map(Msg::Settings),
             Current::Interview(s) => s.view(ctx).map(Msg::Interview),
             Current::Prayers(s) => s.view(ctx).map(Msg::Prayers),
+            Current::Reading(s) => s.view(ctx).map(Msg::Reading),
             Current::Figures(s) => s.view(ctx).map(Msg::Figures),
             Current::Scenes(s) => s.view(ctx).map(Msg::Scenes),
         }
@@ -174,6 +180,7 @@ impl Current {
             Current::Settings(s) => s.subscription().map(Msg::Settings),
             Current::Interview(s) => s.subscription().map(Msg::Interview),
             Current::Prayers(s) => s.subscription().map(Msg::Prayers),
+            Current::Reading(s) => s.subscription().map(Msg::Reading),
             Current::Figures(s) => s.subscription().map(Msg::Figures),
             Current::Scenes(s) => s.subscription().map(Msg::Scenes),
         }

@@ -21,7 +21,7 @@ pub struct Item {
 }
 
 /// The sidebar, top to bottom (index = `group` of a route).
-pub const ITEMS: [Item; 11] = [
+pub const ITEMS: [Item; 12] = [
     Item {
         label: "Уроки",
         subtitle: "тексты по темам",
@@ -49,6 +49,13 @@ pub const ITEMS: [Item; 11] = [
         tooltip: "Молитвы и благословения на каждый день: иврит, чтение русскими буквами и перевод, чтобы молиться и по-русски",
         old_label: None,
         art: "prayers",
+    },
+    Item {
+        label: "Чтение",
+        subtitle: "день и ридер",
+        tooltip: "Чтение дня и недельная глава Торы, повседневный иудаизм в трёх направлениях и ридер для длинных текстов",
+        old_label: None,
+        art: "sources",
     },
     Item {
         label: "Одежда",
@@ -108,12 +115,13 @@ pub fn route(index: usize) -> Route {
         1 => Route::Calendar,
         2 => Route::Eretz,
         3 => Route::Prayers(None),
-        4 => Route::Figures(None),
-        5 => Route::Cards(Deck::Review),
-        6 => Route::Timed,
-        7 => Route::Exam(None),
-        8 => Route::Progress,
-        9 => Route::Settings,
+        4 => Route::Reading(None),
+        5 => Route::Figures(None),
+        6 => Route::Cards(Deck::Review),
+        7 => Route::Timed,
+        8 => Route::Exam(None),
+        9 => Route::Progress,
+        10 => Route::Settings,
         _ => Route::Sources,
     }
 }
@@ -125,15 +133,16 @@ pub fn group(r: &Route) -> Option<usize> {
         Route::Calendar => 1,
         Route::Eretz => 2,
         Route::Prayers(_) => 3,
-        Route::Figures(_) => 4,
+        Route::Reading(_) => 4,
+        Route::Figures(_) => 5,
         Route::Scenes(_) => 0,
-        Route::Cards(Deck::Review) => 5,
+        Route::Cards(Deck::Review) => 6,
         Route::Cards(_) => 0,
-        Route::Timed | Route::TimedRun { .. } => 6,
-        Route::Exam(_) | Route::ExamRun(_) => 7,
-        Route::Progress => 8,
-        Route::Settings | Route::Level { .. } => 9,
-        Route::Sources => 10,
+        Route::Timed | Route::TimedRun { .. } => 7,
+        Route::Exam(_) | Route::ExamRun(_) => 8,
+        Route::Progress => 9,
+        Route::Settings | Route::Level { .. } => 10,
+        Route::Sources => 11,
         Route::Welcome => return None,
     })
 }
@@ -189,11 +198,12 @@ mod tests {
         }
         assert_eq!(find("Карта"), Some(0));
         assert_eq!(find("Земля"), Some(2));
-        assert_eq!(find("повторение"), Some(5));
-        assert_eq!(find("Экзамен"), Some(6));
-        assert_eq!(find("Прогресс"), Some(8));
         assert_eq!(find("молитвы"), Some(3));
-        assert_eq!(find("одежда"), Some(4));
+        assert_eq!(find("Чтение"), Some(4));
+        assert_eq!(find("одежда"), Some(5));
+        assert_eq!(find("повторение"), Some(6));
+        assert_eq!(find("Экзамен"), Some(7));
+        assert_eq!(find("Прогресс"), Some(9));
         assert_eq!(find("Нет такого"), None);
     }
 }

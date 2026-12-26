@@ -47,6 +47,7 @@ pub const FORMAT: u32 = 1;
 /// listed in it.
 pub const INTERVIEW: &str = "interview.json";
 pub const PRAYERS: &str = "prayers.json";
+pub const READING: &str = "reading.json";
 pub const QUOTES: &str = "quotes.json";
 pub const FIGURES: &str = "figures.json";
 pub const SCENES: &str = "scenes.json";
@@ -86,6 +87,7 @@ pub struct Content {
     pub library: Library,
     pub interview: Bank,
     pub prayers: Book,
+    pub reading: crate::reading::Book,
     pub figures: crate::figures::Book,
     pub scenes: crate::scenes::Book,
     pub quotes: Vec<Quote>,
@@ -501,6 +503,10 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
         }
     }
     let prayers: Book = parse(dir, PRAYERS, &read(dir, PRAYERS)?)?;
+    let reading: crate::reading::Book = parse(dir, READING, &read(dir, READING)?)?;
+    if let Some(problem) = crate::reading::check(&reading).into_iter().next() {
+        return Err(LoadError::new(dir.join(READING), problem));
+    }
     let figures: crate::figures::Book = parse(dir, FIGURES, &read(dir, FIGURES)?)?;
     let note = if lang == "ru" {
         crate::figures::RABBI_NOTE_RU
@@ -536,6 +542,7 @@ pub fn load_dir(dir: &Path, lang: &str) -> Result<Content, LoadError> {
         library,
         interview,
         prayers,
+        reading,
         figures,
         scenes,
         quotes,

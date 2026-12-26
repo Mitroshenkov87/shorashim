@@ -17,6 +17,7 @@ pub mod literacy;
 pub mod music;
 pub mod prayers;
 pub mod quotes;
+pub mod reading;
 pub mod reviewer;
 pub mod scenes;
 pub mod srs;
