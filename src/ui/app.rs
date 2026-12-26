@@ -123,6 +123,8 @@ pub enum Action {
     /// Same screen, new content (e.g. the next interview question): scroll
     /// the page back to the top.
     ScrollTop,
+    /// Put this text on the system clipboard (settings «Копировать»).
+    CopyClipboard(String),
 }
 
 #[derive(Debug, Clone)]

@@ -201,12 +201,45 @@
   <p>All course content must be checked by a rabbi. Shorashim helps you study; it does not replace a teacher or your community. If you are a rabbi or a knowledgeable reader and see something to correct, please <a href="https://github.com/Mitroshenkov87/shorashim/issues/new">open an issue</a> — the checklist is in <a href="https://github.com/Mitroshenkov87/shorashim/blob/main/docs/RABBI-REVIEW.en.md">RABBI-REVIEW</a>.</p>
 </section>
 
+<section id="support" class="support">
+  <h2>Support</h2>
+  <p>Donations go to AI tokens used to develop the app.</p>
+  <p class="wallet">Donations (TRON TRC-20, USDT or TRX): <code id="wallet-address">TYveZBXaSpM4FEHa6iGrc7A6zuLfS4z3x6</code> <button type="button" class="copy-btn" id="copy-wallet">Copy</button></p>
+  <p class="small">Send only via the TRON (TRC-20) network; other networks lose funds permanently.</p>
+</section>
+
 </main>
 
 <footer>
   <p>Shorashim © 2026 Aleksandr Mitroshenkov · <a href="https://github.com/Mitroshenkov87/shorashim/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://github.com/Mitroshenkov87/shorashim">Source on GitHub</a> · <a href="https://github.com/Mitroshenkov87/shorashim/blob/main/models/README.md">3D models</a></p>
   <p class="small">Built with Rust and iced. Fonts: Noto (SIL OFL 1.1). This page has no trackers and loads nothing from other sites.</p>
 </footer>
+
+<script>
+(function () {
+  var b = document.getElementById('copy-wallet');
+  if (!b) return;
+  var label = b.textContent, timer;
+  b.addEventListener('click', function () {
+    var ok = function () {
+      b.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.textContent = label; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('TYveZBXaSpM4FEHa6iGrc7A6zuLfS4z3x6').then(ok, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = 'TYveZBXaSpM4FEHa6iGrc7A6zuLfS4z3x6'; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) ok(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
