@@ -1126,7 +1126,7 @@ mod tests {
         let lib = Library::current();
         let real_lesson = lib.sections[0].data.as_ref().unwrap().lessons[0].id.clone();
         let progress = serde_json::json!({
-            "app": "giyur-study", "schema": 1, "onboarded": true,
+            "app": "shorashim", "schema": 1, "onboarded": true,
             "settings": {"level": "reform"},
             "lessonsRead": {"ghost-lesson": "2026-11-01", real_lesson: "2026-11-01"},
             "cards": {"ghost-card": {"l": 3, "due": "2026-11-01", "n": 2}},

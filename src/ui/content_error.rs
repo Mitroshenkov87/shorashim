@@ -92,7 +92,7 @@ impl Window {
     fn view(&self) -> Element<'_, Msg> {
         let p = theme::current();
         let (title, body) = message(&self.err);
-        let mut buttons = row![].spacing(12);
+        let mut buttons = row![].spacing(theme::spacing::SM);
         if folder(&self.err).is_some() {
             buttons = buttons.push(
                 button(text(crate::i18n::tr("Открыть папку")).shaping(Shaping::Advanced))
@@ -115,10 +115,10 @@ impl Window {
                     .height(Length::Fill),
                 buttons,
             ]
-            .spacing(18)
+            .spacing(theme::spacing::MD)
             .align_x(Alignment::Start),
         )
-        .padding(28)
+        .padding(theme::spacing::XL)
         .width(Length::Fill)
         .height(Length::Fill)
         .into()
@@ -141,7 +141,12 @@ pub fn run(err: LoadError) -> iced::Result {
         Window::update,
         Window::view,
     )
-    .title(|_: &Window| crate::trf!("Шорашим — материалы курса", "Shorashim — course files"))
+    .title(|_: &Window| {
+        crate::trf!(
+            "MEAIS Шорашим — материалы курса",
+            "MEAIS Shorashim — course files"
+        )
+    })
     .theme(|_: &Window| -> Theme { theme::iced_theme(ThemeKind::Dark) })
     .window(settings)
     .default_font(Font::with_name("Noto Sans"));

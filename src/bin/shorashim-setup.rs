@@ -25,7 +25,7 @@ use shorashim::install::payload::unpack;
 use shorashim::trf;
 
 fn title() -> String {
-    trf!("Установка «Шорашим»", "Install Shorashim")
+    trf!("Установка «MEAIS Шорашим»", "Install MEAIS Shorashim")
 }
 
 fn message(level: rfd::MessageLevel, text: &str) {

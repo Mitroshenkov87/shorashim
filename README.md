@@ -1,8 +1,10 @@
-# Shorashim
+# MEAIS Shorashim
+
+[![declauded](assets/badge/declauded.svg)](https://github.com/delip/declauded)
 
 **[🌐 Project website: mitroshenkov87.github.io/shorashim](https://mitroshenkov87.github.io/shorashim/)** — screenshots, the 3D collection and downloads for Windows, macOS, Linux and Android.
 
-Shorashim means “roots.” It is a free, offline, native app (Rust and iced, Apache-2.0) for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time.
+MEAIS Shorashim (“Shorashim” means “roots”) is a free, offline, native app (Rust and iced, Apache 2.0-NC) for growing your literacy in Judaism — the foundations, the holidays, culture, Torah and history — one calm step at a time.
 
 One overall path carries you through named stages: **Beginning**, **Foundations**, **Practice**, **Depth**, **Ready for giyur**, **Going further** and **Talmid**. Preparing for **giyur** and the **beit din** interview is a high stage on that path, not the end of it. Study can go further.
 
@@ -18,13 +20,13 @@ The current production release is **[v1.1.0](https://github.com/Mitroshenkov87/s
 
 **[Download Shorashim-Android-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-Android-arm64.apk)** — Android 8.0 or later, 64-bit (arm64). Open the file on the phone to install (a sideload); this is not a store build. If a debug-signed test APK is already installed, uninstall it first: the official APK is signed with a different key and cannot update that test build in place.
 
-So far we have tested Shorashim only on Windows. The macOS (Apple Silicon only, no Intel), Linux (AppImage) and Android builds are provided as well, but have not been tested by us yet.
+So far we have tested MEAIS Shorashim only on Windows. The macOS (Apple Silicon only, no Intel), Linux (AppImage) and Android builds are provided as well, but have not been tested by us yet.
 
 **[User guide](docs/Shorashim-User-Guide.pdf)** — a short PDF on installing the app and using each part of it.
 
 ![Welcome](docs/screenshots/welcome.webp)
 
-Learning Judaism is a path, not a cram session. Shorashim walks with you: short lessons, honest practice, and the questions a beit din actually asks — so you can answer in your own words, not from a memorized script.
+Learning Judaism is a path, not a cram session. MEAIS Shorashim walks with you: short lessons, honest practice, and the questions a beit din actually asks — so you can answer in your own words, not from a memorized script.
 
 ![The home screen, with the literacy path](docs/screenshots/home.webp)
 
@@ -48,7 +50,7 @@ Open a 3D **Second Temple** in your collection and turn it with the mouse — lo
 
 ![The Second Temple, a 3D model you can turn](docs/screenshots/temple.webp)
 
-The figures, the Torah scenes and the ritual objects can be downloaded from the **[models](models/README.md)** folder in this repository — each one has a card with a picture and a link to the file. They are under the same Apache License 2.0 as the rest of the project. Every caption must be checked by a rabbi.
+The figures, the Torah scenes and the ritual objects can be downloaded from the **[models](models/README.md)** folder in this repository — each one has a card with a picture and a link to the file. They are under the same Apache 2.0-NC License as the rest of the project. Every caption must be checked by a rabbi.
 
 ## One stage on the path: the beit din
 
@@ -86,7 +88,7 @@ A **reviewer mode** lets a rabbi or a tester open any part of the app without ch
 
 1. Open the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)** (v1.1.0).
 2. Download **`Shorashim-Setup.exe`** — that is the only file you need on Windows.
-3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts Shorashim.
+3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts MEAIS Shorashim.
 
 Progress is stored separately, in `%APPDATA%\Shorashim`, and is left as it is if you install the app again. Everything works offline.
 
@@ -162,4 +164,4 @@ Fonts: Noto (SIL OFL 1.1), DejaVu Sans (DejaVu Fonts license).
 
 ## License
 
-Copyright 2026 Aleksandr Mitroshenkov. [Apache License 2.0](LICENSE) — see also [`NOTICE`](NOTICE). The 3D models in this repository, listed in [`models/README.md`](models/README.md), are under the same licence.
+Copyright 2026 Aleksandr Mitroshenkov. [Apache 2.0-NC License](LICENSE) (`LicenseRef-Apache-2.0-NC`) — see also [`NOTICE`](NOTICE). It is free and open source: it gives everyone the permissions of Apache 2.0 except Anthropic and parties acting for it. The 3D models in this repository, listed in [`models/README.md`](models/README.md), are under the same licence.

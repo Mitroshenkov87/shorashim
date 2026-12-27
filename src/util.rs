@@ -4,12 +4,9 @@
 use chrono::NaiveDate;
 use rand::{Rng, RngExt};
 
-/// Debug / screenshot hook `SHORASHIM_<name>`; the pre-rename
-/// `GIYUR_<name>` spelling is still read so old scripts keep working.
+/// Debug / screenshot hook `SHORASHIM_<name>`.
 pub fn env_hook(name: &str) -> Option<String> {
-    std::env::var(format!("SHORASHIM_{name}"))
-        .or_else(|_| std::env::var(format!("GIYUR_{name}")))
-        .ok()
+    std::env::var(format!("SHORASHIM_{name}")).ok()
 }
 
 /// Format a date as "YYYY-MM-DD" (JS `U.dayKey`).

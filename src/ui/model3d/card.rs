@@ -45,10 +45,8 @@ pub fn size_for(reading: f32) -> f32 {
 
 /// Whether the model goes above the text (narrow windows).
 fn stacked(reading: f32, size: f32) -> bool {
-    reading - 2.0 * theme::spacing::CARD_PAD - size - GAP < MIN_BODY
+    reading - 2.0 * theme::spacing::CARD_PAD - size - theme::spacing::XL < MIN_BODY
 }
-
-const GAP: f32 = 24.0;
 
 pub fn card<'a, M: Clone + 'a>(
     ctx: &Ctx,
@@ -93,7 +91,7 @@ pub fn card<'a, M: Clone + 'a>(
             .color(p.text)
             .width(Length::Fill),
     ]
-    .spacing(8)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill);
     if caption_open {
         body = body.push(
@@ -103,7 +101,7 @@ pub fn card<'a, M: Clone + 'a>(
                     .color(p.text)
                     .width(Length::Fill),
             )
-            .padding([10.0, 12.0])
+            .padding([theme::spacing::XS, theme::spacing::SM])
             .width(Length::Fill)
             .style(move |_| container::Style {
                 background: Some(Background::Color(Color { a: 0.10, ..p.gold })),
@@ -121,7 +119,7 @@ pub fn card<'a, M: Clone + 'a>(
         let label = tr(&label).to_string();
         body = body.push(
             button(txt(label).size(theme::text::SMALL).font(fonts::SANS_BOLD))
-                .padding([8.0, 16.0])
+                .padding([theme::spacing::XS, theme::spacing::MD])
                 .style(move |_, s| theme::button_secondary(&p, s))
                 .on_press(msg),
         );
@@ -129,11 +127,15 @@ pub fn card<'a, M: Clone + 'a>(
     if stack {
         widgets::card(
             column![container(view).center_x(Length::Fill), body]
-                .spacing(16)
+                .spacing(theme::spacing::MD)
                 .width(Length::Fill),
         )
     } else {
-        widgets::card(row![view, body].spacing(GAP).align_y(Alignment::Center))
+        widgets::card(
+            row![view, body]
+                .spacing(theme::spacing::XL)
+                .align_y(Alignment::Center),
+        )
     }
 }
 

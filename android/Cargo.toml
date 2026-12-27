@@ -5,7 +5,7 @@ edition = "2024"
 authors = ["Aleksandr Mitroshenkov"]
 rust-version = "1.100"
 description = "Shorashim (Шорашим) for Android: the same iced app as on the desktop"
-license = "Apache-2.0"
+license-file = "../LICENSE"
 publish = false
 
 # The Android build is its own small workspace, so the desktop build never

@@ -45,8 +45,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleDisplayName</key><string>Shorashim</string>
-  <key>CFBundleName</key><string>Shorashim</string>
+  <key>CFBundleDisplayName</key><string>MEAIS Shorashim</string>
+  <key>CFBundleName</key><string>MEAIS Shorashim</string>
   <key>CFBundleExecutable</key><string>shorashim</string>
   <key>CFBundleIdentifier</key><string>io.github.mitroshenkov87.shorashim</string>
   <key>CFBundleIconFile</key><string>Shorashim</string>
@@ -57,7 +57,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Copyright 2026 Aleksandr Mitroshenkov. Apache-2.0</string>
+  <key>NSHumanReadableCopyright</key><string>Copyright 2026 Aleksandr Mitroshenkov. Apache 2.0-NC</string>
 </dict>
 </plist>
 PLIST

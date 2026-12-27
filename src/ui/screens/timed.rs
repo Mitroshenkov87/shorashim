@@ -44,8 +44,6 @@ mod stair;
 const WIDE: f32 = 760.0;
 /// Width of the ladder column on wide windows.
 const LADDER_W: f32 = 200.0;
-/// Gap between the question and the ladder column.
-const GAP: f32 = 20.0;
 /// Height of one rung of the ladder column, and the gap between rungs.
 const RUNG_H: f32 = 30.0;
 const RUNG_GAP: f32 = 4.0;
@@ -105,7 +103,7 @@ fn v_gradient(top: Color, bottom: Color) -> Background {
 fn kbd<'a>(label: &'a str) -> Element<'a, Msg> {
     let p = tp();
     container(txt(label).size(12.0).font(SANS_BOLD).color(p.muted))
-        .padding([2.0, 7.0])
+        .padding([theme::spacing::XXS, theme::spacing::XS])
         .style(move |_| container::Style {
             background: Some(Background::Color(p.surface3)),
             border: Border {
@@ -125,7 +123,7 @@ fn tinted_box<'a>(
     border: Color,
 ) -> Element<'a, Msg> {
     container(content)
-        .padding([14.0, 16.0])
+        .padding([theme::spacing::MD, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| container::Style {
             background: Some(Background::Color(bg)),
@@ -461,9 +459,9 @@ fn ladder_column<'a>(states: &[RungState]) -> Element<'a, Msg> {
                 .width(Length::Fill),
             marker,
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
-        .padding([0.0, 8.0]);
+        .padding([theme::spacing::ZERO, theme::spacing::XS]);
         let rung = container(inner)
             .width(Length::Fill)
             .center_y(Length::Fixed(RUNG_H))
@@ -472,7 +470,7 @@ fn ladder_column<'a>(states: &[RungState]) -> Element<'a, Msg> {
             row![
                 rail(RUNG_H + RUNG_GAP),
                 container(rung)
-                    .padding([RUNG_GAP / 2.0, 0.0])
+                    .padding([theme::spacing::ZERO, theme::spacing::ZERO])
                     .width(Length::Fill),
                 rail(RUNG_H + RUNG_GAP),
             ]
@@ -486,13 +484,13 @@ fn ladder_column<'a>(states: &[RungState]) -> Element<'a, Msg> {
                 icons::icon(icons::Kind::Shield, 13.0, p.gold),
                 muted(tr("надёжная ступень")).size(12.5),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         )
         .center_x(Length::Fill),
     );
     container(col)
-        .padding([12.0, 12.0])
+        .padding([theme::spacing::SM, theme::spacing::SM])
         .width(Length::Fixed(LADDER_W))
         .style(|_| theme::card(&tp()))
         .into()
@@ -511,17 +509,17 @@ fn ladder_stair<'a>(states: Vec<RungState>, pos: f32) -> Element<'a, Msg> {
                 icons::icon(icons::Kind::Shield, 13.0, p.gold),
                 muted(tr("Золотой кант — надёжная ступень")).size(12.0),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         )
-        .padding([0.0, 12.0]),
+        .padding([theme::spacing::ZERO, theme::spacing::SM]),
     ]
-    .spacing(6)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill);
     // No side padding: the stair canvas is the full column width, its
     // margins hold the lamp beside the steps.
     container(col)
-        .padding([12.0, 0.0])
+        .padding([theme::spacing::SM, theme::spacing::ZERO])
         .width(Length::Fixed(LADDER_W))
         .style(|_| theme::card(&tp()))
         .into()
@@ -531,8 +529,8 @@ fn ladder_stair<'a>(states: Vec<RungState>, pos: f32) -> Element<'a, Msg> {
 /// the right, in three tier groups, with a legend line under it.
 fn ladder_strip<'a>(states: &[RungState]) -> Element<'a, Msg> {
     let p = tp();
-    let mut groups = Row::new().spacing(8).width(Length::Fill);
-    let mut group = Row::new().spacing(3).width(Length::Fill);
+    let mut groups = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
+    let mut group = Row::new().spacing(theme::spacing::XXS).width(Length::Fill);
     let mut in_group = 0usize;
     for (i, &st) in states.iter().enumerate() {
         let n = i + 1;
@@ -543,7 +541,7 @@ fn ladder_strip<'a>(states: &[RungState]) -> Element<'a, Msg> {
                 txt(r.he).font(HEBREW).size(12.5).color(accent),
                 txt(n.to_string()).size(11.0).font(SANS_BOLD).color(ink),
             ]
-            .spacing(0)
+            .spacing(theme::spacing::ZERO)
             .align_x(Alignment::Center),
         )
         .width(Length::FillPortion(1))
@@ -555,7 +553,10 @@ fn ladder_strip<'a>(states: &[RungState]) -> Element<'a, Msg> {
         in_group += 1;
         let last = n == states.len();
         if last || ladder::tier_of(n) != ladder::tier_of(n + 1) {
-            let done = std::mem::replace(&mut group, Row::new().spacing(3).width(Length::Fill));
+            let done = std::mem::replace(
+                &mut group,
+                Row::new().spacing(theme::spacing::XXS).width(Length::Fill),
+            );
             groups = groups.push(container(done).width(Length::FillPortion(in_group as u16)));
             in_group = 0;
         }
@@ -566,10 +567,10 @@ fn ladder_strip<'a>(states: &[RungState]) -> Element<'a, Msg> {
             icons::icon(icons::Kind::Shield, 13.0, p.gold),
             muted(tr("Надёжные ступени — 5 «Микра» и 10 «Мишна»")).size(12.5),
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
     ]
-    .spacing(8)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill)
     .into()
 }
@@ -1183,7 +1184,9 @@ impl Screen {
 
 fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
     let p = tp();
-    let mut col = Column::new().spacing(18).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("Лестница знаний")));
     col = col.push(
         row![
@@ -1193,7 +1196,7 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
                 .size(theme::text::H1 * 0.9)
                 .color(p.hebrew),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center),
     );
     col = col.push(
@@ -1211,7 +1214,7 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
             ),)
             .size(theme::text::BODY),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
     );
     if ctx.reviewer() {
@@ -1245,10 +1248,12 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
         return col.into();
     }
 
-    let mut card = Column::new().spacing(16).width(Length::Fill);
+    let mut card = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
 
     // Available questions per tier.
-    let mut tiles = Row::new().spacing(10).width(Length::Fill);
+    let mut tiles = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
     for (d, mc, tf) in counts {
         let (title, steps) = match d {
             Difficulty::Easy => (tr("Лёгкие"), tr("ступени 1–5")),
@@ -1268,10 +1273,10 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
                         .color(p.text),
                     muted(steps).size(12.5),
                 ]
-                .spacing(2)
+                .spacing(theme::spacing::XXS)
                 .align_x(Alignment::Center),
             )
-            .padding([12.0, 8.0])
+            .padding([theme::spacing::SM, theme::spacing::XS])
             .width(Length::FillPortion(1))
             .align_x(Alignment::Center)
             .style(move |_| container::Style {
@@ -1292,7 +1297,7 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
                 .color(p.text),
             muted(tr("Из открытых разделов, по вашему уровню")).size(theme::text::SMALL),
         ]
-        .spacing(2),
+        .spacing(theme::spacing::XXS),
     );
     card = card.push(tiles);
     card = card.push(divider());
@@ -1314,12 +1319,12 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
                     .size(theme::text::BODY)
                     .color(p.text),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
             muted(tr("Если время выйдет, ответ считается неверным.")).size(theme::text::SMALL),
             container(seg).max_width(420),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
     );
     card = card.push(divider());
@@ -1338,7 +1343,7 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
             .font(SANS_BOLD)
             .color(p.gold2),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .into()
     } else {
@@ -1354,12 +1359,16 @@ fn view_setup<'a>(ctx: &'a Ctx, w: f32) -> Element<'a, Msg> {
     if w >= 560.0 {
         card = card.push(
             row![container(record).width(Length::Fill), start]
-                .spacing(16)
+                .spacing(theme::spacing::MD)
                 .align_y(Alignment::Center)
                 .width(Length::Fill),
         );
     } else {
-        card = card.push(column![record, start].spacing(14).width(Length::Fill));
+        card = card.push(
+            column![record, start]
+                .spacing(theme::spacing::MD)
+                .width(Length::Fill),
+        );
     }
     col = col.push(widgets::card(card));
     col.into()
@@ -1415,7 +1424,7 @@ fn option_button<'a>(
             .color(ink)
             .width(Length::Fill),
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .align_y(Alignment::Center)
     .width(Length::Fill);
     button(content)
@@ -1424,7 +1433,7 @@ fn option_button<'a>(
         } else {
             Length::Fill
         })
-        .padding([12.0, 14.0])
+        .padding([theme::spacing::SM, theme::spacing::MD])
         .style(move |_, s| {
             let p = tp();
             match look {
@@ -1479,12 +1488,12 @@ fn options<'a>(
     }
     if tf {
         Row::with_children(items)
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill)
             .into()
     } else {
         Column::with_children(items)
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill)
             .into()
     }
@@ -1510,14 +1519,14 @@ fn lifeline_button<'a>(l: Lifeline, usable: bool, short: bool) -> Element<'a, Ms
     button(
         container(
             row![icons::icon(kind, 18.0, color), txt(label).size(15.0)]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
         )
         .center(Length::Fill),
     )
     .width(Length::FillPortion(1))
     .height(40.0)
-    .padding([0.0, 8.0])
+    .padding([theme::spacing::ZERO, theme::spacing::XS])
     .style(|_, s| theme::button_secondary(&tp(), s))
     .on_press_maybe(usable.then_some(Msg::Help(l)))
     .into()
@@ -1539,11 +1548,11 @@ fn help_panel<'a>(
                     .font(SANS_BOLD)
                     .color(p.gold2),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
             body.into(),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
         p.gold_soft,
         alpha(p.gold, 0.3),
@@ -1564,7 +1573,9 @@ fn help_view<'a>(l: Lifeline, h: &'a Help) -> Element<'a, Msg> {
             source,
             idea,
         } => {
-            let mut c = Column::new().spacing(8).width(Length::Fill);
+            let mut c = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             let path: Vec<&str> = [section, lesson]
                 .into_iter()
                 .flatten()
@@ -1622,7 +1633,9 @@ fn reveal_view<'a>(run: &'a Run, rv: &'a Reveal) -> Element<'a, Msg> {
     } else {
         (tr("Неверно"), p.bad, p.bad_soft)
     };
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     col = col.push(
         txt(title)
             .font(SERIF_BOLD)
@@ -1710,7 +1723,7 @@ fn reveal_view<'a>(run: &'a Run, rv: &'a Reveal) -> Element<'a, Msg> {
                     .color(ink)
                     .width(Length::Fill),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         );
     }
@@ -1722,13 +1735,17 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
     let l = &run.ladder;
     let wide = w >= WIDE;
     let states = run_states(l, run.reveal.is_some());
-    let card_w = (if wide { w - LADDER_W - GAP } else { w }) - 2.0 * theme::spacing::CARD_PAD;
+    let card_w = (if wide {
+        w - LADDER_W - theme::spacing::LG
+    } else {
+        w
+    }) - 2.0 * theme::spacing::CARD_PAD;
     let compact = card_w < COMPACT;
 
     // Top bar: kicker, what is already safe, the timer.
     let safe = ladder::safe_below(l.climbed);
     let mut top = Row::new()
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center)
         .width(Length::Fill);
     top = top.push(widgets::kicker(if wide {
@@ -1763,7 +1780,9 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
     let c = step.q.common();
     let r = ladder::rung(no);
 
-    let mut card = Column::new().spacing(14).width(Length::Fill);
+    let mut card = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     let mut meta = crate::trf!(
         "Ступень {no} из {total}",
         "Step {no} of {total}",
@@ -1783,7 +1802,7 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
             txt(r.he).font(HEBREW).size(20.0).color(p.hebrew),
             gold_meta(meta.to_uppercase()),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
     );
     if let Some(t) = &step.section_title {
@@ -1799,7 +1818,7 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
 
     match &run.reveal {
         None => {
-            let mut lifelines = Row::new().spacing(8).width(Length::Fill);
+            let mut lifelines = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
             for line in Lifeline::ALL {
                 lifelines = lifelines.push(lifeline_button(
                     line,
@@ -1850,7 +1869,7 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
                 muted("–").size(theme::text::SMALL),
                 kbd("4"),
             ]
-            .spacing(5)
+            .spacing(theme::spacing::XXS)
             .align_y(Alignment::Center)
             .into(),
         ),
@@ -1889,7 +1908,7 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
         }
     } else {
         let mut footer = Row::new()
-            .spacing(12)
+            .spacing(theme::spacing::SM)
             .align_y(Alignment::Center)
             .width(Length::Fill);
         if let Some(w) = walk {
@@ -1910,17 +1929,17 @@ fn view_run<'a>(run: &'a Run, w: f32, three_d: bool, reviewer: bool) -> Element<
             ladder_column(&states)
         };
         row![container(card).width(Length::Fill), ladder]
-            .spacing(GAP)
+            .spacing(theme::spacing::LG)
             .align_y(Alignment::Start)
             .width(Length::Fill)
             .into()
     } else {
         column![ladder_strip(&states), card]
-            .spacing(14)
+            .spacing(theme::spacing::MD)
             .width(Length::Fill)
             .into()
     };
-    let mut page = column![top].spacing(16).width(Length::Fill);
+    let mut page = column![top].spacing(theme::spacing::MD).width(Length::Fill);
     if reviewer {
         page = page.push(widgets::reviewer_jumps(
             tr("Любая ступень сразу: нажмите номер. Ответы и рекорды не засчитываются."),
@@ -1941,7 +1960,9 @@ fn view_results<'a>(ctx: &'a Ctx, res: &'a Results, w: f32) -> Element<'a, Msg> 
     let p = tp();
     let r = &res.r;
     let (title, sub) = ladder::result_title(r);
-    let mut col = Column::new().spacing(18).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("Маалот · итоги")));
     col = col.push(widgets::heading(title, 1));
 
@@ -1962,12 +1983,14 @@ fn view_results<'a>(ctx: &'a Ctx, res: &'a Results, w: f32) -> Element<'a, Msg> 
             muted(crate::trf!("из {total}", "of {total}", total = r.total))
                 .size(theme::text::SMALL),
         ]
-        .spacing(0)
+        .spacing(theme::spacing::ZERO)
         .align_x(Alignment::Center)
         .into(),
     );
 
-    let mut info = Column::new().spacing(8).width(Length::Fill);
+    let mut info = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     info = info.push(muted(sub).size(theme::text::BODY));
     if r.outcome == Outcome::Fell && r.climbed > r.kept {
         info = info.push(
@@ -1998,7 +2021,7 @@ fn view_results<'a>(ctx: &'a Ctx, res: &'a Results, w: f32) -> Element<'a, Msg> 
                 .font(SANS_BOLD)
                 .color(p.gold2),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .into()
     } else if r.best_before > 0 {
@@ -2054,29 +2077,31 @@ fn view_results<'a>(ctx: &'a Ctx, res: &'a Results, w: f32) -> Element<'a, Msg> 
                 Some(Msg::ToMap),
             ),
         ]
-        .spacing(10),
+        .spacing(theme::spacing::XS),
     );
 
     let head: Element<'a, Msg> = if w >= 560.0 {
         row![ring_el, info]
-            .spacing(24)
+            .spacing(theme::spacing::XL)
             .align_y(Alignment::Center)
             .width(Length::Fill)
             .into()
     } else {
         column![widgets::centered(ring_el), info]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .width(Length::Fill)
             .into()
     };
     col = col.push(widgets::card(
         column![head, divider(), ladder_strip(&result_states(r))]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .width(Length::Fill),
     ));
 
     if let Some(rv) = &res.review {
-        let mut c = Column::new().spacing(8).width(Length::Fill);
+        let mut c = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         c = c.push(gold_meta(crate::trf!(
             "РАЗБОР · СТУПЕНЬ {no}",
             "REVIEW · STEP {no}",

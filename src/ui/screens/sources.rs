@@ -41,7 +41,9 @@ impl Screen {
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = theme::current();
 
-        let mut page = Column::new().spacing(14).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::back_button(tr("Настройки"), Msg::Back));
         page = page.push(widgets::heading(tr("Источники"), 1));
         page = page.push(
@@ -58,7 +60,9 @@ impl Screen {
                 continue;
             }
             any = true;
-            let mut list = Column::new().spacing(10).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             list = list.push(heading_owned(
                 format!("{}. {}", sec.index + 1, sec.title),
                 3,
@@ -104,13 +108,13 @@ fn source_row<'a>(src: &'a Source, p: theme::Palette) -> Element<'a, Msg> {
             .size(theme::text::SMALL + 1.0)
             .color(p.text)
     ]
-    .spacing(6)
+    .spacing(theme::spacing::XS)
     .align_y(Alignment::Center);
     if is_link {
         title = title.push(icons::icon(icons::Kind::External, 14.0, p.gold2));
     }
     let mut line = row![container(title).width(Length::Fill)]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .height(Length::Fixed(32.0));
     if let Some(short) = src.movement.as_deref().and_then(movement_tag) {
@@ -120,7 +124,7 @@ fn source_row<'a>(src: &'a Source, p: theme::Palette) -> Element<'a, Msg> {
     match src.url.as_deref().filter(|_| is_link) {
         Some(url) => button(line.width(Length::Fill))
             .width(Length::Fill)
-            .padding([4.0, 6.0])
+            .padding([theme::spacing::XXS, theme::spacing::XS])
             .style(move |_, s| theme::button_ghost(&theme::current(), s))
             .on_press(Msg::OpenUrl(url.to_string()))
             .into(),

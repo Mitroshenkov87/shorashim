@@ -41,7 +41,9 @@ pub fn set_enabled(ctx: &mut Ctx, on: bool) {
 pub fn panel<'a, M: Clone + 'a>(ctx: &Ctx, open_calendar: M) -> Element<'a, M> {
     let p = theme::current();
     let today = ctx.today();
-    let mut col = Column::new().spacing(16).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
 
     if let Some(q) = quotes::for_date(today) {
         col = col.push(
@@ -61,7 +63,7 @@ pub fn panel<'a, M: Clone + 'a>(ctx: &Ctx, open_calendar: M) -> Element<'a, M> {
                         .color(p.gold2)
                         .width(Length::Fill),
                 ]
-                .spacing(12),
+                .spacing(theme::spacing::SM),
             )
             .padding(theme::spacing::CARD_PAD)
             .width(Length::Fill)
@@ -71,7 +73,9 @@ pub fn panel<'a, M: Clone + 'a>(ctx: &Ctx, open_calendar: M) -> Element<'a, M> {
 
     let diaspora = prefs::CalendarPrefs::load(&ctx.state.settings).diaspora;
     let info = days::day_info(today, diaspora);
-    let mut day = Column::new().spacing(6).width(Length::Fill);
+    let mut day = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     day = day.push(widgets::kicker(tr("Сегодня")));
     day = day.push(
         text(gregorian_line(today))
@@ -146,7 +150,7 @@ pub fn panel<'a, M: Clone + 'a>(ctx: &Ctx, open_calendar: M) -> Element<'a, M> {
 
     container(col)
         .width(layout::ASIDE)
-        .padding([28.0, 24.0])
+        .padding(theme::spacing::XL)
         .into()
 }
 

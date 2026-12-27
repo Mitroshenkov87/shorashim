@@ -104,9 +104,9 @@ impl Screen {
                 )
                 .max_width(640.0),
             ]
-            .spacing(8),
+            .spacing(theme::spacing::XS),
         )
-        .padding([20.0, 24.0])
+        .padding([theme::spacing::LG, theme::spacing::XL])
         .width(Length::Fill);
 
         let scrim = container(space::vertical().height(hero_height))
@@ -147,7 +147,7 @@ impl Screen {
                 icons::icon(kind, 20.0, p.gold2),
                 widgets::rich_paragraph(body),
             ]
-            .spacing(12)
+            .spacing(theme::spacing::SM)
             .align_y(Alignment::Center)
         };
         let body_card = container(
@@ -172,10 +172,10 @@ impl Screen {
                             .color(p.text)
                             .width(Length::Fill),
                     ]
-                    .spacing(12)
+                    .spacing(theme::spacing::SM)
                     .align_y(Alignment::Center),
                 )
-                .padding([12.0, 16.0])
+                .padding([theme::spacing::SM, theme::spacing::MD])
                 .width(Length::Fill)
                 .style(move |_| iced::widget::container::Style {
                     background: Some(Background::Color(p.gold_soft)),
@@ -196,7 +196,7 @@ impl Screen {
                     Some(Msg::Start),
                 )),
             ]
-            .spacing(16),
+            .spacing(theme::spacing::MD),
         )
         .padding(theme::spacing::CARD_PAD)
         .width(Length::Fill)
@@ -213,7 +213,7 @@ impl Screen {
         Column::new()
             .push(hero)
             .push(body_card)
-            .spacing(20)
+            .spacing(theme::spacing::LG)
             .width(Length::Fill)
             .into()
     }

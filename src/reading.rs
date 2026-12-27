@@ -675,14 +675,14 @@ mod tests {
     #[test]
     fn old_state_json_without_reading_deserializes_cleanly() {
         let legacy_json = r#"{
-            "app": "giyur-study",
+            "app": "shorashim",
             "schema": 1,
             "onboarded": true,
             "settings": { "theme": "dark" },
             "xpTotal": 42
         }"#;
         let state: State = serde_json::from_str(legacy_json).expect("legacy state loads");
-        assert_eq!(state.app, "giyur-study");
+        assert_eq!(state.app, "shorashim");
         assert_eq!(state.xp_total, 42);
         assert_eq!(state.reading, ReadingState::default());
         assert_eq!(state.reading.line_spacing, DEFAULT_LINE_SPACING);

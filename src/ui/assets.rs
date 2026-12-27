@@ -92,6 +92,14 @@ const IMAGES: &[(&str, &[u8])] = &[
     ),
     ("bg-dark", include_bytes!("../../assets/img/bg-dark.webp")),
     (
+        "declauded-large",
+        include_bytes!("../../assets/badge/declauded-large-4x.webp"),
+    ),
+    (
+        "declauded-large-light",
+        include_bytes!("../../assets/badge/declauded-large-light-4x.webp"),
+    ),
+    (
         "bg-leather",
         include_bytes!("../../assets/img/bg-leather.webp"),
     ),

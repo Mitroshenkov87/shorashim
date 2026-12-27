@@ -14,6 +14,8 @@
 use iced::widget::{container, row, space};
 use iced::{Element, Length};
 
+use crate::ui::theme;
+
 /// Navigation column width.
 pub const NAV: f32 = 264.0;
 /// Reading width of the content column (cards, text).
@@ -33,7 +35,7 @@ pub const TOAST_CLEARANCE: f32 = 96.0;
 /// Desktop windows never get this narrow (their minimum is 720 px).
 pub const COMPACT_BELOW: f32 = 600.0;
 /// Horizontal padding of the page in the phone layout.
-pub const COMPACT_PAD: f32 = 14.0;
+pub const COMPACT_PAD: f32 = theme::spacing::SM;
 /// Height of the phone layout's top bar.
 pub const TOP_BAR: f32 = 52.0;
 
@@ -49,8 +51,8 @@ pub fn compact_page<'a, Message: 'a>(
 ) -> Element<'a, Message> {
     container(screen)
         .padding(iced::Padding {
-            top: 16.0,
-            bottom: 16.0 + TOAST_CLEARANCE,
+            top: theme::spacing::MD,
+            bottom: theme::spacing::MD + TOAST_CLEARANCE,
             left: COMPACT_PAD,
             right: COMPACT_PAD,
         })
@@ -137,8 +139,8 @@ pub fn page<'a, Message: 'a>(
 ) -> Element<'a, Message> {
     let body = container(screen)
         .padding(iced::Padding {
-            top: 28.0,
-            bottom: 28.0 + TOAST_CLEARANCE,
+            top: theme::spacing::XL,
+            bottom: theme::spacing::XL + TOAST_CLEARANCE,
             left: CONTENT_PAD,
             right: CONTENT_PAD,
         })

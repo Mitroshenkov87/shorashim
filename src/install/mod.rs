@@ -21,21 +21,21 @@ pub const DIR_NAME: &str = "Shorashim";
 /// Installed executable name.
 pub const EXE_NAME: &str = "shorashim.exe";
 /// Shortcut file name (Start menu and desktop) on a Russian system.
-pub const LINK_NAME: &str = "Шорашим.lnk";
+pub const LINK_NAME: &str = "MEAIS Шорашим.lnk";
 /// English shortcut name, used when the OS interface is not Russian.
-pub const LINK_NAME_EN: &str = "Shorashim.lnk";
+pub const LINK_NAME_EN: &str = "MEAIS Shorashim.lnk";
 /// Uninstall registry key under `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall`.
 pub const UNINSTALL_KEY: &str = "Shorashim";
 /// Shown in «Приложения и возможности» on a Russian system.
-pub const DISPLAY_NAME: &str = "Шорашим";
+pub const DISPLAY_NAME: &str = "MEAIS Шорашим";
 /// English display name, used when the OS interface is not Russian.
-pub const DISPLAY_NAME_EN: &str = "Shorashim";
+pub const DISPLAY_NAME_EN: &str = "MEAIS Shorashim";
 
 /// Both shortcut names, so an update removes the leftover of the other language.
 pub const LINK_NAMES: [&str; 2] = [LINK_NAME, LINK_NAME_EN];
 
 /// Installer / Apps & features name for this OS: English Windows →
-/// «Shorashim», Russian → «Шорашим». Independent of the in-app setting.
+/// «MEAIS Shorashim», Russian → «MEAIS Шорашим». Independent of the in-app setting.
 pub fn os_display_name() -> &'static str {
     match crate::i18n::env_override().unwrap_or_else(crate::i18n::detect_system) {
         crate::i18n::Lang::En => DISPLAY_NAME_EN,
@@ -43,7 +43,7 @@ pub fn os_display_name() -> &'static str {
     }
 }
 
-/// `Шорашим.lnk` or `Shorashim.lnk`, matching [`os_display_name`].
+/// `MEAIS Шорашим.lnk` or `MEAIS Shorashim.lnk`, matching [`os_display_name`].
 pub fn os_link_name() -> &'static str {
     match crate::i18n::env_override().unwrap_or_else(crate::i18n::detect_system) {
         crate::i18n::Lang::En => LINK_NAME_EN,
@@ -387,8 +387,8 @@ pub fn handle_cli(args: &[String]) -> bool {
                     crate::i18n::env_override().unwrap_or_else(crate::i18n::detect_system),
                     || {
                         crate::trf!(
-                            "«Шорашим» установлен: ярлык в меню «Пуск», запись в «Приложениях».",
-                            "Shorashim is installed: a Start menu shortcut and an Apps & features entry."
+                            "«MEAIS Шорашим» установлен: ярлык в меню «Пуск», запись в «Приложениях».",
+                            "MEAIS Shorashim is installed: a Start menu shortcut and an Apps & features entry."
                         )
                     },
                 )

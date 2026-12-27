@@ -1,8 +1,8 @@
 # 3D models / Трёхмерные модели
 
-These files are part of Shorashim and are available under the same [Apache License 2.0](../LICENSE). They were generated with Tripo. Every caption must be checked by a rabbi.
+These files are part of Shorashim and are available under the same [Apache 2.0-NC License](../LICENSE). They were generated with Tripo. Every caption must be checked by a rabbi.
 
-Эти файлы — часть Шорашима и доступны под той же [лицензией Apache 2.0](../LICENSE). Они созданы в Tripo. Каждую подпись нужно проверить у раввина.
+Эти файлы — часть Шорашима и доступны под той же [лицензией Apache 2.0-NC](../LICENSE). Они созданы в Tripo. Каждую подпись нужно проверить у раввина.
 
 The `.glb` files already live with the app, in [`assets/3d`](../assets/3d). Open a card’s file link to view or download it.
 

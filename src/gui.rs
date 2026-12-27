@@ -345,8 +345,8 @@ impl App {
         let p = theme::side_palette(theme::current());
         let active = nav::group(&self.route);
         let mut col = Column::new()
-            .spacing(2)
-            .padding([28, 12])
+            .spacing(theme::spacing::XXS)
+            .padding([theme::spacing::XL, theme::spacing::SM])
             .width(layout::NAV);
         let brand = button(
             row![
@@ -370,11 +370,11 @@ impl App {
                         .shaping(text::Shaping::Advanced),
                 ]
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         )
         .width(Length::Fill)
-        .padding([8, 10])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .style(move |_, s| theme::button_nav(&p, s))
         .on_press(Message::Nav(Route::Map));
         col = col.push(brand).push(iced::widget::space().height(14));
@@ -390,7 +390,7 @@ impl App {
                             .height(1)
                             .style(move |_| theme::nav_divider(&p)),
                     )
-                    .padding([0, 12]),
+                    .padding([theme::spacing::ZERO, theme::spacing::SM]),
                 );
             }
             // 3 px brass left bar on the active item (transparent strut else).
@@ -443,14 +443,18 @@ impl App {
                     .color(p.muted)
                     .shaping(text::Shaping::Advanced),
             ]
-            .spacing(1);
+            .spacing(theme::spacing::XXS);
             let b = button(
-                container(row![bar, icon, label].spacing(8).align_y(Alignment::Center))
-                    .center_y(Length::Fill),
+                container(
+                    row![bar, icon, label]
+                        .spacing(theme::spacing::XS)
+                        .align_y(Alignment::Center),
+                )
+                .center_y(Length::Fill),
             )
             .width(Length::Fill)
             .height(theme::size::NAV_ITEM)
-            .padding([0, 12])
+            .padding([theme::spacing::ZERO, theme::spacing::SM])
             .style(move |_, s| {
                 if is_active {
                     theme::button_nav_active(&p, s)
@@ -485,15 +489,15 @@ impl App {
                         .color(main_p.text)
                         .shaping(text::Shaping::Advanced),
                 )
-                .padding([7, 11])
+                .padding([theme::spacing::XS, theme::spacing::SM])
                 .width(Length::Fill)
                 .style(move |_| theme::tooltip(&main_p)),
             )
             .padding(iced::Padding {
-                top: 4.0,
-                right: 12.0,
-                bottom: 14.0,
-                left: 12.0,
+                top: theme::spacing::XXS,
+                right: theme::spacing::SM,
+                bottom: theme::spacing::SM,
+                left: theme::spacing::SM,
             })
             .height(NAV_HINT_H)
             .into(),
@@ -529,7 +533,7 @@ impl App {
                 .font(fonts::SANS_BOLD)
                 .shaping(text::Shaping::Advanced),
         )
-        .padding([3, 12])
+        .padding([theme::spacing::XXS, theme::spacing::SM])
         .style(move |_, s| theme::button_secondary(&p, s))
         .on_press(Message::ReviewerOff);
         let strip = row![
@@ -547,10 +551,10 @@ impl App {
             iced::widget::space::horizontal(),
             off,
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
         container(strip)
-            .padding([4, 16])
+            .padding([theme::spacing::XXS, theme::spacing::MD])
             .width(Length::Fill)
             .clip(true)
             .style(move |_| iced::widget::container::Style {
@@ -644,7 +648,7 @@ impl App {
                     .width(Length::Fill)
                     .height(Length::Fill),
             )
-            .padding(0)
+            .padding(theme::spacing::ZERO)
             .width(Length::Fill)
             .height(Length::Fill)
             .style(|_, _| button::Style {
@@ -675,7 +679,7 @@ impl App {
                 .center_x(44)
                 .center_y(44),
             )
-            .padding(0)
+            .padding(theme::spacing::ZERO)
             .style(move |_, s| theme::button_nav(&side, s));
             match msg {
                 Some(m) => b.on_press(m),
@@ -703,8 +707,8 @@ impl App {
                 .center(),
             back,
         ]
-        .spacing(6)
-        .padding([4, 6])
+        .spacing(theme::spacing::XS)
+        .padding([theme::spacing::XXS, theme::spacing::XS])
         .align_y(Alignment::Center);
         container(bar)
             .width(Length::Fill)
@@ -719,10 +723,14 @@ impl App {
     /// it can be scrolled clear). A click closes it; the rest of the layer
     /// lets clicks through to the page.
     fn toasts(&self) -> Element<'_, Message> {
-        let mut col = Column::new().spacing(8).align_x(Alignment::End);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .align_x(Alignment::End);
         if let Some(t) = self.ctx.toasts.first() {
             let p = theme::current();
-            let mut r = row![].spacing(10).align_y(Alignment::Center);
+            let mut r = row![]
+                .spacing(theme::spacing::XS)
+                .align_y(Alignment::Center);
             if let Some(h) = t
                 .badge_id
                 .as_ref()
@@ -742,17 +750,17 @@ impl App {
                         .color(p.muted)
                         .shaping(text::Shaping::Advanced),
                 ]
-                .spacing(2)
+                .spacing(theme::spacing::XXS)
                 .width(Length::Fill),
             );
             r = r.push(text("×").size(16).color(p.muted));
             let card = container(r)
-                .padding([10.0, 14.0])
+                .padding([theme::spacing::SM, theme::spacing::SM])
                 .width(Length::Fill)
                 .style(move |_| theme::card(&p));
             col = col.push(
                 button(card)
-                    .padding(0)
+                    .padding(theme::spacing::ZERO)
                     .width(Length::Fixed(340.0))
                     .style(|_, _| button::Style::default())
                     .on_press(Message::DismissToast),
@@ -763,7 +771,7 @@ impl App {
             .height(Length::Fill)
             .align_x(Alignment::End)
             .align_y(Alignment::End)
-            .padding(16)
+            .padding(theme::spacing::MD)
             .into()
     }
 
@@ -788,7 +796,7 @@ impl App {
                 layout::set_reading_width(size.width.min(layout::content_col()) - 2.0 * pad);
                 let inner = container(
                     container(self.screen.view(&self.ctx).map(Message::Screen))
-                        .padding([28.0, pad])
+                        .padding([theme::spacing::XL, pad])
                         .width(Length::Fill)
                         .max_width(layout::content_col()),
                 )

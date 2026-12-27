@@ -486,7 +486,7 @@ fn labels<'a, M: 'a>(states: &[RungState]) -> Element<'a, M> {
                 .shaping(Shaping::Advanced),
         ]
         .align_y(Alignment::Center)
-        .padding([0.0, 7.0]);
+        .padding([theme::spacing::ZERO, theme::spacing::XS]);
         let w = 2.0 * g.hw_riser;
         layer = layer.push(
             pin(container(line)

@@ -103,7 +103,9 @@ impl Screen {
         let p = theme::current();
         let first = !ctx.state.onboarded;
 
-        let mut page = Column::new().spacing(10).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         page = page.push(widgets::back_button(tr("Назад"), Msg::Back));
         page = page.push(widgets::kicker(if first {
             tr("Шаг 2 из 2")
@@ -170,12 +172,12 @@ fn level_card<'a>(
                 .align_x(Alignment::Center)
                 .width(Length::Fill),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_x(Alignment::Center)
         .width(Length::Fill),
     )
     .width(Length::FillPortion(1))
-    .padding(20.0)
+    .padding(theme::spacing::LG)
     .style(move |_, status| {
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
         let (bg, border_color, width) = if selected {
@@ -220,7 +222,7 @@ fn confirm_dialog<'a>(level: Level, p: theme::Palette) -> Element<'a, Msg> {
             row![
                 space::horizontal(),
                 button(txt(tr("Отмена")).size(theme::text::BODY - 1.0))
-                    .padding([10.0, 20.0])
+                    .padding([theme::spacing::XS, theme::spacing::LG])
                     .style(move |_, status| theme::button_ghost(&theme::current(), status))
                     .on_press(Msg::ConfirmNo),
                 button(
@@ -228,16 +230,16 @@ fn confirm_dialog<'a>(level: Level, p: theme::Palette) -> Element<'a, Msg> {
                         .size(theme::text::BODY - 1.0)
                         .font(fonts::SANS_BOLD)
                 )
-                .padding([10.0, 20.0])
+                .padding([theme::spacing::XS, theme::spacing::LG])
                 .style(move |_, status| theme::button_primary(&theme::current(), status))
                 .on_press(Msg::ConfirmYes),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         ]
-        .spacing(16),
+        .spacing(theme::spacing::MD),
     )
-    .padding(24.0)
+    .padding(theme::spacing::XL)
     .max_width(460.0)
     .width(Length::Fill)
     .style(move |_| iced::widget::container::Style {
@@ -259,7 +261,7 @@ fn confirm_dialog<'a>(level: Level, p: theme::Palette) -> Element<'a, Msg> {
         .width(Length::Fill)
         .height(Length::Fill)
         .center(Length::Fill)
-        .padding(32.0)
+        .padding(theme::spacing::XXL)
         .style(|_| iced::widget::container::Style {
             background: Some(Background::Color(Color::from_rgba8(3, 5, 12, 0.38))),
             ..iced::widget::container::Style::default()
