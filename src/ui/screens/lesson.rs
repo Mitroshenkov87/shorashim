@@ -319,7 +319,7 @@ fn header<'a>(back_label: &'a str, back: Msg, kicker: &'a str, title: &'a str) -
         row![
             widgets::kicker(kicker),
             Space::new().width(Length::Fill),
-            widgets::chip::<Msg>(tr("Требует проверки раввином")),
+            widgets::chip::<Msg>(tr("Должны быть проверены раввином")),
         ]
         .align_y(Alignment::Center),
         widgets::heading(title, 1),

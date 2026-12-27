@@ -1,7 +1,7 @@
 {
  "version": "1.0.0",
  "contentVersion": "2026-11-23",
- "reviewStatus": "awaiting rabbinic review",
+ "reviewStatus": "must be checked by a rabbi",
  "minAppVersion": "0.5.6",
  "contentFormat": 1,
  "sections": [
