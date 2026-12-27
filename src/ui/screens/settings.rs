@@ -956,10 +956,11 @@ impl Screen {
                 } else {
                     "declauded-large"
                 }) {
-                    Some(handle) => iced::widget::image(handle)
-                        .height(28.0)
-                        .width(Length::Shrink)
-                        .into(),
+                    Some(handle) => Element::from(
+                        iced::widget::image(handle)
+                            .height(28.0)
+                            .width(Length::Shrink),
+                    ),
                     None => txt("declauded").size(theme::text::SMALL).color(p.muted).into(),
                 },
                 txt(tr("Бесплатное приложение с открытым исходным кодом по лицензии Apache 2.0-NC: она даёт всем права Apache 2.0, кроме Anthropic и сторон, действующих от её имени. Полный текст — в файле LICENSE в репозитории и рядом с приложением."))
