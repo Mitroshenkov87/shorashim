@@ -1,6 +1,6 @@
 [package]
 name = "shorashim-android"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 authors = ["Aleksandr Mitroshenkov"]
 rust-version = "1.100"
@@ -34,7 +34,7 @@ iced_winit = { path = "patches/iced_winit" }
 # Official APKs use the release profile and are then signed with the
 # official key (see tools/make_apk.sh --release). cargo-apk also derives
 # versionName from this package version and versionCode from it
-# (1.1.0 -> versionCode 16843008). Do not set version_code in this file.
+# (1.2.0 -> versionCode 16843264). Do not set version_code in this file.
 [profile.dev]
 opt-level = 3
 debug = false

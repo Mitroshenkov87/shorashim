@@ -10,7 +10,7 @@ One overall path carries you through named stages: **Beginning**, **Foundations*
 
 The course is written in the language of Torah and Tanakh — the Written and Oral Torah. It is consistently pro-Israel: Eretz Israel is the heritage the Torah gives the Jewish people, Jerusalem is the eternal undivided capital, and the State of Israel is the Jewish people’s return home.
 
-The current production release is **[v1.1.0](https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.1.0)**. It includes the literacy path, the Clothing page and the Torah, places and objects page.
+The current production release is **[v1.2.0](https://github.com/Mitroshenkov87/shorashim/releases/tag/v1.2.0)**. It includes Reading & Everyday Judaism, Open reviewer mode, the Support wallet, and the Apache 2.0-NC license with the declauded badge.
 
 **[Download Shorashim-Setup.exe](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-Setup.exe)** — Windows 10 or 11, for the current user, no administrator rights needed.
 
@@ -20,7 +20,7 @@ The current production release is **[v1.1.0](https://github.com/Mitroshenkov87/s
 
 **[Download Shorashim-Android-arm64.apk](https://github.com/Mitroshenkov87/shorashim/releases/latest/download/Shorashim-Android-arm64.apk)** — Android 8.0 or later, 64-bit (arm64). Open the file on the phone to install (a sideload); this is not a store build. If a debug-signed test APK is already installed, uninstall it first: the official APK is signed with a different key and cannot update that test build in place.
 
-So far we have tested MEAIS Shorashim only on Windows. The macOS (Apple Silicon only, no Intel), Linux (AppImage) and Android builds are provided as well, but have not been tested by us yet.
+We have tested MEAIS Shorashim on Linux and on Windows with an RTX 2080 Ti, both rented test machines. The macOS (Apple Silicon only, no Intel) and Android builds are provided as well, but have not been tested by us yet.
 
 **[User guide](docs/Shorashim-User-Guide.pdf)** — a short PDF on installing the app and using each part of it.
 
@@ -88,7 +88,7 @@ If you like, you can play quiet instrumental music (off by default, in Settings)
 
 ## Download and install
 
-1. Open the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)** (v1.1.0).
+1. Open the **[latest release](https://github.com/Mitroshenkov87/shorashim/releases/latest)** (v1.2.0).
 2. Download **`Shorashim-Setup.exe`** — that is the only file you need on Windows.
 3. Run the installer. It unpacks the program, the `content` folder (lessons, cards, questions, prayers and the calendar), the 3D models and the music, creates shortcuts, and starts MEAIS Shorashim.
 

@@ -53,8 +53,8 @@ expects:
 - `SHORASHIM_RELEASE_KEY_ALIAS` — key alias (default: `shorashim`).
 
 `versionName` is the package version in `android/Cargo.toml` (currently
-1.1.0). `versionCode` is derived from that version by cargo-apk
-(1.1.0 becomes 16843008). On `v*` tags, CI builds this APK and attaches
+1.2.0). `versionCode` is derived from that version by cargo-apk
+(1.2.0 becomes 16843264). On `v*` tags, CI builds this APK and attaches
 it to the GitHub release.
 
 A phone that already has a debug-signed test APK cannot update to this
