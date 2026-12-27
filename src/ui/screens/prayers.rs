@@ -557,7 +557,7 @@ fn sources_line<'a>() -> Element<'a, Msg> {
         .map(|s| format!("{} ({})", s.title, s.license))
         .collect();
     let review = if book.review_status.is_empty() {
-        tr("Требует проверки раввином").to_string()
+        tr("Должны быть проверены раввином").to_string()
     } else {
         book.review_status.clone()
     };

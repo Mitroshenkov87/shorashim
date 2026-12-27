@@ -122,7 +122,7 @@ NOTEPG = {"ru": "Тора рассказывает о событиях, но п�
           "en": "The Torah tells of events but says little of how they looked. All scenes and places are artistic imagination, and questions of custom belong to halacha and community tradition. Every caption must be checked by a rabbi."}
 for lang in ("ru", "en"):
     k = 0 if lang == "ru" else 3
-    out = {"version": 1, "reviewStatus": "требует проверки раввином" if lang == "ru" else "needs rabbinic review",
+    out = {"version": 1, "reviewStatus": "должны быть проверены раввином" if lang == "ru" else "must be checked by a rabbi",
            "intro": INTRO[lang], "note": NOTEPG[lang], "groups": []}
     for gid, rt, et, rl, el, ids in GROUPS:
         sc = []

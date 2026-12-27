@@ -1776,7 +1776,7 @@ fn rabbi_banner<'a>(body: impl iced::widget::text::IntoFragment<'a>) -> Element<
     let p = palette();
     container(
         column![
-            txt(tr("Требует проверки раввином"))
+            txt(tr("Должны быть проверены раввином"))
                 .size(theme::text::SMALL)
                 .font(SANS_BOLD)
                 .color(p.gold2),

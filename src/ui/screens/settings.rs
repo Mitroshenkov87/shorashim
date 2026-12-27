@@ -902,10 +902,10 @@ impl Screen {
         let review_status = m
             .review_status
             .clone()
-            .unwrap_or_else(|| tr("требует проверки раввином").to_string());
+            .unwrap_or_else(|| tr("должны быть проверены раввином").to_string());
 
         let notice = container(
-            txt(tr("Материалы требуют проверки раввином вашей общины. Окончательные решения о гиюре принимает бейт-дин."))
+            txt(tr("Материалы должны быть проверены раввином вашей общины. Окончательные решения о гиюре принимает бейт-дин."))
                 .size(theme::text::SMALL + 0.5)
                 .color(p.text)
                 .width(Length::Fill),

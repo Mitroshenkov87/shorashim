@@ -34,6 +34,8 @@ SHOTS = (
     "scenes",
     "settings",
     "temple",
+    "reading",
+    "about",
 )
 
 FONT_CANDIDATES = {

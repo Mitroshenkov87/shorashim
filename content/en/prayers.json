@@ -1,6 +1,6 @@
 {
  "version": 1,
- "reviewStatus": "requires review by a rabbi",
+ "reviewStatus": "must be checked by a rabbi",
  "nusach": "Ashkenaz",
  "sources": [
   {
