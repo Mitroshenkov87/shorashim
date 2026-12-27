@@ -249,8 +249,8 @@ pub fn en(ru: &str) -> Option<&'static str> {
 /// The app's name in the current language.
 pub fn app_name() -> &'static str {
     match lang() {
-        Lang::Ru => "Шорашим",
-        Lang::En => "Shorashim",
+        Lang::Ru => "MEAIS Шорашим",
+        Lang::En => "MEAIS Shorashim",
     }
 }
 
@@ -262,7 +262,7 @@ pub fn app_tagline() -> &'static str {
     )
 }
 
-/// `«Шорашим» — …` / `Shorashim — …` for the window title.
+/// `MEAIS Шорашим — …` / `MEAIS Shorashim — …` for the window title.
 pub fn window_title() -> String {
     format!("{} — {}", app_name(), app_tagline())
 }
@@ -339,14 +339,14 @@ mod tests {
                 tr_or("нет такой строки в каталоге", "no such string"),
                 "no such string"
             );
-            assert_eq!(app_name(), "Shorashim");
-            assert!(window_title().starts_with("Shorashim"));
+            assert_eq!(app_name(), "MEAIS Shorashim");
+            assert!(window_title().starts_with("MEAIS Shorashim"));
             let n = 3;
             assert_eq!(trf!("Урок {n}", "Lesson {n}"), "Lesson 3");
             assert_eq!(trf!("{} из {}", "{} of {}", 1, 2), "1 of 2");
         });
         with_lang(Lang::Ru, || {
-            assert_eq!(app_name(), "Шорашим");
+            assert_eq!(app_name(), "MEAIS Шорашим");
             assert_eq!(tr_or("Настройки", "Settings"), "Настройки");
         });
     }

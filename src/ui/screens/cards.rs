@@ -344,7 +344,10 @@ impl Screen {
             }
         };
 
-        column![header, body].spacing(16).width(Length::Fill).into()
+        column![header, body]
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill)
+            .into()
     }
 
     /// The current card with counter, step bar, flip card and grade buttons.
@@ -379,24 +382,28 @@ impl Screen {
                 .size(theme::text::SMALL - 1.5)
                 .color(p.muted),
         )
-        .padding([8.0, 12.0])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .style(move |_, s| theme::button_ghost(&p, s))
         .on_press(Msg::Help);
         let top = row![
             txt(format!("{} / {}", self.pos + 1, len))
                 .size(theme::text::SMALL)
                 .color(p.muted),
-            container(steps).width(Length::Fill).padding([0.0, 8.0]),
+            container(steps)
+                .width(Length::Fill)
+                .padding([theme::spacing::ZERO, theme::spacing::XS]),
             marker,
             help,
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .width(Length::Fill);
 
         // Flip card: front until clicked, back with differs notes after.
         let face: Element<Msg> = if self.flipped {
-            let mut back = Column::new().spacing(10).width(Length::Fill);
+            let mut back = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             back = back.push(widgets::kicker(tr("Ответ")));
             back = back.push(
                 txt(&card.back)
@@ -427,7 +434,7 @@ impl Screen {
                 Space::new().height(Length::Fill),
                 hint,
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_x(Alignment::Center)
             .width(Length::Fill)
             // Fixed height: Fill spacers inside the shell's scrollable would
@@ -437,7 +444,7 @@ impl Screen {
         };
         let flip = button(face)
             .width(Length::Fill)
-            .padding(0.0)
+            .padding(theme::spacing::ZERO)
             .style(|_, _| button::Style::default())
             .on_press(Msg::Flip);
 
@@ -462,9 +469,11 @@ impl Screen {
             miss,
             Space::new().width(Length::Fill),
         ]
-        .spacing(12);
+        .spacing(theme::spacing::SM);
 
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         if let Some((note, ok)) = &self.note {
             col = col.push(grade_note(note, *ok));
         }
@@ -522,7 +531,7 @@ impl Screen {
                 Some(Msg::Go(Route::Map)),
             ),
         ]
-        .spacing(12);
+        .spacing(theme::spacing::SM);
 
         let card = widgets::card(
             column![
@@ -533,12 +542,14 @@ impl Screen {
                 explain,
                 buttons,
             ]
-            .spacing(14)
+            .spacing(theme::spacing::MD)
             .align_x(Alignment::Center)
             .width(Length::Fill),
         );
 
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         if let Some((note, ok)) = &self.note {
             col = col.push(grade_note(note, *ok));
         }
@@ -581,7 +592,7 @@ fn header<'a>(back_label: &'a str, back: Msg, kicker: &'a str, title: &'a str) -
         widgets::kicker(kicker),
         widgets::heading(title, 1),
     ]
-    .spacing(10)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill)
     .into()
 }
@@ -590,7 +601,7 @@ fn header<'a>(back_label: &'a str, back: Msg, kicker: &'a str, title: &'a str) -
 fn grade_key<'a>(key: &'a str) -> Element<'a, Msg> {
     let p = palette();
     container(txt(key).size(theme::text::SMALL - 2.0).font(SANS_BOLD))
-        .padding([1.0, 6.0])
+        .padding([theme::spacing::XXS, theme::spacing::XS])
         .style(move |_| container::Style {
             border: Border {
                 color: p.line2,
@@ -615,14 +626,14 @@ fn flip_container<'a>(content: Element<'a, Msg>, back: bool) -> Element<'a, Msg>
         // Zero-width strut enforces the 300 px min height while letting the
         // back side grow for long answers.
         row![Space::new().width(0.0).height(300.0), content]
-            .spacing(0)
+            .spacing(theme::spacing::ZERO)
             .width(Length::Fill)
             // Explicit Shrink: a «differs» note (vertical accent rule)
             // makes the row's height hint Fill, and a Fill card inside the
             // page's scrollable collapses to an empty strip.
             .height(Length::Shrink),
     )
-    .padding(24.0)
+    .padding(theme::spacing::XL)
     .width(Length::Fill)
     .height(Length::Shrink)
     .style(move |_| container::Style {
@@ -641,7 +652,9 @@ fn flip_container<'a>(content: Element<'a, Msg>, back: bool) -> Element<'a, Msg>
 /// Five SRS level dots (filled = current level, «Уровень {l} из 5»).
 fn level_dots<'a>(level: i64) -> Element<'a, Msg> {
     let p = palette();
-    let mut dots = Row::new().spacing(4).align_y(Alignment::Center);
+    let mut dots = Row::new()
+        .spacing(theme::spacing::XXS)
+        .align_y(Alignment::Center);
     for i in 1..=5 {
         let fill = if i <= level { p.gold } else { p.surface3 };
         dots = dots.push(
@@ -677,7 +690,7 @@ fn grade_note<'a>(note: &'a str, ok: bool) -> Element<'a, Msg> {
             .align_x(iced::alignment::Horizontal::Center)
             .width(Length::Fill),
     )
-    .padding([10.0, 16.0])
+    .padding([theme::spacing::XS, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| container::Style {
         background: Some(Background::Color(bg)),
@@ -700,7 +713,9 @@ fn help_view<'a>() -> Element<'a, Msg> {
         "Карточка считается «выученной», когда вы вспомните её на 30-дневном интервале.",
     ];
     let p = palette();
-    let mut list = Column::new().spacing(8).width(Length::Fill);
+    let mut list = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for (i, item) in ITEMS.iter().enumerate() {
         list = list.push(
             row![
@@ -710,7 +725,7 @@ fn help_view<'a>() -> Element<'a, Msg> {
                     .color(p.gold),
                 widgets::rich_paragraph(tr(item)),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Start),
         );
     }
@@ -729,7 +744,7 @@ fn help_view<'a>() -> Element<'a, Msg> {
                 Space::new().width(Length::Fill),
             ],
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .width(Length::Fill),
     )
 }
@@ -755,7 +770,7 @@ fn empty_view<'a>(empty_text: &'a str) -> Element<'a, Msg> {
                 Some(Msg::Go(Route::Map)),
             ),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .align_x(Alignment::Center)
         .width(Length::Fill),
     )
@@ -789,12 +804,12 @@ fn not_found_view(guard: &Guard) -> Element<'static, Msg> {
                     Some(Msg::Go(Route::Map)),
                 ),
             ]
-            .spacing(14)
+            .spacing(theme::spacing::MD)
             .align_x(Alignment::Center)
             .width(Length::Fill)
         ),
     ]
-    .spacing(14)
+    .spacing(theme::spacing::MD)
     .width(Length::Fill)
     .into()
 }
@@ -814,7 +829,9 @@ fn differs_view<'a>(
     let mine: Vec<&Differs> = list.iter().filter(|d| d.level == user).collect();
     let other: Vec<&Differs> = list.iter().filter(|d| d.level != user).collect();
 
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for d in &mine {
         col = col.push(widgets::differs_note(
             tr(content::level_info(d.level).differs_label),
@@ -831,7 +848,7 @@ fn differs_view<'a>(
                 .font(SANS_BOLD)
                 .color(p.muted),
         )
-        .padding([10.0, 12.0])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .style(move |_, s| theme::button_ghost(&p, s))
         .on_press(Msg::ToggleDiffers(id));
         col = col.push(summary);

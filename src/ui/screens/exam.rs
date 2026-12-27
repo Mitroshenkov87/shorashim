@@ -63,7 +63,7 @@ fn gold_meta<'a>(content: impl text::IntoFragment<'a>) -> Text<'a> {
 fn kbd<'a, Message: 'a>(label: impl text::IntoFragment<'a>) -> Element<'a, Message> {
     let p = tp();
     container(txt(label).size(12.0).font(SANS_BOLD).color(p.muted))
-        .padding([2.0, 7.0])
+        .padding([theme::spacing::XXS, theme::spacing::XS])
         .style(move |_| container::Style {
             background: Some(Background::Color(p.surface3)),
             border: Border {
@@ -93,7 +93,7 @@ fn tinted_box<'a, Message: 'a>(
     border: Color,
 ) -> Element<'a, Message> {
     container(content)
-        .padding([16.0, 18.0])
+        .padding([theme::spacing::MD, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| container::Style {
             background: Some(Background::Color(bg)),
@@ -188,7 +188,7 @@ fn score_ring<'a, Message: 'a>(pct: i64, size: f32) -> Element<'a, Message> {
                 .color(p.text),
             txt(tr("Результат")).size(12.0).color(p.muted),
         ]
-        .spacing(2)
+        .spacing(theme::spacing::XXS)
         .align_x(Alignment::Center),
     )
     .width(Length::Fixed(size))
@@ -1024,7 +1024,9 @@ impl Screen {
 /// the explanation and the source, without an attempt.
 fn peek_view<'a>(q: &'a Question) -> Element<'a, Msg> {
     let p = tp();
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     col = col.push(gold_meta(tr("ОТВЕТ · РЕЖИМ РЕЦЕНЗЕНТА")));
     col = col.push(rich_line(
         vec![
@@ -1081,7 +1083,9 @@ fn section_label(sec: &SectionMeta, ctx: &Ctx) -> String {
 impl Screen {
     fn view_setup<'a>(&'a self, ctx: &'a Ctx, setup: &'a Setup) -> Element<'a, Msg> {
         let p = tp();
-        let mut col = Column::new().spacing(18).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(widgets::kicker(tr("Проверка знаний")));
         col = col.push(widgets::heading(tr("Тесты"), 1));
         col = col.push(
@@ -1145,7 +1149,7 @@ impl Screen {
                     .color(if selected { p.gold2 } else { p.text }),
                 txt(tr(desc)).size(theme::text::SMALL).color(p.muted),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill)
         };
         let tile_button =
@@ -1153,7 +1157,7 @@ impl Screen {
                 button(tile(kind, title, desc, selected))
                     .width(Length::FillPortion(1))
                     .height(Length::Fill)
-                    .padding(TILE_PAD)
+                    .padding(theme::spacing::LG)
                     .style(move |_, status| {
                         let hovered =
                             matches!(status, button::Status::Hovered | button::Status::Pressed);
@@ -1182,7 +1186,9 @@ impl Screen {
                     .on_press(Msg::Mode(mode))
             };
         if crate::ui::layout::narrow() {
-            let mut tiles = Column::new().spacing(GAP).width(Length::Fill);
+            let mut tiles = Column::new()
+                .spacing(theme::spacing::MD)
+                .width(Length::Fill);
             for (mode, kind, title, desc) in modes {
                 tiles = tiles.push(
                     tile_button(kind, title, desc, setup.mode == mode, mode)
@@ -1192,9 +1198,9 @@ impl Screen {
             }
             col = col.push(tiles);
         } else {
-            let mut sizer = Row::new().spacing(GAP).width(Length::Fill);
+            let mut sizer = Row::new().spacing(theme::spacing::MD).width(Length::Fill);
             let mut cards = Row::new()
-                .spacing(GAP)
+                .spacing(theme::spacing::MD)
                 .width(Length::Fill)
                 .height(Length::Fill);
             for (mode, kind, title, desc) in modes {
@@ -1204,7 +1210,7 @@ impl Screen {
                 sizer = sizer.push(
                     container(tile(kind, title, desc, selected))
                         .width(Length::FillPortion(1))
-                        .padding(TILE_PAD)
+                        .padding(theme::spacing::LG)
                         .style(|_| iced::widget::container::Style {
                             border: Border {
                                 width: 1.0,
@@ -1227,19 +1233,23 @@ impl Screen {
         // control on the right, every control starting at the same x), then
         // a footer with the available count and the start button.
         let form_row = |label: &'a str, hint: Option<&'a str>, control: Element<'a, Msg>| {
-            let mut l = column![txt(label).size(theme::text::BODY).color(p.text)].spacing(2);
+            let mut l = column![txt(label).size(theme::text::BODY).color(p.text)]
+                .spacing(theme::spacing::XXS);
             if let Some(h) = hint {
                 l = l.push(txt(h).size(theme::text::SMALL).color(p.muted));
             }
             let line: Element<'a, Msg> = if crate::ui::layout::narrow() {
                 // The 224 px label column would leave the control ~140 px.
-                column![l, control].spacing(6).width(Length::Fill).into()
+                column![l, control]
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill)
+                    .into()
             } else {
                 row![
                     container(l).width(Length::Fixed(LABEL_W)),
                     container(control).width(Length::Fill),
                 ]
-                .spacing(GAP)
+                .spacing(theme::spacing::MD)
                 .align_y(Alignment::Center)
                 .width(Length::Fill)
                 .into()
@@ -1252,7 +1262,9 @@ impl Screen {
                 .height(1)
                 .style(move |_| theme::divider_v(&p))
         };
-        let mut card_col = Column::new().spacing(16).width(Length::Fill);
+        let mut card_col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         match setup.mode {
             SetupMode::Section => {
                 let unlocked = ctx.lib.unlocked_sections(&ctx.state);
@@ -1275,7 +1287,7 @@ impl Screen {
                         pick_list(labels.clone(), selected, Msg::SectionLabel)
                             .placeholder(tr("— выберите —"))
                             .text_shaping(Shaping::Advanced)
-                            .padding([8, 12])
+                            .padding([theme::spacing::XS, theme::spacing::SM])
                             .width(Length::Fill)
                             .style(move |_, st| theme::pick_list(&p, st))
                             .menu_style(move |_| theme::pick_menu(&p)),
@@ -1301,7 +1313,7 @@ impl Screen {
                         .align_right(Length::Fill)
                         .into(),
                     ))
-                    .padding(0)
+                    .padding(theme::spacing::ZERO)
                     .width(Length::Fill)
                     .style(|_, _| button::Style {
                         background: None,
@@ -1322,7 +1334,7 @@ impl Screen {
                         ))
                         .size(theme::text::SMALL),
                     ]
-                    .spacing(4)
+                    .spacing(theme::spacing::XXS)
                     .width(Length::Fill),
                 );
             }
@@ -1372,7 +1384,7 @@ impl Screen {
                     .width(Length::Fill),
                 start,
             ]
-            .spacing(GAP)
+            .spacing(theme::spacing::MD)
             .align_y(Alignment::Center)
             .width(Length::Fill),
         );
@@ -1382,14 +1394,10 @@ impl Screen {
     }
 }
 
-/// Gap between the mode tiles and between form columns (the page grid).
-const GAP: f32 = 16.0;
 /// Width of the label column in the options card.
 /// (224 px fits «Только открытые разделы» on one line and leaves the
 /// controls ≈ 145 px at the 720 px minimum window.)
 const LABEL_W: f32 = 224.0;
-/// Inner padding of a mode tile (shared by the ghost sizer and the button).
-const TILE_PAD: f32 = 18.0;
 
 fn container_button_style(
     p: &Palette,
@@ -1421,7 +1429,9 @@ impl Screen {
         let q = &it.q;
         let total = run.items.len();
 
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // Top: quit, progress, kicker.
         let quit = widgets::exit_button(tr("Выйти"), Msg::Quit);
@@ -1454,7 +1464,7 @@ impl Screen {
                     .width(Length::Fill)
                     .align_x(iced::alignment::Horizontal::Right),
             ]
-            .spacing(14)
+            .spacing(theme::spacing::MD)
             .align_y(Alignment::Center)
             .width(Length::Fill),
         );
@@ -1492,7 +1502,9 @@ impl Screen {
         }
 
         // Question card.
-        let mut card_col = Column::new().spacing(14).width(Length::Fill);
+        let mut card_col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         let mut meta = String::new();
         if let Some(t) = &it.sec_title {
             meta.push_str(t);
@@ -1512,10 +1524,10 @@ impl Screen {
                         gold_meta(tr("РАВВИН")),
                         serif(q.common().prompt.as_str(), theme::text::BODY * 1.22).color(p.text),
                     ]
-                    .spacing(6)
+                    .spacing(theme::spacing::XS)
                     .width(Length::Fill),
                 )
-                .padding([18.0, 20.0])
+                .padding([theme::spacing::MD, theme::spacing::LG])
                 .width(Length::Fill)
                 .style(move |_| container::Style {
                     background: Some(Background::Color(p.surface2)),
@@ -1559,7 +1571,9 @@ impl Screen {
                     .order
                     .clone()
                     .unwrap_or_else(|| (0..options.len()).collect::<Vec<usize>>());
-                let mut list = Column::new().spacing(10).width(Length::Fill);
+                let mut list = Column::new()
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill);
                 for (k, oi) in order.iter().enumerate() {
                     let is_right = answered.is_some() && *oi == *answer;
                     let is_chosen_wrong = !is_right
@@ -1572,12 +1586,12 @@ impl Screen {
                             .size(theme::text::BODY)
                             .color(p.text),
                     ]
-                    .spacing(12)
+                    .spacing(theme::spacing::SM)
                     .align_y(Alignment::Center)
                     .width(Length::Fill);
                     let b = button(label)
                         .width(Length::Fill)
-                        .padding([10.0, 14.0])
+                        .padding([theme::spacing::XS, theme::spacing::MD])
                         .style(move |_, s| {
                             if is_right {
                                 theme::option_correct(&p, s)
@@ -1597,7 +1611,7 @@ impl Screen {
                 list.into()
             }
             Question::Tf { answer, .. } => {
-                let mut row = Row::new().spacing(10).width(Length::Fill);
+                let mut row = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
                 for (v, label, key_hint) in [(true, tr("Верно"), "1"), (false, tr("Неверно"), "2")]
                 {
                     let is_right = answered.is_some() && v == *answer;
@@ -1609,11 +1623,11 @@ impl Screen {
                         kbd(key_hint),
                         txt(label).size(theme::text::BODY).color(p.text),
                     ]
-                    .spacing(12)
+                    .spacing(theme::spacing::SM)
                     .align_y(Alignment::Center);
                     let b = button(content)
                         .width(Length::FillPortion(1))
-                        .padding([10.0, 14.0])
+                        .padding([theme::spacing::XS, theme::spacing::MD])
                         .style(move |_, s| {
                             if is_right {
                                 theme::option_correct(&p, s)
@@ -1640,14 +1654,14 @@ impl Screen {
                             .size(theme::text::BODY)
                             .color(p.muted),
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .into()
                 } else {
                     row![
                         text_input(tr("Ваш ответ"), &run.typed)
                             .on_input(Msg::Typed)
                             .on_submit(Msg::TypedSubmit)
-                            .padding(12.0)
+                            .padding(theme::spacing::SM)
                             .size(theme::text::BODY)
                             .width(Length::Fill),
                         widgets::btn(
@@ -1657,7 +1671,7 @@ impl Screen {
                             Some(Msg::TypedSubmit),
                         ),
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center)
                     .width(Length::Fill)
                     .into()
@@ -1665,10 +1679,14 @@ impl Screen {
             }
             Question::Match { pairs, .. } => {
                 let rights = it.rights.clone().unwrap_or_default();
-                let mut list = Column::new().spacing(10).width(Length::Fill);
+                let mut list = Column::new()
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill);
                 for (i, (left, correct)) in pairs.iter().enumerate() {
                     let chosen = run.match_sel.get(i).cloned().flatten();
-                    let mut row_content = Row::new().spacing(14).align_y(Alignment::Center);
+                    let mut row_content = Row::new()
+                        .spacing(theme::spacing::MD)
+                        .align_y(Alignment::Center);
                     row_content = row_content.push(
                         container(txt(left.as_str()).size(theme::text::BODY).color(p.text))
                             .width(Length::FillPortion(1)),
@@ -1728,7 +1746,9 @@ impl Screen {
                 key_points,
                 ..
             } => {
-                let mut col = Column::new().spacing(14).width(Length::Fill);
+                let mut col = Column::new()
+                    .spacing(theme::spacing::MD)
+                    .width(Length::Fill);
                 if run.open_revealed {
                     let written = run.open_text.text();
                     if !written.trim().is_empty() {
@@ -1737,11 +1757,13 @@ impl Screen {
                                 muted(tr("Ваш ответ")).size(theme::text::SMALL),
                                 txt(written).size(theme::text::BODY).color(p.text),
                             ]
-                            .spacing(4),
+                            .spacing(theme::spacing::XXS),
                         );
                     }
                     // Model box (gold-soft).
-                    let mut model = Column::new().spacing(10).width(Length::Fill);
+                    let mut model = Column::new()
+                        .spacing(theme::spacing::XS)
+                        .width(Length::Fill);
                     model = model.push(
                         txt(tr("Эталонный ответ"))
                             .font(SERIF_BOLD)
@@ -1794,7 +1816,7 @@ impl Screen {
                                     Some(Msg::SelfGrade(0.0)),
                                 ),
                             ]
-                            .spacing(10)
+                            .spacing(theme::spacing::XS)
                             .wrap(),
                         );
                     }
@@ -1806,7 +1828,7 @@ impl Screen {
                             )
                             .on_action(Msg::OpenEdit)
                             .height(Length::Fixed(4.0 * 26.0))
-                            .padding(12.0)
+                            .padding(theme::spacing::SM)
                             .size(theme::text::BODY),
                     );
                     col = col.push(
@@ -1853,7 +1875,9 @@ impl Screen {
         } else {
             crate::trf!("Неверно", "Wrong")
         };
-        let mut box_col = Column::new().spacing(8).width(Length::Fill);
+        let mut box_col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         box_col = box_col.push(
             txt(title)
                 .font(SERIF_BOLD)
@@ -1900,7 +1924,7 @@ impl Screen {
                 };
                 box_col = box_col.push(
                     button(txt(label).size(theme::text::SMALL).color(p.muted))
-                        .padding([8.0, 4.0])
+                        .padding([theme::spacing::XS, theme::spacing::XXS])
                         .style(move |_, s| theme::button_ghost(&p, s))
                         .on_press(Msg::DiffersToggle),
                 );
@@ -1933,7 +1957,7 @@ impl Screen {
             tinted_box(box_col, bg, border),
             row![space::horizontal(), next].width(Length::Fill),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .width(Length::Fill)
         .into()
     }
@@ -1953,7 +1977,9 @@ impl Screen {
             (true, Some(s)) => (s.title.as_str(), Msg::ToSection(s.id.clone())),
             _ => (tr("Тесты"), Msg::NewExam),
         };
-        let mut col = Column::new().spacing(18).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(widgets::back_button(back_label, back_msg));
         let mut kicker = exam::mode_title(res.mode).to_string();
         if let Some(s) = sec {
@@ -1975,7 +2001,9 @@ impl Screen {
         } else {
             (tr("Есть над чем поработать"), p.bad)
         };
-        let mut right_col = Column::new().spacing(8).width(Length::Fill);
+        let mut right_col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         right_col = right_col.push(serif(headline.0, theme::text::H2).color(headline.1));
         // «15» / «14.5», never «15.0» (PWA drops the trailing zero).
         let s = (res.score * 10.0).round() / 10.0;
@@ -2025,7 +2053,7 @@ impl Screen {
                     .size(theme::text::BODY),
             );
         }
-        let mut buttons = Row::new().spacing(10);
+        let mut buttons = Row::new().spacing(theme::spacing::XS);
         if !r.mistake_ids.is_empty() {
             buttons = buttons.push(widgets::btn(
                 tr("Повторить ошибки"),
@@ -2075,12 +2103,12 @@ impl Screen {
         // ring on top, the text below (as in the «Маалот» results).
         let result_inner: Element<'a, Msg> = if crate::ui::layout::narrow() {
             column![widgets::centered(score_ring(res.pct, 140.0)), right_col]
-                .spacing(16)
+                .spacing(theme::spacing::MD)
                 .width(Length::Fill)
                 .into()
         } else {
             row![score_ring(res.pct, 140.0), right_col]
-                .spacing(24)
+                .spacing(theme::spacing::XL)
                 .align_y(Alignment::Center)
                 .width(Length::Fill)
                 .into()
@@ -2106,7 +2134,7 @@ impl Screen {
                         .align_x(iced::alignment::Horizontal::Center)
                         .width(Length::Fill),
                 )
-                .padding(12),
+                .padding(theme::spacing::SM),
             );
         } else {
             col = col.push(
@@ -2117,7 +2145,9 @@ impl Screen {
                 .color(p.text),
             );
             for card in &r.cards {
-                let mut c = Column::new().spacing(8).width(Length::Fill);
+                let mut c = Column::new()
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill);
                 c = c.push(serif(card.prompt.as_str(), theme::text::BODY * 1.05).color(p.text));
                 c = c.push(
                     txt(crate::trf!("Ваш ответ: {}", "Your answer: {}", card.user))

@@ -368,11 +368,11 @@ pub fn page<'a>(screen: &'a Current, ctx: &'a Ctx) -> Element<'a, screens::Msg> 
     let inner = container(
         container(screen.view(ctx))
             .padding([
-                28.0,
+                theme::spacing::XL,
                 if crate::ui::layout::narrow() {
                     crate::ui::layout::COMPACT_PAD
                 } else {
-                    32.0
+                    theme::spacing::XXL
                 },
             ])
             .width(Length::Fill)

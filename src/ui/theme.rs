@@ -34,7 +34,7 @@ pub struct Palette {
     pub gold2: Color,
     pub gold_soft: Color,
     pub on_gold: Color,
-    /// Hebrew block text (gold2 in dark, `#4a2e06` in «Кожа»).
+    /// Hebrew block text (gold2 in dark, `#311e05` in «Кожа»).
     pub hebrew: Color,
     pub ok: Color,
     pub ok_soft: Color,
@@ -154,31 +154,32 @@ pub const DARK: Palette = Palette {
 /// tan/caramel ground (relative luminance ≈ 0.25, darker than paper so it
 /// does not glare), lighter tooled-hide cards (≈ 0.40) with a darker
 /// pressed edge, and a dark leather sidebar with cream ink
-/// ([`side_palette`]). Body text is ≥ 7.5:1 on cards; `muted` ≈ 6.5:1.
+/// ([`side_palette`]). Body text is ≥ 6.3:1 on all surfaces, `muted`
+/// ≥ 4.5:1, and accent text ≥ 4.5:1 on all solid surfaces (WCAG AA).
 pub const LEATHER: Palette = Palette {
-    bg0: rgb(0x9c7650),
-    bg1: rgb(0xa8825a),
+    bg0: rgb(0xa8825a),
+    bg1: rgb(0xb28c64),
     surface: rgb(0xcaa67d),
     surface2: rgb(0xc09c73),
     surface3: rgb(0xb5916a),
     line: hexa(0x4a2e14, 0.24),
     line2: hexa(0x4a2e14, 0.42),
-    text: rgb(0x22140a),
-    muted: rgb(0x35240f),
-    gold: rgb(0x6a4810),
-    gold2: rgb(0x4a2e06),
+    text: rgb(0x221002),
+    muted: rgb(0x301e05),
+    gold: rgb(0x2f1e05),
+    gold2: rgb(0x311e05),
     gold_soft: hexa(0x6a4810, 0.14),
     on_gold: rgb(0x22140a),
-    hebrew: rgb(0x4a2e06),
-    ok: rgb(0x1d4529),
+    hebrew: rgb(0x311e05),
+    ok: rgb(0x052811),
     ok_soft: hexa(0x1d4529, 0.12),
-    bad: rgb(0x7a2414),
+    bad: rgb(0x440f05),
     bad_soft: hexa(0x7a2414, 0.10),
-    info: rgb(0x1f3c66),
+    info: rgb(0x052243),
     info_soft: hexa(0x1f3c66, 0.10),
-    violet: rgb(0x452c72),
+    violet: rgb(0x300560),
     violet_soft: hexa(0x452c72, 0.10),
-    flame: rgb(0x6a3c08),
+    flame: rgb(0x341c05),
     flame_soft: hexa(0x6a3c08, 0.12),
     input_bg: rgb(0xd3b189),
     // Veil, tint, lamp and vignette are baked into the WebP backgrounds.
@@ -358,10 +359,26 @@ pub mod size {
 
 /// Spacing / layout constants.
 pub mod spacing {
-    /// Card padding (1.35 rem).
-    pub const CARD_PAD: f32 = 21.6;
-    /// Gap between rows (.6 rem).
-    pub const ROW: f32 = 9.6;
+    /// Zero gap or padding.
+    pub const ZERO: f32 = 0.0;
+    /// 4 px: tightest inline gap (icon-to-label micro gap).
+    pub const XXS: f32 = 4.0;
+    /// 8 px: compact row / chip gap.
+    pub const XS: f32 = 8.0;
+    /// 12 px: standard inner row gap.
+    pub const SM: f32 = 12.0;
+    /// 16 px: group gap.
+    pub const MD: f32 = 16.0;
+    /// 20 px: section inner gap.
+    pub const LG: f32 = 20.0;
+    /// 24 px: section gap.
+    pub const XL: f32 = 24.0;
+    /// 32 px: large section separation.
+    pub const XXL: f32 = 32.0;
+    /// Card padding (24 px, on the 4 px scale).
+    pub const CARD_PAD: f32 = 24.0;
+    /// Gap between rows (8 px, on the 4 px scale).
+    pub const ROW: f32 = 8.0;
     /// Content max width.
     pub const CONTENT_MAX: f32 = 820.0;
     /// Minimum button height.
@@ -517,7 +534,7 @@ pub fn button_secondary(p: &Palette, status: button::Status) -> button::Style {
         ..button_style(Some(base), p.text)
     };
     match status {
-        button::Status::Hovered | button::Status::Pressed => button::Style {
+        button::Status::Hovered => button::Style {
             background: Some(v_gradient(
                 mix(p.surface2, p.gold, p.gold_soft.a),
                 mix(mix(p.surface2, p.bg0, 0.25), p.gold, p.gold_soft.a),
@@ -527,6 +544,19 @@ pub fn button_secondary(p: &Palette, status: button::Status) -> button::Style {
                 ..border
             },
             ..style
+        },
+        button::Status::Pressed => button::Style {
+            background: Some(v_gradient(
+                mix(p.surface2, p.bg0, 0.35),
+                mix(p.surface2, p.bg0, 0.55),
+            )),
+            text_color: p.gold2,
+            border: Border {
+                color: p.gold,
+                ..border
+            },
+            shadow: Shadow::default(),
+            snap: true,
         },
         button::Status::Disabled => button::Style {
             text_color: alpha(p.text, 0.45),
@@ -549,10 +579,19 @@ pub fn button_ghost(p: &Palette, status: button::Status) -> button::Style {
     };
     let style = button_style(None, p.text);
     match status {
-        button::Status::Hovered | button::Status::Pressed => button::Style {
+        button::Status::Hovered => button::Style {
             background: Some(Background::Color(p.gold_soft)),
             border: Border {
                 color: alpha(p.gold, 0.6),
+                ..border
+            },
+            ..style
+        },
+        button::Status::Pressed => button::Style {
+            background: Some(Background::Color(alpha(p.gold, 0.22))),
+            text_color: p.gold2,
+            border: Border {
+                color: p.gold,
                 ..border
             },
             ..style
@@ -570,7 +609,7 @@ pub fn button_ghost(p: &Palette, status: button::Status) -> button::Style {
 pub fn button_nav(p: &Palette, status: button::Status) -> button::Style {
     let style = button_style(None, p.text);
     match status {
-        button::Status::Hovered | button::Status::Pressed => button::Style {
+        button::Status::Hovered => button::Style {
             background: Some(Background::Color(alpha(p.gold, 0.06))),
             text_color: p.gold2,
             border: Border {
@@ -579,7 +618,20 @@ pub fn button_nav(p: &Palette, status: button::Status) -> button::Style {
             },
             ..style
         },
-        _ => style,
+        button::Status::Pressed => button::Style {
+            background: Some(Background::Color(alpha(p.gold, 0.16))),
+            text_color: p.gold2,
+            border: Border {
+                radius: radius::BUTTON.into(),
+                ..Border::default()
+            },
+            ..style
+        },
+        button::Status::Disabled => button::Style {
+            text_color: alpha(p.text, 0.45),
+            ..style
+        },
+        button::Status::Active => style,
     }
 }
 
@@ -640,10 +692,29 @@ pub fn segmented_frame(p: &Palette) -> container::Style {
 /// One segment inside [`segmented_frame`]: flat; the selected one is a
 /// brass-tinted inset with a brass edge.
 pub fn segment(p: &Palette, selected: bool, status: button::Status) -> button::Style {
-    let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
-    let (bg, text_color, border_color) = if selected {
+    let (bg, text_color, border_color) = if status == button::Status::Disabled {
+        (
+            if selected {
+                Some(Background::Color(p.gold_soft))
+            } else {
+                None
+            },
+            alpha(if selected { p.gold2 } else { p.text }, 0.45),
+            if selected {
+                p.line2
+            } else {
+                Color::TRANSPARENT
+            },
+        )
+    } else if selected {
         (Some(Background::Color(p.gold_soft)), p.gold2, p.gold)
-    } else if hovered {
+    } else if status == button::Status::Pressed {
+        (
+            Some(Background::Color(alpha(p.gold, 0.16))),
+            p.gold2,
+            Color::TRANSPARENT,
+        )
+    } else if status == button::Status::Hovered {
         (
             Some(Background::Color(alpha(p.gold, 0.07))),
             p.text,
@@ -686,10 +757,19 @@ pub fn choice(p: &Palette, selected: bool, round: bool, status: button::Status) 
         snap: true,
     };
     match status {
-        button::Status::Hovered | button::Status::Pressed if !selected => button::Style {
+        button::Status::Hovered if !selected => button::Style {
             background: Some(Background::Color(p.surface3)),
             border: Border {
                 color: alpha(p.gold, 0.6),
+                ..style.border
+            },
+            ..style
+        },
+        button::Status::Pressed if !selected => button::Style {
+            background: Some(Background::Color(mix(p.surface3, p.gold, 0.18))),
+            text_color: p.gold2,
+            border: Border {
+                color: p.gold,
                 ..style.border
             },
             ..style
@@ -711,12 +791,29 @@ pub fn button_danger(p: &Palette, status: button::Status) -> button::Style {
     };
     let style = button_style(Some(Background::Color(p.bad_soft)), p.bad);
     match status {
-        button::Status::Hovered | button::Status::Pressed => button::Style {
+        button::Status::Hovered => button::Style {
             background: Some(Background::Color(alpha(p.bad, 0.22))),
             border,
             ..style
         },
-        _ => button::Style { border, ..style },
+        button::Status::Pressed => button::Style {
+            background: Some(Background::Color(alpha(p.bad, 0.34))),
+            border: Border {
+                color: p.bad,
+                ..border
+            },
+            ..style
+        },
+        button::Status::Disabled => button::Style {
+            background: Some(Background::Color(p.surface2)),
+            text_color: alpha(p.text, 0.45),
+            border: Border {
+                color: p.line,
+                ..border
+            },
+            ..style
+        },
+        button::Status::Active => button::Style { border, ..style },
     }
 }
 
@@ -742,8 +839,16 @@ fn option_style(bg: Color, text: Color, border_color: Color) -> button::Style {
 pub fn option_normal(p: &Palette, status: button::Status) -> button::Style {
     let style = option_style(p.surface2, p.text, p.line2);
     match status {
-        button::Status::Hovered | button::Status::Pressed => button::Style {
+        button::Status::Hovered => button::Style {
             background: Some(Background::Color(p.surface3)),
+            ..style
+        },
+        button::Status::Pressed => button::Style {
+            background: Some(Background::Color(mix(p.surface3, p.bg0, 0.25))),
+            border: Border {
+                color: p.gold,
+                ..style.border
+            },
             ..style
         },
         _ => style,

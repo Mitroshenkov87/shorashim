@@ -393,7 +393,7 @@ impl Screen {
                 Tab::Settings => self.settings_tab(p),
             },
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .width(Length::Fill)
         .max_width(theme::spacing::CONTENT_MAX)
         .into();
@@ -418,7 +418,7 @@ impl Screen {
                 Msg::Tab(Tab::Settings),
             ),
         ]
-        .spacing(4)
+        .spacing(theme::spacing::XXS)
         .into()
     }
 
@@ -429,7 +429,9 @@ impl Screen {
         let info = days::day_info(date, self.prefs.diaspora);
         let t = texts::Texts::get();
 
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(self.day_nav(date, ctx.today(), p));
         col = col.push(self.hero(&info, p));
         col = col.push(self.what_day(&info, t, p));
@@ -461,13 +463,13 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .color(p.muted),
             ]
-            .spacing(2)
+            .spacing(theme::spacing::XXS)
             .align_x(Horizontal::Center)
             .width(Length::Fill),
             today_btn,
             nav_arrow("›", Msg::NextDay),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .into()
     }
@@ -494,10 +496,10 @@ impl Screen {
                     .align_x(Horizontal::Left)
                     .width(Length::Fill),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill),
         )
-        .padding(24.0)
+        .padding(theme::spacing::XL)
         .width(Length::Fill)
         .style(move |_| theme::hero(&palette()))
         .into()
@@ -509,7 +511,9 @@ impl Screen {
         t: &'a texts::Texts,
         p: Palette,
     ) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(12).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Что за день"), 3));
 
         for ev in &info.events {
@@ -592,7 +596,7 @@ impl Screen {
                     .color(p.muted)
                     .width(Length::Fill),
                 ]
-                .spacing(4),
+                .spacing(theme::spacing::XXS),
             );
         }
         widgets::card(col)
@@ -626,7 +630,9 @@ impl Screen {
                 continue;
             }
             let (accent, _) = kind_tint(&p, ev.kind);
-            let mut col = Column::new().spacing(10).width(Length::Fill);
+            let mut col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             col = col.push(
                 row![
                     dot(accent, 8.0),
@@ -635,7 +641,7 @@ impl Screen {
                         .font(SERIF_BOLD)
                         .color(p.text),
                 ]
-                .spacing(10)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
             );
             if !d.meaning.is_empty() {
@@ -650,7 +656,7 @@ impl Screen {
                             txt("•").size(theme::text::BODY).color(accent),
                             widgets::rich_paragraph(c),
                         ]
-                        .spacing(8)
+                        .spacing(theme::spacing::XS)
                         .align_y(Alignment::Start),
                     );
                 }
@@ -712,7 +718,9 @@ impl Screen {
     ) -> Element<'a, Msg> {
         let diaspora = self.prefs.diaspora;
         let (sat, reading, next) = parasha::weekly(date, diaspora);
-        let mut col = Column::new().spacing(12).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Недельная глава"), 3));
         let sat_s = format_gregorian(sat);
         col = col.push(
@@ -747,7 +755,7 @@ impl Screen {
                     .font(SERIF_BOLD)
                     .color(p.text)
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center);
             let he_name = reading.name_he();
             if !he_name.is_empty() {
@@ -833,7 +841,9 @@ impl Screen {
     }
 
     fn times_card<'a>(&'a self, date: NaiveDate, p: Palette) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(12).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Время свечей и постов"), 3));
         match self.prefs.active_place() {
             None => {
@@ -875,7 +885,7 @@ impl Screen {
                                 .font(SANS_BOLD)
                                 .color(if it.minor { p.muted } else { p.gold2 }),
                         ]
-                        .spacing(10),
+                        .spacing(theme::spacing::XS),
                     );
                 }
                 col = col.push(
@@ -914,7 +924,7 @@ impl Screen {
                 .color(p.muted)
                 .width(Length::Fill),
             ]
-            .spacing(8),
+            .spacing(theme::spacing::XS),
         ))
     }
 
@@ -927,7 +937,9 @@ impl Screen {
         let today = ctx.today();
         let t = texts::Texts::get();
 
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         let he_title = format!(
             "{} {}",
@@ -948,17 +960,17 @@ impl Screen {
                         .font(SANS_BOLD)
                         .color(p.text),
                 ]
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .align_x(Horizontal::Center)
                 .width(Length::Fill),
                 nav_arrow("›", Msg::NextMonth),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         );
 
         // Weekday header, Sunday first; Shabbat highlighted.
-        let mut head = Row::new().spacing(4);
+        let mut head = Row::new().spacing(theme::spacing::XXS);
         for (i, w) in ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
             .iter()
             .enumerate()
@@ -986,9 +998,9 @@ impl Screen {
         let dim = hebrew::days_in_month(y, m) as usize;
         let total = blanks + dim;
         let rows = total.div_ceil(7);
-        let mut grid = Column::new().spacing(4);
+        let mut grid = Column::new().spacing(theme::spacing::XXS);
         for r in 0..rows {
-            let mut line = Row::new().spacing(4);
+            let mut line = Row::new().spacing(theme::spacing::XXS);
             for c in 0..7 {
                 let idx = r * 7 + c;
                 if idx < blanks || idx >= total {
@@ -1007,7 +1019,7 @@ impl Screen {
         }
         col = col.push(grid);
 
-        let mut legend = Row::new().spacing(14);
+        let mut legend = Row::new().spacing(theme::spacing::MD);
         for (color, label) in [
             (p.gold2, tr("Шаббат")),
             (p.gold, tr("Йом тов")),
@@ -1021,7 +1033,7 @@ impl Screen {
                     dot(color, 8.0),
                     txt(label).size(theme::text::SMALL).color(p.muted)
                 ]
-                .spacing(6)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
             );
         }
@@ -1035,7 +1047,7 @@ impl Screen {
                     widgets::heading(tr("Об этом месяце"), 3),
                     widgets::rich_paragraph(&mt.idea),
                 ]
-                .spacing(10),
+                .spacing(theme::spacing::XS),
             ));
         }
         col.into()
@@ -1069,7 +1081,9 @@ impl Screen {
         };
         let greg_month = tr(GREG_MONTHS_ABBR[date.month0() as usize]);
 
-        let mut dots = Row::new().spacing(3).height(Length::Fixed(6.0));
+        let mut dots = Row::new()
+            .spacing(theme::spacing::XXS)
+            .height(Length::Fixed(6.0));
         let mut seen: Vec<Color> = Vec::new();
         for ev in &info.events {
             let (accent, _) = kind_tint(&p, ev.kind);
@@ -1103,11 +1117,11 @@ impl Screen {
                 space::vertical().height(Length::Fill),
                 dots,
             ]
-            .spacing(2)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill)
             .height(Length::Fixed(52.0)),
         )
-        .padding(6.0)
+        .padding(theme::spacing::XS)
         .width(Length::Fill)
         .height(Length::Fixed(64.0))
         .style(move |_, status| cell_style(&p, is_today, is_selected, shabbat_col, tint, status))
@@ -1120,7 +1134,9 @@ impl Screen {
         let date = self.date;
         let diaspora = self.prefs.diaspora;
         let info = days::day_info(date, diaspora);
-        let mut col = Column::new().spacing(10).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         col = col.push(heading_owned(weekday_dash_gregorian(date), 3));
         col = col.push(
             txt(format_hebrew_date(info.hebrew))
@@ -1136,7 +1152,7 @@ impl Screen {
                         .size(theme::text::SMALL + 0.5)
                         .color(p.text),
                 ]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
             );
         }
@@ -1176,7 +1192,7 @@ impl Screen {
                             .font(SANS_BOLD)
                             .color(if it.minor { p.muted } else { p.gold2 }),
                     ]
-                    .spacing(10),
+                    .spacing(theme::spacing::XS),
                 );
             }
         }
@@ -1196,7 +1212,9 @@ impl Screen {
         diaspora: bool,
         p: Palette,
     ) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(10).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Праздники и посты этого месяца"), 3));
         let mut seen: Vec<&str> = Vec::new();
         let mut any = false;
@@ -1223,7 +1241,7 @@ impl Screen {
                         dot(accent, 8.0),
                         txt(ev.title).size(theme::text::SMALL + 0.5).color(p.text),
                     ]
-                    .spacing(8)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                 );
             }
@@ -1241,7 +1259,9 @@ impl Screen {
     // ---- «Настройки» --------------------------------------------------------
 
     fn settings_tab<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(self.location_card(p));
         col = col.push(self.where_card(p));
 
@@ -1266,7 +1286,7 @@ impl Screen {
                     (tr("Израиль"), !self.prefs.diaspora, Msg::SetDiaspora(false)),
                 ]),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -1279,7 +1299,9 @@ impl Screen {
             }
             None => tr("Место не выбрано — время свечей и постов не показывается").to_string(),
         };
-        let mut col = Column::new().spacing(8).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Местоположение для времени"), 3));
         col = col.push(
             txt(status)
@@ -1347,7 +1369,7 @@ impl Screen {
         col = col.push(
             text_input(tr("Найти город"), &self.city_query)
                 .on_input(Msg::CityQuery)
-                .padding(12)
+                .padding(theme::spacing::SM)
                 .style(move |_t, s| theme::text_input(&palette(), s)),
         );
         for (i, c) in self.city_results.iter().enumerate() {
@@ -1372,16 +1394,16 @@ impl Screen {
             row![
                 text_input(tr("Широта, например 31,78"), &self.lat_input)
                     .on_input(Msg::LatEdit)
-                    .padding(12)
+                    .padding(theme::spacing::SM)
                     .width(Length::Fill)
                     .style(move |_t, s| theme::text_input(&palette(), s)),
                 text_input(tr("Долгота, например 35,23"), &self.lon_input)
                     .on_input(Msg::LonEdit)
-                    .padding(12)
+                    .padding(theme::spacing::SM)
                     .width(Length::Fill)
                     .style(move |_t, s| theme::text_input(&palette(), s)),
             ]
-            .spacing(10),
+            .spacing(theme::spacing::XS),
         );
         if let Some(err) = &self.coord_error {
             col = col.push(
@@ -1413,7 +1435,7 @@ impl Screen {
                 .size(theme::text::SMALL).color(p.gold2).width(Length::Fill),
             txt(tr("Обычай выбирается по месту: в Иерусалиме за 40 мин, в остальных местах за 18 мин. Начало малого поста — рассвет, большого — закат накануне; конец — выход звёзд. Местный обычай уточните у раввина."))
                 .size(theme::text::SMALL).color(p.muted).width(Length::Fill),
-        ].spacing(6).into()
+        ].spacing(theme::spacing::XS).into()
     }
 
     fn store(&self, ctx: &mut Ctx) {
@@ -1503,7 +1525,9 @@ fn banner<'a>(
     accent: Color,
     soft: Color,
 ) -> Element<'a, Msg> {
-    let mut c = Column::new().spacing(6).width(Length::Fill);
+    let mut c = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     c = c.push(
         txt(title)
             .size(theme::text::BODY)
@@ -1520,7 +1544,7 @@ fn banner<'a>(
         );
     }
     container(c)
-        .padding([12.0, 16.0])
+        .padding([theme::spacing::SM, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| container::Style {
             background: Some(Background::Color(soft)),
@@ -1573,7 +1597,7 @@ fn btn_ghost<'a>(label: &'static str, msg: Msg) -> Element<'a, Msg> {
 }
 
 fn seg_row<'a>(items: &[(&'static str, bool, Msg)]) -> Element<'a, Msg> {
-    let mut r = Row::new().spacing(4);
+    let mut r = Row::new().spacing(theme::spacing::XXS);
     for (label, selected, msg) in items {
         r = r.push(seg_button(*label, *selected, msg.clone()));
     }

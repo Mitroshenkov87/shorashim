@@ -123,7 +123,9 @@ impl Screen {
         let stats = ctx.lib.section_stats(sec, user, &ctx.state);
         let lessons = ctx.lib.lessons(sec, user);
 
-        let mut page = Column::new().spacing(18).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         page = page.push(widgets::back_button(tr("Уроки"), Msg::Go(Route::Map)));
         let rd = study::readiness(&ctx.lib, sec, &ctx.state);
@@ -137,7 +139,7 @@ impl Screen {
                 .size(theme::text::BODY)
                 .color(p.muted),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill);
         let emblem_el = emblem(&sec.id, &sec.icon, 96.0, theme::radius::EMBLEM_LG, false);
         let read_ring = labeled_ring(read_pct, tr("Прочитано"), p.gold2, p);
@@ -147,16 +149,16 @@ impl Screen {
             // leaves the title ~90 px: emblem + title first, rings below.
             column![
                 row![emblem_el, head_text]
-                    .spacing(20)
+                    .spacing(theme::spacing::LG)
                     .align_y(Alignment::Center),
-                row![read_ring, ready_ring].spacing(24),
+                row![read_ring, ready_ring].spacing(theme::spacing::XL),
             ]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .width(Length::Fill)
             .into()
         } else {
             row![emblem_el, head_text, read_ring, ready_ring]
-                .spacing(20)
+                .spacing(theme::spacing::LG)
                 .align_y(Alignment::Center)
                 .into()
         };
@@ -251,7 +253,9 @@ impl Screen {
                     .color(p.muted),
             );
         } else {
-            let mut list = Column::new().spacing(8).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             for (i, lesson) in lessons.iter().enumerate() {
                 list = list.push(lesson_row(ctx, sec, lesson, i + 1, user, p));
             }
@@ -261,7 +265,9 @@ impl Screen {
         // ---- «Углубиться» ----
         let deeper = ctx.lib.deeper(sec, user);
         if !deeper.is_empty() {
-            let mut col = Column::new().spacing(12).width(Length::Fill);
+            let mut col = Column::new()
+                .spacing(theme::spacing::SM)
+                .width(Length::Fill);
             col = col.push(widgets::heading(tr("Углубиться"), 3));
             col = col.push(
                 txt(tr("Что почитать после уроков, чтобы понять тему глубже."))
@@ -274,7 +280,9 @@ impl Screen {
                         .as_ref()
                         .and_then(|data| data.sources.iter().find(|s| s.id == id))
                 });
-                let mut item = Column::new().spacing(4).width(Length::Fill);
+                let mut item = Column::new()
+                    .spacing(theme::spacing::XXS)
+                    .width(Length::Fill);
                 item = item.push(
                     txt(d.title.as_str())
                         .size(theme::text::BODY)
@@ -288,10 +296,10 @@ impl Screen {
                         Some(url) => Element::from(
                             button(
                                 row![line, icons::icon(icons::Kind::External, 12.0, p.gold2)]
-                                    .spacing(6)
+                                    .spacing(theme::spacing::XS)
                                     .align_y(Alignment::Center),
                             )
-                            .padding([2.0, 0.0])
+                            .padding([theme::spacing::XXS, theme::spacing::ZERO])
                             .style(move |_, s| theme::button_ghost(&theme::current(), s))
                             .on_press(Msg::OpenUrl(url.to_string())),
                         ),
@@ -379,7 +387,9 @@ impl Screen {
 
         // ---- Per-lesson prep ----
         page = page.push(widgets::heading(tr("По урокам"), 3));
-        let mut list = Column::new().spacing(8).width(Length::Fill);
+        let mut list = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         for (i, lesson) in lessons.iter().enumerate() {
             list = list.push(prep_row(ctx, sec, lesson, i + 1, p));
         }
@@ -417,7 +427,7 @@ fn labeled_ring<'a>(
         ],
         txt(label).size(theme::text::SMALL).color(p.muted),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .align_x(Alignment::Center)
     .into()
 }
@@ -436,13 +446,13 @@ fn mode_switch<'a>(mode: StudyMode, rd: &Readiness, p: theme::Palette) -> Elemen
                         .color(if selected { p.gold2 } else { p.text }),
                     txt(sub).size(theme::text::SMALL).color(p.muted),
                 ]
-                .spacing(2),
+                .spacing(theme::spacing::XXS),
             ]
-            .spacing(12)
+            .spacing(theme::spacing::SM)
             .align_y(Alignment::Center),
         )
         .width(Length::FillPortion(1))
-        .padding([12.0, 16.0])
+        .padding([theme::spacing::SM, theme::spacing::MD])
         .style(move |_, status| {
             let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
             button::Style {
@@ -488,13 +498,15 @@ fn mode_switch<'a>(mode: StudyMode, rd: &Readiness, p: theme::Palette) -> Elemen
             ),
         ),
     ]
-    .spacing(10)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill)
     .into()
 }
 
 fn overview_card<'a>(ov: &'a content::Overview, p: theme::Palette) -> Element<'a, Msg> {
-    let mut col = Column::new().spacing(10).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("О чём раздел")));
     if !ov.why.is_empty() {
         col = col.push(widgets::rich_paragraph(&ov.why));
@@ -514,7 +526,7 @@ fn overview_card<'a>(ov: &'a content::Overview, p: theme::Palette) -> Element<'a
                         .color(p.gold),
                     widgets::rich_paragraph(g),
                 ]
-                .spacing(10),
+                .spacing(theme::spacing::XS),
             );
         }
     }
@@ -535,7 +547,7 @@ fn bar_line<'a>(label: &'a str, value: String, frac: f64, p: theme::Palette) -> 
             .girth(6.0)
             .style(move |_| theme::progress_bar(&theme::current())),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .width(Length::Fill)
     .into()
 }
@@ -547,7 +559,9 @@ pub(crate) fn level_counts_row<'a, M: 'a>(
     counts: &[study::LevelCount; 3],
     p: theme::Palette,
 ) -> Element<'a, M> {
-    let mut r = iced::widget::Row::new().spacing(16).width(Length::Fill);
+    let mut r = iced::widget::Row::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     for c in counts {
         r = r.push(
             column![
@@ -569,7 +583,7 @@ pub(crate) fn level_counts_row<'a, M: 'a>(
                     .size(theme::text::SMALL)
                     .color(p.muted),
             ]
-            .spacing(4)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill),
         );
     }
@@ -605,7 +619,7 @@ fn level_counts_card<'a>(
             .size(theme::text::SMALL)
             .color(p.muted),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .width(Length::Fill),
     )
 }
@@ -691,11 +705,13 @@ fn readiness_card<'a>(
             rd.best.unwrap_or(0.0) / 100.0,
             p,
         ))
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill);
 
     let (next_text, next_label, next_msg) = next_step(ctx, sec, &rd.next);
-    let mut right = Column::new().spacing(12).width(Length::Fill);
+    let mut right = Column::new()
+        .spacing(theme::spacing::SM)
+        .width(Length::Fill);
     right = right.push(
         row![
             widgets::kicker(tr("Готовность к экзамену")),
@@ -714,10 +730,10 @@ fn readiness_card<'a>(
                 .size(theme::text::BODY)
                 .font(fonts::SANS_BOLD),
         ]
-        .spacing(2)
+        .spacing(theme::spacing::XXS)
         .width(Length::Fill)
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .align_y(Alignment::Center);
     if let Some(msg) = next_msg {
         next_row = next_row.push(widgets::btn(
@@ -733,12 +749,12 @@ fn readiness_card<'a>(
     // top, the bars and the next step below.
     let body: Element<'a, Msg> = if crate::ui::layout::narrow() {
         column![widgets::centered(ring), right]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .width(Length::Fill)
             .into()
     } else {
         row![ring, right]
-            .spacing(24)
+            .spacing(theme::spacing::XL)
             .align_y(Alignment::Center)
             .into()
     };
@@ -835,7 +851,7 @@ fn prep_row<'a>(
             .girth(4.0)
             .style(move |_| theme::progress_bar(&theme::current())),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .width(Length::Fill);
     let read_btn = widgets::btn(
         if lp.read {
@@ -859,19 +875,19 @@ fn prep_row<'a>(
         column![
             text_col,
             row![read_btn, check_btn]
-                .spacing(10)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .into()
     } else {
         row![text_col, read_btn, check_btn]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center)
             .into()
     };
     container(line)
-        .padding([10.0, 12.0])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .width(Length::Fill)
         .style(move |_| iced::widget::container::Style {
             background: Some(Background::Color(p.surface)),
@@ -901,7 +917,7 @@ fn cta_row<'a>(text_: &'a str, label: &'a str, msg: Msg, p: theme::Palette) -> E
                 Some(msg)
             ),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_x(Alignment::Center)
         .into()
     } else {
@@ -914,14 +930,14 @@ fn cta_row<'a>(text_: &'a str, label: &'a str, msg: Msg, p: theme::Palette) -> E
                 Some(msg)
             ),
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center)
         .into()
     };
     container(inner)
         .width(Length::Fill)
         .align_x(iced::alignment::Horizontal::Center)
-        .padding([8.0, 0.0])
+        .padding([theme::spacing::XS, theme::spacing::ZERO])
         .into()
 }
 
@@ -940,13 +956,13 @@ fn action_card<'a>(
                 txt(title).size(theme::text::BODY).font(fonts::SANS_BOLD),
                 txt(sub).size(theme::text::SMALL).color(p.muted),
             ]
-            .spacing(2),
+            .spacing(theme::spacing::XXS),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center),
     )
     .width(Length::FillPortion(1))
-    .padding(18.0)
+    .padding(theme::spacing::MD)
     .style(move |_, status| {
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
         let (bg, border) = if gold {
@@ -1031,7 +1047,9 @@ fn lesson_row<'a>(
             ..iced::widget::container::Style::default()
         });
 
-    let mut text_col = Column::new().spacing(4).width(Length::Fill);
+    let mut text_col = Column::new()
+        .spacing(theme::spacing::XXS)
+        .width(Length::Fill);
     text_col = text_col.push(
         txt(lesson.title.as_deref().unwrap_or(&lesson.id))
             .size(theme::text::BODY)
@@ -1064,7 +1082,7 @@ fn lesson_row<'a>(
             .size(theme::text::SMALL)
             .color(p.muted),
         ]
-        .spacing(5)
+        .spacing(theme::spacing::XXS)
         .align_y(Alignment::Center),
     );
     text_col = text_col.push(
@@ -1074,7 +1092,7 @@ fn lesson_row<'a>(
     );
 
     let mut content = row![circle, text_col]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center);
     if let Some(min_level) = lesson.min_level
         && min_level != crate::storage::Level::Reform
@@ -1084,7 +1102,7 @@ fn lesson_row<'a>(
 
     button(content)
         .width(Length::Fill)
-        .padding([10.0, 12.0])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .style(move |_, status| {
             let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
             button::Style {
@@ -1130,12 +1148,12 @@ fn not_found<'a>(message: &'a str, locked: bool, p: theme::Palette) -> Element<'
                     Some(Msg::Go(Route::Map)),
                 ),
             ]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .align_x(Alignment::Center)
             .width(Length::Fill),
         ),
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .width(Length::Fill)
     .into()
 }

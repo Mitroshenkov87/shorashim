@@ -9,9 +9,8 @@ use std::path::{Path, PathBuf};
 use crate::i18n::Lang;
 use crate::util;
 
-/// Progress-file format id. Kept from the Giyur Study days on purpose:
-/// files exported by every earlier version (PWA and native) stay importable.
-pub const APP_ID: &str = "giyur-study";
+/// Progress-file format id.
+pub const APP_ID: &str = "shorashim";
 pub const SCHEMA: i64 = 1;
 
 /// Study level (js/storage.js settings.level). Levels are cumulative:
@@ -416,8 +415,8 @@ const SETTINGS_KINDS: &[(&str, Kind)] = &[
 pub fn import_value(v: &mut serde_json::Value, today: &str) -> Result<(), String> {
     if !looks_valid(v) {
         return Err(crate::i18n::tr_or(
-            "Это не файл прогресса «Шорашим».",
-            "This is not a Shorashim progress file.",
+            "Это не файл прогресса «MEAIS Шорашим».",
+            "This is not a MEAIS Shorashim progress file.",
         )
         .to_string());
     }
@@ -501,8 +500,8 @@ impl State {
         import_value(&mut v, today)?;
         let mut s: State = serde_json::from_value(v).map_err(|_| {
             crate::i18n::tr_or(
-                "Это не файл прогресса «Шорашим».",
-                "This is not a Shorashim progress file.",
+                "Это не файл прогресса «MEAIS Шорашим».",
+                "This is not a MEAIS Shorashim progress file.",
             )
             .to_string()
         })?;
@@ -552,8 +551,6 @@ impl State {
 
 /// Folder name under [`data_base`] (%APPDATA% on Windows).
 pub const DATA_DIR: &str = "Shorashim";
-/// Folder used before the rename to Shorashim (v0.1.x).
-pub const LEGACY_DATA_DIR: &str = "GiyurStudy";
 
 /// A progress-file path given by the user (`SHORASHIM_DATA`, `--data`):
 /// a file is used as is; an existing folder, or a path ending in a
@@ -569,22 +566,19 @@ pub fn resolve_data_path(given: impl Into<PathBuf>) -> PathBuf {
     }
 }
 
-/// `SHORASHIM_DATA` (or the pre-rename `GIYUR_STUDY_DATA`), resolved with
-/// [`resolve_data_path`].
+/// `SHORASHIM_DATA`, resolved with [`resolve_data_path`].
 pub fn data_path_from_env() -> Option<PathBuf> {
     std::env::var_os("SHORASHIM_DATA")
-        .or_else(|| std::env::var_os("GIYUR_STUDY_DATA"))
         .filter(|v| !v.is_empty())
         .map(resolve_data_path)
 }
 
 /// Default progress file path: data_base()/Shorashim/progress.json
-/// (%APPDATA%\Shorashim\progress.json on Windows). Progress saved by
-/// v0.1.x under GiyurStudy is copied over on first start.
+/// (%APPDATA%\Shorashim\progress.json on Windows). On Linux, progress
+/// under ~/.config/Shorashim is copied over on first start.
 pub fn default_path() -> PathBuf {
     let base = data_base();
     let path = base.join(DATA_DIR).join("progress.json");
-    migrate_legacy(&base.join(LEGACY_DATA_DIR).join("progress.json"), &path);
     #[cfg(all(unix, not(target_os = "macos")))]
     if let Some(cfg) = dirs::config_dir() {
         // Linux builds before 1.0.0 kept progress under ~/.config.
@@ -604,7 +598,7 @@ pub fn data_base() -> PathBuf {
     base.unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// Copy the pre-rename progress file to the new location if the new one does
+/// Copy an older progress file to the new location if the new one does
 /// not exist yet. The old file is left in place, so nothing can be lost.
 /// Returns true when a copy was made.
 pub fn migrate_legacy(old: &Path, new: &Path) -> bool {
@@ -700,7 +694,7 @@ mod tests {
     #[test]
     fn defaults_match_pwa() {
         let s = State::default();
-        assert_eq!(s.app, "giyur-study");
+        assert_eq!(s.app, "shorashim");
         assert_eq!(s.schema, 1);
         assert!(!s.onboarded);
         assert_eq!(s.settings.lang, None);
@@ -777,7 +771,7 @@ mod tests {
         // A small sample like the PWA «Экспорт» file.
         let sample = r#"{
           "exportedAt": "2026-11-20T10:00:00.000Z",
-          "app": "giyur-study",
+          "app": "shorashim",
           "schema": 1,
           "createdAt": 1763000000000,
           "onboarded": true,
@@ -818,14 +812,14 @@ mod tests {
         assert!(State::import_json("not json", TODAY).is_err());
         assert!(State::import_json("{\"foo\": 1}", TODAY).is_err());
         assert!(State::import_json("[1,2]", TODAY).is_err());
-        let newer = r#"{"app":"giyur-study","schema":99}"#;
+        let newer = r#"{"app":"shorashim","schema":99}"#;
         assert!(State::import_json(newer, TODAY).is_err());
     }
 
     #[test]
     fn import_repairs_and_clamps() {
         let sample = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "settings": {"fontStep": 9, "dailyGoal": 17},
           "cards": [1,2,3],
           "freezes": 7,
@@ -843,7 +837,7 @@ mod tests {
     fn legacy_activity_becomes_goal_days() {
         // Pre-gamification save: has activity but no xp.
         let sample = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "settings": {},
           "activity": {"2026-11-20": 3, "2026-11-22": 1, "2026-11-21": 0}
         }"#;
@@ -891,14 +885,14 @@ mod tests {
         let back = State::import_json(&text, TODAY).unwrap();
         assert_eq!(back.settings.lang, Some(Lang::En));
 
-        let ru = r#"{"app":"giyur-study","settings":{"lang":"ru"}}"#;
+        let ru = r#"{"app":"shorashim","settings":{"lang":"ru"}}"#;
         assert_eq!(
             State::import_json(ru, TODAY).unwrap().settings.lang,
             Some(Lang::Ru)
         );
-        let odd = r#"{"app":"giyur-study","settings":{"lang":"fr"}}"#;
+        let odd = r#"{"app":"shorashim","settings":{"lang":"fr"}}"#;
         assert_eq!(State::import_json(odd, TODAY).unwrap().settings.lang, None);
-        let old = r#"{"app":"giyur-study","settings":{"theme":"dark"}}"#;
+        let old = r#"{"app":"shorashim","settings":{"theme":"dark"}}"#;
         assert_eq!(State::import_json(old, TODAY).unwrap().settings.lang, None);
     }
 
@@ -909,7 +903,7 @@ mod tests {
         assert_eq!(s.settings.music_volume, 30);
         assert!(!s.settings.music_hint_seen);
         let sample = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "settings": {"theme": "dark", "fontStep": 1}
         }"#;
         let s = State::import_json(sample, TODAY).unwrap();
@@ -919,7 +913,7 @@ mod tests {
 
     #[test]
     fn corrupt_file_kept_as_bak() {
-        let dir = std::env::temp_dir().join(format!("giyur-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("shorashim-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("progress.json");
         std::fs::write(&path, "{corrupt!!!").unwrap();
@@ -953,7 +947,7 @@ mod tests {
     fn import_repairs_null_and_wrongly_typed_fields() {
         // js/storage.js fill() repairs field by field instead of failing.
         let sample = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "settings": null,
           "xp": null,
           "onboarded": null,
@@ -973,7 +967,7 @@ mod tests {
         assert!(s.goal_days.is_empty());
 
         let odd = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "settings": {"level": "", "fontStep": "big", "theme": 5},
           "xpTotal": 1.5
         }"#;
@@ -983,14 +977,14 @@ mod tests {
         assert_eq!(s.settings.theme, "dark");
         assert_eq!(s.xp_total, 0);
 
-        let unknown_level = r#"{"app":"giyur-study","settings":{"level":"reconstructionist"}}"#;
+        let unknown_level = r#"{"app":"shorashim","settings":{"level":"reconstructionist"}}"#;
         let s = State::import_json(unknown_level, TODAY).unwrap();
         assert_eq!(s.settings.level, None);
     }
 
     #[test]
     fn import_tolerates_bom() {
-        let sample = "\u{feff}{\"app\":\"giyur-study\",\"xpTotal\":7}";
+        let sample = "\u{feff}{\"app\":\"shorashim\",\"xpTotal\":7}";
         let s = State::import_json(sample, TODAY).unwrap();
         assert_eq!(s.xp_total, 7);
     }
@@ -999,7 +993,7 @@ mod tests {
     fn unknown_keys_round_trip() {
         // js/storage.js fill() keeps unknown keys; the export must too.
         let sample = r#"{
-          "app": "giyur-study",
+          "app": "shorashim",
           "futureField": {"a": 1},
           "settings": {"futureSetting": 42, "level": "reform"}
         }"#;
@@ -1013,7 +1007,8 @@ mod tests {
 
     #[test]
     fn load_checked_flags_unreadable_file() {
-        let dir = std::env::temp_dir().join(format!("giyur-test-checked-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("shorashim-test-checked-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // Missing file: safe to create/overwrite.
         let missing = dir.join("progress.json");
@@ -1031,14 +1026,14 @@ mod tests {
     fn migrates_legacy_progress_once() {
         let dir = std::env::temp_dir().join(format!("shorashim-migrate-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        let old = dir.join("GiyurStudy").join("progress.json");
-        let new = dir.join("Shorashim").join("progress.json");
+        let old = dir.join(".config").join("Shorashim").join("progress.json");
+        let new = dir.join("data").join("Shorashim").join("progress.json");
         std::fs::create_dir_all(old.parent().unwrap()).unwrap();
-        std::fs::write(&old, r#"{"app":"giyur-study","xpTotal":42}"#).unwrap();
+        std::fs::write(&old, r#"{"app":"shorashim","xpTotal":42}"#).unwrap();
         assert!(migrate_legacy(&old, &new));
         assert_eq!(load(&new, "2026-11-22").xp_total, 42);
         assert!(old.exists(), "old file is kept");
-        std::fs::write(&old, r#"{"app":"giyur-study","xpTotal":1}"#).unwrap();
+        std::fs::write(&old, r#"{"app":"shorashim","xpTotal":1}"#).unwrap();
         assert!(!migrate_legacy(&old, &new), "never overwrites the new file");
         assert_eq!(load(&new, "2026-11-22").xp_total, 42);
         let _ = std::fs::remove_dir_all(&dir);

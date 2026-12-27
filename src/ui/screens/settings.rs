@@ -15,6 +15,7 @@ use crate::i18n::{Lang, tr};
 use crate::install;
 use crate::storage::{Level, State};
 use crate::ui::app::{Action, Ctx, Route};
+use crate::ui::assets;
 use crate::ui::fonts::{HEBREW, SANS, SANS_BOLD, SERIF_BOLD};
 use crate::ui::screens::calendar;
 use crate::ui::theme::{self, Palette};
@@ -395,7 +396,7 @@ impl Screen {
             self.calendar_card(p),
             self.about_card(ctx, p),
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .width(Length::Fill)
         .into()
     }
@@ -477,7 +478,7 @@ impl Screen {
         let level_title = tr(content::level_info(level).title);
 
         let current_lang = ctx.state.settings.lang.unwrap_or_else(crate::i18n::lang);
-        let mut lang_row = iced::widget::Row::new().spacing(4);
+        let mut lang_row = iced::widget::Row::new().spacing(theme::spacing::XXS);
         for l in Lang::ALL {
             lang_row = lang_row.push(widgets::choice(
                 l.native_name(),
@@ -530,7 +531,7 @@ impl Screen {
                         Msg::SetTheme(crate::storage::LIGHT_THEME)
                     ),
                 ]
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .into(),
             ),
             divider(p),
@@ -543,7 +544,7 @@ impl Screen {
                     widgets::choice("A+", s.font_step == 2, false, Msg::SetFont(2)),
                     widgets::choice("A++", s.font_step == 3, false, Msg::SetFont(3)),
                 ]
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .into(),
             ),
             divider(p),
@@ -582,7 +583,7 @@ impl Screen {
                 tr("Таймер на вопрос в лестнице знаний").to_string(),
                 {
                     let cur = crate::ladder::timer_seconds(&ctx.state);
-                    let mut r = iced::widget::Row::new().spacing(4);
+                    let mut r = iced::widget::Row::new().spacing(theme::spacing::XXS);
                     for (v, label) in crate::ladder::TIMER_CHOICES {
                         r = r.push(widgets::choice(
                             tr(label),
@@ -604,17 +605,19 @@ impl Screen {
                     .align_x(Horizontal::Left)
                     .width(Length::Fill),
             )
-            .padding([12.0, 16.0])
+            .padding([theme::spacing::SM, theme::spacing::MD])
             .width(Length::Fill)
             .style(move |_| theme::hebrew_block(&palette())),
         ]
-        .spacing(14);
+        .spacing(theme::spacing::MD);
         widgets::card(rows)
     }
 
     fn goal_card<'a>(&'a self, ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
         let current = game::goal(&ctx.state);
-        let mut segs = Column::new().spacing(6).width(Length::Fill);
+        let mut segs = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         for g in game::GOALS {
             segs = segs.push(goal_segment(g.title, g.xp, current == g.xp, p));
         }
@@ -632,7 +635,7 @@ impl Screen {
                 .size(theme::text::SMALL)
                 .color(p.gold2),
         )
-        .padding(0)
+        .padding(theme::spacing::ZERO)
         .style(|_, _| iced::widget::button::Style::default())
         .on_press(Msg::GoProgress);
 
@@ -647,12 +650,12 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .color(p.muted),
                 ]
-                .spacing(2),
+                .spacing(theme::spacing::XXS),
                 segs,
                 note,
                 link,
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -682,9 +685,11 @@ impl Screen {
                 txt(tr("Прогресс хранится только на этом устройстве."))
                     .size(theme::text::SMALL)
                     .color(p.muted),
-                row![export, import, reset].spacing(10).wrap(),
+                row![export, import, reset]
+                    .spacing(theme::spacing::XS)
+                    .wrap(),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -745,7 +750,7 @@ impl Screen {
                     .color(p.muted)
                     .width(Length::Fill),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -758,7 +763,7 @@ impl Screen {
                 .into()
         };
         let mut col = Column::new()
-            .spacing(12)
+            .spacing(theme::spacing::SM)
             .width(Length::Fill)
             .push(widgets::heading(tr("Установка на компьютер"), 3));
         let uninstall = || {
@@ -808,7 +813,7 @@ impl Screen {
                             ),
                             uninstall(),
                         ]
-                        .spacing(10)
+                        .spacing(theme::spacing::XS)
                         .align_y(Alignment::Center)
                         .wrap(),
                     );
@@ -859,7 +864,7 @@ impl Screen {
                     Some(Msg::GoCalendar),
                 ),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -883,7 +888,7 @@ impl Screen {
                     .size(theme::text::SMALL + 0.5)
                     .width(Length::Fill),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .into()
         };
 
@@ -905,7 +910,7 @@ impl Screen {
                 .color(p.text)
                 .width(Length::Fill),
         )
-        .padding([12.0, 16.0])
+        .padding([theme::spacing::SM, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| container::Style {
             border: Border {
@@ -926,11 +931,13 @@ impl Screen {
             column![
                 widgets::heading(tr("О приложении"), 3),
                 column![
+                    kv(tr("Приложение"), crate::i18n::app_name().to_string()),
                     kv(
                         tr("Версия приложения"),
                         install::current_version().to_string(),
                     ),
                     kv(tr("Версия содержания"), content_version),
+                    kv(tr("Лицензия"), "Apache 2.0-NC".to_string()),
                     kv(tr("Статус материалов"), review_status),
                     kv(
                         tr("Разделов готово"),
@@ -942,16 +949,31 @@ impl Screen {
                         ),
                     ),
                 ]
-                .spacing(8),
+                .spacing(theme::spacing::XS),
                 notice,
-                txt(tr("Открытый исходный код (Apache-2.0) и документация: github.com/Mitroshenkov87/shorashim"))
+                match assets::img(if theme::current_kind() == theme::ThemeKind::Dark {
+                    "declauded-large-light"
+                } else {
+                    "declauded-large"
+                }) {
+                    Some(handle) => iced::widget::image(handle)
+                        .height(28.0)
+                        .width(Length::Shrink)
+                        .into(),
+                    None => txt("declauded").size(theme::text::SMALL).color(p.muted).into(),
+                },
+                txt(tr("Бесплатное приложение с открытым исходным кодом по лицензии Apache 2.0-NC: она даёт всем права Apache 2.0, кроме Anthropic и сторон, действующих от её имени. Полный текст — в файле LICENSE в репозитории и рядом с приложением."))
+                    .size(theme::text::SMALL + 0.5)
+                    .color(p.text)
+                    .width(Length::Fill),
+                txt(tr("Открытый исходный код (Apache 2.0-NC) и документация: github.com/Mitroshenkov87/shorashim"))
                     .size(theme::text::SMALL)
                     .color(p.muted),
                 sources_btn,
                 rule::horizontal(1),
                 self.support_block(p),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         )
     }
 
@@ -973,7 +995,7 @@ impl Screen {
                 .color(p.gold)
                 .width(Length::Fill),
         ]
-        .spacing(6);
+        .spacing(theme::spacing::XS);
         if self.wallet_copied {
             lines = lines.push(
                 txt(tr("Адрес скопирован"))
@@ -990,7 +1012,7 @@ impl Screen {
                 Some(Msg::CopyWallet),
             ),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .into()
     }
 
@@ -1042,7 +1064,7 @@ impl Screen {
                     .width(Length::Fill),
                 {
                     let mut r = row![space::horizontal().width(Length::Fill), cancel]
-                        .spacing(10)
+                        .spacing(theme::spacing::XS)
                         .align_y(Alignment::Center);
                     if let Some((label, msg)) = middle {
                         r = r.push(widgets::btn(
@@ -1055,9 +1077,9 @@ impl Screen {
                     r.push(ok).wrap()
                 },
             ]
-            .spacing(14),
+            .spacing(theme::spacing::MD),
         )
-        .padding(24.0)
+        .padding(theme::spacing::XL)
         .max_width(460.0)
         .style(move |_| container::Style {
             background: Some(Background::Color(p.surface)),
@@ -1079,7 +1101,7 @@ impl Screen {
             backdrop,
             container(widgets::modal_fit(modal))
                 .center(Length::Fill)
-                .padding(20.0)
+                .padding(theme::spacing::LG)
         ]
         .into()
     }
@@ -1104,13 +1126,13 @@ fn set_row<'a>(label: &'static str, sub: String, control: Element<'a, Msg>) -> E
         txt(tr(label)).size(theme::text::BODY).font(SANS_BOLD),
         txt(sub).size(theme::text::SMALL).color(palette().muted),
     ]
-    .spacing(2)
+    .spacing(theme::spacing::XXS)
     .width(Length::Fill);
     if crate::ui::layout::narrow() {
-        column![text, control].spacing(8).into()
+        column![text, control].spacing(theme::spacing::XS).into()
     } else {
         row![text, control]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .align_y(Alignment::Center)
             .into()
     }
@@ -1134,7 +1156,7 @@ fn goal_segment<'a>(title: &'static str, xp: i64, selected: bool, p: Palette) ->
         )
         .center_y(Length::Fill),
     )
-    .padding([0.0, 14.0])
+    .padding([theme::spacing::ZERO, theme::spacing::MD])
     .height(theme::size::BTN_MD)
     .width(Length::Fill)
     .style(move |_, status| theme::choice(&palette(), selected, false, status))
@@ -1191,7 +1213,7 @@ fn switch<'a>(on: bool, msg: Msg, p: Palette) -> Element<'a, Msg> {
     };
     let button = button(
         container(inner)
-            .padding(4.0)
+            .padding(theme::spacing::XXS)
             .width(Length::Fixed(50.0))
             .height(Length::Fixed(28.0))
             .style(move |_| container::Style {
@@ -1206,7 +1228,7 @@ fn switch<'a>(on: bool, msg: Msg, p: Palette) -> Element<'a, Msg> {
                 snap: true,
             }),
     )
-    .padding(0)
+    .padding(theme::spacing::ZERO)
     .style(|_, _| iced::widget::button::Style::default())
     .on_press(msg);
     // The switch has no text of its own: report its state so the automation

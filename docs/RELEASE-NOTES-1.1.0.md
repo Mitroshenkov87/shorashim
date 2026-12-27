@@ -24,7 +24,7 @@ The app is no longer described mainly as a giyur trainer. It is a path of growin
 
 The **Clothing** page shows how Jews dressed in different ages and communities, from the Exodus to today: 34 figures in eight eras, as 3D models you can turn. **Torah, places and objects** gathers 24 models — the days of Creation, the parting of the sea, Sinai, the Mishkan, the mikveh, and objects of Shabbat and the festivals. You can also turn a 3D **Second Temple** and other ritual objects. The older ritual models were reduced in size so the packages stay lighter; the letters on the Torah scroll and the ketubah stayed sharp; tefillin and the siddur were left as they were. Every 3D caption says this is a study aid and an artistic image, not a ruling, and that it must be checked by a rabbi.
 
-The figures, the Torah scenes and the ritual objects can be downloaded from the **[models](https://github.com/Mitroshenkov87/shorashim/blob/main/models/README.md)** folder in this repository — each one has a card with a picture and a link to the file. They are under the same Apache License 2.0 as the rest of the project.
+The figures, the Torah scenes and the ritual objects can be downloaded from the **[models](https://github.com/Mitroshenkov87/shorashim/blob/main/models/README.md)** folder in this repository — each one has a card with a picture and a link to the file. They are under the same Apache 2.0-NC License as the rest of the project.
 
 The toolchain is current: Rust 1.100, edition 2024, and the latest releases of the crates the app uses (including iced 0.14).
 
@@ -95,7 +95,7 @@ Send only via the TRON (TRC-20) network; other networks lose funds permanently.
 
 На странице **Одежда** показано, как одевались евреи в разные эпохи и общины, от Исхода до наших дней: 34 фигуры в восьми эпохах, трёхмерные модели, которые можно поворачивать. **Тора, места и предметы** собирает 24 модели — дни Сотворения, расступившееся море, Синай, Мишкан, микве и предметы субботы и праздников. Можно также поворачивать трёхмерный **Второй Храм** и другие ритуальные предметы. Старые ритуальные модели уменьшены, чтобы сборки были легче; буквы на свитке Торы и на кетуббе остались чёткими; тфилин и сидур оставлены как были. В каждой подписи к 3D сказано, что это учебное пособие и художественный образ, а не постановление, и что её нужно проверить у раввина.
 
-Фигуры, сцены из Торы и ритуальные предметы можно скачать из папки **[models](https://github.com/Mitroshenkov87/shorashim/blob/main/models/README.md)** в этом репозитории: у каждой модели есть карточка с картинкой и ссылкой на файл. Они под той же лицензией Apache 2.0, что и вся программа.
+Фигуры, сцены из Торы и ритуальные предметы можно скачать из папки **[models](https://github.com/Mitroshenkov87/shorashim/blob/main/models/README.md)** в этом репозитории: у каждой модели есть карточка с картинкой и ссылкой на файл. Они под той же лицензией Apache 2.0-NC, что и вся программа.
 
 Инструменты сборки обновлены: Rust 1.100, редакция 2024 и свежие версии библиотек (в том числе iced 0.14).
 

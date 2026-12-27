@@ -44,7 +44,7 @@ cp "$appdir/usr/share/icons/hicolor/256x256/apps/shorashim.png" "$appdir/shorash
 cat > "$appdir/usr/share/applications/shorashim.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
-Name=Shorashim
+Name=MEAIS Shorashim
 Comment=A path of literacy in Judaism
 Exec=shorashim
 Icon=shorashim

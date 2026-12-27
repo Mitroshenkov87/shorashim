@@ -16,8 +16,6 @@ use crate::ui::{fonts, theme, widgets};
 const THUMB: f32 = 88.0;
 /// Width of a thumbnail button's label.
 const THUMB_W: f32 = 108.0;
-/// Space between the viewer and the text.
-const GAP: f32 = 24.0;
 /// Body text needs at least this much width beside the viewer.
 const MIN_BODY: f32 = 280.0;
 
@@ -64,7 +62,9 @@ impl Screen {
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = theme::current();
         let book = scenes::book();
-        let mut page = Column::new().spacing(14).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::heading(tr("Тора, места и предметы"), 1));
         page = page.push(
             txt(book.intro.as_str())
@@ -82,7 +82,7 @@ impl Screen {
             page = page.push(self.viewer_card(ctx, sc));
         }
         for g in &book.groups {
-            let mut thumbs = Row::new().spacing(8);
+            let mut thumbs = Row::new().spacing(theme::spacing::XS);
             for f in &g.scenes {
                 thumbs = thumbs.push(self.thumb(f));
             }
@@ -95,7 +95,7 @@ impl Screen {
                         .width(Length::Fill),
                     thumbs.wrap().vertical_spacing(8),
                 ]
-                .spacing(10)
+                .spacing(theme::spacing::XS)
                 .width(Length::Fill),
             ));
         }
@@ -131,14 +131,16 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .font(fonts::SANS_BOLD),
             )
-            .padding([8.0, 16.0])
+            .padding([theme::spacing::XS, theme::spacing::MD])
             .style(move |_, s| theme::button_secondary(&theme::current(), s));
             match to {
                 Some(f) => b.on_press(Msg::Select(f.id.clone())),
                 None => b,
             }
         };
-        let mut body: Column<'a, Msg> = Column::new().spacing(8).width(Length::Fill);
+        let mut body: Column<'a, Msg> = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         if let Some(g) = book.group_of(&sc.id) {
             body = body.push(widgets::kicker(g.title.as_str()));
         }
@@ -157,15 +159,19 @@ impl Screen {
                     .width(Length::Fill),
             )
             .push(txt(hint).size(theme::text::SMALL).color(p.muted))
-            .push(row![step("← Раньше", prev), step("Позже →", next)].spacing(8));
-        if inner - size - GAP < MIN_BODY {
+            .push(row![step("← Раньше", prev), step("Позже →", next)].spacing(theme::spacing::XS));
+        if inner - size - theme::spacing::XL < MIN_BODY {
             widgets::card(
                 column![container(view).center_x(Length::Fill), body]
-                    .spacing(16)
+                    .spacing(theme::spacing::MD)
                     .width(Length::Fill),
             )
         } else {
-            widgets::card(row![view, body].spacing(GAP).align_y(Alignment::Center))
+            widgets::card(
+                row![view, body]
+                    .spacing(theme::spacing::XL)
+                    .align_y(Alignment::Center),
+            )
         }
     }
 
@@ -188,10 +194,10 @@ impl Screen {
                 .width(Length::Fixed(THUMB_W))
                 .align_x(iced::alignment::Horizontal::Center),
         ]
-        .spacing(4)
+        .spacing(theme::spacing::XXS)
         .align_x(Alignment::Center);
         button(content)
-            .padding([6.0, 4.0])
+            .padding([theme::spacing::XS, theme::spacing::XXS])
             .style(move |_, status| theme::choice(&theme::current(), selected, false, status))
             .on_press(Msg::Select(f.id.clone()))
             .into()
@@ -210,7 +216,7 @@ pub fn related<'a, M: Clone + 'a>(
     if items.is_empty() {
         return None;
     }
-    let mut thumbs = Row::new().spacing(8);
+    let mut thumbs = Row::new().spacing(theme::spacing::XS);
     for f in items {
         let model = Model::scene(&f.id).unwrap_or(Model::Scene(0));
         let content = column![
@@ -222,11 +228,11 @@ pub fn related<'a, M: Clone + 'a>(
                 .width(Length::Fixed(THUMB_W))
                 .align_x(iced::alignment::Horizontal::Center),
         ]
-        .spacing(4)
+        .spacing(theme::spacing::XXS)
         .align_x(Alignment::Center);
         thumbs = thumbs.push(
             button(content)
-                .padding([6.0, 4.0])
+                .padding([theme::spacing::XS, theme::spacing::XXS])
                 .style(move |_, status| theme::choice(&theme::current(), false, false, status))
                 .on_press(go(Route::Scenes(Some(f.id.clone())))),
         );
@@ -236,7 +242,7 @@ pub fn related<'a, M: Clone + 'a>(
             heading_owned(tr("В 3D: к этой теме").to_string(), 3),
             thumbs.wrap().vertical_spacing(8),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
     ))
 }

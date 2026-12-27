@@ -756,7 +756,9 @@ impl Screen {
         let state = &ctx.state;
         let user = Library::user_level(state);
 
-        let mut page = Column::new().spacing(18).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(header(ctx, p));
         page = page.push(reminders(ctx, p));
         page = page.push(literacy_card(ctx, p));
@@ -775,7 +777,9 @@ impl Screen {
         }
 
         // ---- Path of sections ----
-        let mut path = Column::new().spacing(12).width(Length::Fill);
+        let mut path = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         let mut current_seen = false;
         for (i, sec) in ctx.lib.sections.iter().enumerate() {
             let unlocked = ctx.lib.is_unlocked(sec, state);
@@ -851,10 +855,10 @@ fn header<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
             icons::icon(icons::Kind::ChevronDown, 14.0, p.gold2),
             txt(tr("сменить")).size(12.0).color(p.muted),
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
     )
-    .padding([8.0, 14.0])
+    .padding([theme::spacing::XS, theme::spacing::MD])
     .style(move |_, status| {
         let base = theme::button_ghost(&p, status);
         button::Style {
@@ -869,12 +873,12 @@ fn header<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
     .on_press(Msg::Go(Route::Level { reopened: true }));
 
     let left = column![chip, widgets::heading(tr("Изучение иудаизма"), 1)]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_x(Alignment::Start);
 
     row![left, space::horizontal(), stats(ctx, p)]
         .width(Length::Fill)
-        .spacing(20)
+        .spacing(theme::spacing::LG)
         .align_y(Alignment::Center)
         .wrap()
         .into()
@@ -923,9 +927,9 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
                 .size(theme::text::SMALL)
                 .color(p.muted),
             ]
-            .spacing(2),
+            .spacing(theme::spacing::XXS),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
         Msg::Go(Route::Progress),
         p,
@@ -942,7 +946,7 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
         .size(theme::text::SMALL)
         .color(p.muted),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .align_y(Alignment::Center);
     if state.freezes > 0 {
         streak_small = streak_small
@@ -967,9 +971,9 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
                     .font(fonts::SANS_BOLD),
                 streak_small,
             ]
-            .spacing(2),
+            .spacing(theme::spacing::XXS),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
         Msg::Go(Route::Progress),
         p,
@@ -996,9 +1000,9 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
                 .size(theme::text::SMALL)
                 .color(p.muted),
             ]
-            .spacing(2),
+            .spacing(theme::spacing::XXS),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
         Msg::Go(Route::Cards(Deck::Review)),
         p,
@@ -1006,7 +1010,7 @@ fn stats<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
 
     // Wraps onto a second line on a phone-narrow column.
     row![goal_stat, streak_stat, due_stat]
-        .spacing(20)
+        .spacing(theme::spacing::LG)
         .align_y(Alignment::Center)
         .wrap()
         .vertical_spacing(6)
@@ -1019,7 +1023,7 @@ fn stat_button<'a>(
     p: theme::Palette,
 ) -> Element<'a, Msg> {
     button(content)
-        .padding([6.0, 8.0])
+        .padding([theme::spacing::XS, theme::spacing::XS])
         .style(move |_, status| {
             let base = theme::button_ghost(&p, status);
             button::Style {
@@ -1040,7 +1044,9 @@ fn stat_button<'a>(
 
 fn reminders<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
     let list = game::reminders(&ctx.lib, &ctx.state, ctx.today());
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for r in list {
         let (kind, color, soft) = match r.kind {
             "streak" => (icons::Kind::Flame, p.flame, p.flame_soft),
@@ -1051,7 +1057,7 @@ fn reminders<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
             icons::icon(kind, 18.0, color),
             txt(r.text).size(theme::text::SMALL + 1.0).color(p.text),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
         if r.href.is_some() {
             content = content
@@ -1060,7 +1066,7 @@ fn reminders<'a>(ctx: &'a Ctx, p: theme::Palette) -> Element<'a, Msg> {
         }
         let boxed = button(content.width(Length::Fill))
             .width(Length::Fill)
-            .padding([10.0, 14.0])
+            .padding([theme::spacing::XS, theme::spacing::MD])
             .style(move |_, status| {
                 let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
                 button::Style {
@@ -1111,7 +1117,7 @@ fn timed_cta<'a>(_p: theme::Palette) -> Element<'a, Msg> {
                 .size(theme::text::SMALL)
                 .color(tq.muted),
             ]
-            .spacing(2)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill),
             container(
                 txt(tr("Подняться"))
@@ -1119,7 +1125,7 @@ fn timed_cta<'a>(_p: theme::Palette) -> Element<'a, Msg> {
                     .font(fonts::SANS_BOLD)
                     .color(tq.on_gold)
             )
-            .padding([0.0, 18.0])
+            .padding([theme::spacing::ZERO, theme::spacing::MD])
             .center_y(Length::Fixed(theme::size::PILL))
             .style(move |_| iced::widget::container::Style {
                 background: Some(v_gradient(tq.brass_hi, tq.brass_lo)),
@@ -1130,11 +1136,11 @@ fn timed_cta<'a>(_p: theme::Palette) -> Element<'a, Msg> {
                 ..iced::widget::container::Style::default()
             }),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center),
     )
     .width(Length::Fill)
-    .padding(18.0)
+    .padding(theme::spacing::MD)
     .style(move |_, status| {
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
         // Oxblood leather with a brass edge: the same in both themes, so the
@@ -1182,14 +1188,14 @@ pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
                 .font(fonts::SERIF_BOLD)
                 .color(p.text),
         ]
-        .spacing(2)
+        .spacing(theme::spacing::XXS)
         .width(Length::Fill),
         txt(format!("{}%", lit.pct()))
             .size(theme::text::H3)
             .font(fonts::SANS_BOLD)
             .color(p.gold2),
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .align_y(Alignment::Center);
 
     // One bar per stage (reached ones gold). Wide: every stage name under
@@ -1197,7 +1203,7 @@ pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
     let stage = lit.stage;
     let dots = iced::widget::responsive(move |size| {
         let narrow = size.width < 560.0;
-        let mut bars = Row::new().spacing(4).width(Length::Fill);
+        let mut bars = Row::new().spacing(theme::spacing::XXS).width(Length::Fill);
         for (i, st) in STAGES.iter().enumerate() {
             let reached = i <= stage;
             let here = i == stage;
@@ -1212,7 +1218,7 @@ pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
                     ..container::Style::default()
                 });
             let mut cell = Column::new()
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .width(Length::FillPortion(1))
                 .push(bar);
             if !narrow {
@@ -1225,7 +1231,7 @@ pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
             }
             bars = bars.push(cell);
         }
-        let mut col = Column::new().spacing(6).push(bars);
+        let mut col = Column::new().spacing(theme::spacing::XS).push(bars);
         if narrow {
             col = col.push(
                 txt(crate::trf!(
@@ -1243,7 +1249,7 @@ pub(crate) fn literacy_card<'a, Message: Clone + 'a>(
     .height(Length::Fixed(34.0));
 
     let mut body = Column::new()
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .width(Length::Fill)
         .push(title)
         .push(dots);
@@ -1319,15 +1325,15 @@ fn interview_cta<'a>(ctx: &'a Ctx) -> Element<'a, Msg> {
                     .color(p.text),
                 txt(sub).size(theme::text::SMALL).color(p.muted),
             ]
-            .spacing(2)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill),
             widgets::pill(tr("Готовиться"), widgets::Pill::Cta),
         ]
-        .spacing(14)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center),
     )
     .width(Length::Fill)
-    .padding(18.0)
+    .padding(theme::spacing::MD)
     .style(move |_, status| {
         let p = theme::current();
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
@@ -1365,10 +1371,10 @@ pub(crate) fn notice<'a, Message: Clone + 'a>(
                 .color(p.text)
                 .width(Length::Fill),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center),
     )
-    .padding([12.0, 16.0])
+    .padding([theme::spacing::SM, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| iced::widget::container::Style {
         background: Some(Background::Color(p.info_soft)),
@@ -1399,7 +1405,9 @@ fn path_item<'a>(
     let text_color = if dim { alpha(p.text, 0.58) } else { p.text };
     let muted_color = if dim { alpha(p.muted, 0.58) } else { p.muted };
 
-    let mut text_col = Column::new().spacing(4).width(Length::Fill);
+    let mut text_col = Column::new()
+        .spacing(theme::spacing::XXS)
+        .width(Length::Fill);
     text_col = text_col.push(
         txt(&sec.title)
             .size(theme::text::H3)
@@ -1428,7 +1436,7 @@ fn path_item<'a>(
                     .font(fonts::SANS_BOLD)
                     .color(p.muted),
                 ]
-                .spacing(6)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
             );
         }
@@ -1451,7 +1459,7 @@ fn path_item<'a>(
                 .size(theme::text::SMALL)
                 .color(muted_color)
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center);
             // On a phone the status line and the pill do not fit one row:
             // the pill was clipped. Keep them on one row on the desktop.
@@ -1502,16 +1510,16 @@ fn path_item<'a>(
     let card_inner = row![
         emblem(&sec.id, &sec.icon, 64.0, theme::radius::EMBLEM, dim),
         text_col,
-        container(right).padding([0.0, 4.0]),
+        container(right).padding([theme::spacing::ZERO, theme::spacing::XXS]),
     ]
-    .spacing(14)
+    .spacing(theme::spacing::MD)
     .align_y(Alignment::Center);
 
     let clickable = matches!(state, ItemState::Open | ItemState::Done);
     let card: Element<'a, Msg> = {
         let b = button(card_inner)
             .width(Length::Fill)
-            .padding(16.0)
+            .padding(theme::spacing::MD)
             .style(move |_, status| {
                 let hovered = clickable
                     && matches!(status, button::Status::Hovered | button::Status::Pressed);
@@ -1617,15 +1625,15 @@ fn eretz_cta<'a>() -> Element<'a, Msg> {
                     .color(p.muted),
                 widgets::pill(tr("Открыть карту"), widgets::Pill::Cta),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill),
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center)
         .width(Length::Fill),
     )
     .width(Length::Fill)
-    .padding(14.0)
+    .padding(theme::spacing::MD)
     .style(move |_, status| {
         let p = theme::current();
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
@@ -1669,15 +1677,15 @@ fn scenes_cta<'a>() -> Element<'a, Msg> {
                     .color(p.muted),
                 widgets::pill(tr("Открыть"), widgets::Pill::Cta),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill),
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center)
         .width(Length::Fill),
     )
     .width(Length::Fill)
-    .padding(14.0)
+    .padding(theme::spacing::MD)
     .style(move |_, status| {
         let p = theme::current();
         let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
@@ -1771,5 +1779,8 @@ fn object_of_the_day<'a>(
             .into(),
         ],
     );
-    column![browse, card].spacing(8).width(Length::Fill).into()
+    column![browse, card]
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill)
+        .into()
 }

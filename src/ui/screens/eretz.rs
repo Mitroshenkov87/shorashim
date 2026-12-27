@@ -137,7 +137,9 @@ impl Screen {
 
     pub fn view<'a>(&'a self, _ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = theme::current();
-        let mut page = Column::new().spacing(14).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::kicker(tr("ЭРЕЦ-ИСРАЭЛЬ")));
         page = page.push(widgets::heading(tr("Эрец-Исраэль"), 1));
         page = page.push(
@@ -150,7 +152,7 @@ impl Screen {
         // The four choice buttons are ~600 px wide together: on a phone
         // column they flow onto two lines.
         let bar = Row::new()
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .push(layer_btn(
                 tr("Израиль сегодня"),
                 !self.torah && !self.tribes,
@@ -184,7 +186,7 @@ impl Screen {
         page = page.push(
             container(map)
                 .width(Length::Fill)
-                .padding(2)
+                .padding(theme::spacing::XXS)
                 .style(move |_| container::Style {
                     background: Some(Background::Color(sea_color(p))),
                     border: Border {
@@ -204,7 +206,7 @@ impl Screen {
                         .color(p.muted)
                         .width(Length::Fill),
                 )
-                .padding([8, 12])
+                .padding([theme::spacing::XS, theme::spacing::SM])
                 .width(Length::Fill)
                 .style(move |_| container::Style {
                     background: Some(Background::Color(p.gold_soft)),
@@ -322,7 +324,9 @@ fn layer_btn(label: &'static str, on: bool, msg: Msg) -> Element<'static, Msg> {
 }
 
 fn place_card(place: &'static Place, p: Palette) -> Element<'static, Msg> {
-    let mut body = Column::new().spacing(8).width(Length::Fill);
+    let mut body = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     body = body.push(
         row![
             txt(tr(place.name))
@@ -335,7 +339,7 @@ fn place_card(place: &'static Place, p: Palette) -> Element<'static, Msg> {
                 .font(HEBREW)
                 .color(p.hebrew),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(iced::Alignment::Center),
     );
     if place.capital {
@@ -352,7 +356,7 @@ fn place_card(place: &'static Place, p: Palette) -> Element<'static, Msg> {
             .color(p.text)
             .width(Length::Fill),
     );
-    let mut actions = Row::new().spacing(10);
+    let mut actions = Row::new().spacing(theme::spacing::XS);
     if let Some((id, title)) = place.lesson {
         actions = actions.push(widgets::btn(
             crate::trf!("К уроку: {title}", "Lesson: {title}", title = tr(title)),

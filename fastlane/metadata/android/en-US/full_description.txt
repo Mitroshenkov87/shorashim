@@ -15,6 +15,6 @@ Shorashim means "roots". It is a free, offline app for growing literacy in Judai
 
 <b>Offline and private.</b> Everything works without the internet. The app has no accounts, no ads, no tracking and no network access. Your progress stays on your phone.
 
-<b>Open source.</b> Apache License 2.0. The 3D models are in the source repository under the same license, each with a card and a picture.
+<b>Open source.</b> Apache 2.0-NC License. The 3D models are in the source repository under the same license, each with a card and a picture.
 
 <b>Please note.</b> All course content and every 3D caption must be checked by a rabbi. The app is a study aid and does not replace a teacher. The 3D images are artistic reconstructions, not rulings.

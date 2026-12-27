@@ -347,7 +347,9 @@ impl Screen {
 
     fn view_not_found(&self) -> Element<'_, Msg> {
         let p = palette();
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(widgets::back_button(tr("К чтению"), Msg::CloseReader));
         col = col.push(widgets::card(
             column![
@@ -356,7 +358,7 @@ impl Screen {
                     .size(theme::text::BODY)
                     .color(p.muted),
             ]
-            .spacing(8),
+            .spacing(theme::spacing::XS),
         ));
         col.into()
     }
@@ -368,7 +370,9 @@ impl Screen {
     fn view_hub<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = palette();
         let book = reading::book();
-        let mut page = Column::new().spacing(16).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         page = page.push(widgets::heading(tr("Чтение и иудаизм на каждый день"), 1));
         page = page.push(
@@ -404,7 +408,7 @@ impl Screen {
                             .color(p.text),
                         txt(status).size(theme::text::SMALL).color(p.muted),
                     ]
-                    .spacing(4)
+                    .spacing(theme::spacing::XXS)
                     .width(Length::Fill),
                     widgets::btn(
                         tr("Продолжить"),
@@ -413,7 +417,7 @@ impl Screen {
                         Some(Msg::OpenTarget(last_id.clone())),
                     ),
                 ]
-                .spacing(12)
+                .spacing(theme::spacing::SM)
                 .align_y(Alignment::Center),
             ));
         }
@@ -462,7 +466,9 @@ impl Screen {
         let texts = Texts::get();
         let hd = HebrewDate::from_gregorian(today);
 
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // Today's Hebrew date & diaspora mode card
         let mode_label = if prefs.diaspora {
@@ -494,7 +500,9 @@ impl Screen {
 
             let target_id = Target::Parasha(pid.to_string()).to_id();
             let pct = ctx.state.reading.percent_of(&target_id);
-            let mut card_col = Column::new().spacing(10).width(Length::Fill);
+            let mut card_col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
 
             card_col = card_col.push(
                 row![
@@ -519,7 +527,7 @@ impl Screen {
                         .width(Length::Fill),
                     txt(he_title).size(22.0).font(HEBREW).color(p.hebrew),
                 ]
-                .spacing(12)
+                .spacing(theme::spacing::SM)
                 .align_y(Alignment::Center),
             );
 
@@ -556,7 +564,9 @@ impl Screen {
                 }
             }
 
-            let mut actions = Row::new().spacing(10).align_y(Alignment::Center);
+            let mut actions = Row::new()
+                .spacing(theme::spacing::XS)
+                .align_y(Alignment::Center);
             actions = actions.push(widgets::btn(
                 tr("Открыть в ридере"),
                 Btn::Primary,
@@ -586,9 +596,11 @@ impl Screen {
             ("Дварим", 43, 54),
         ];
 
-        let mut browser = Column::new().spacing(10).width(Length::Fill);
+        let mut browser = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         browser = browser.push(widgets::heading(tr("Все 54 недельные главы Торы"), 3));
-        let mut book_chips = Row::new().spacing(6);
+        let mut book_chips = Row::new().spacing(theme::spacing::XS);
         book_chips = book_chips.push(filter_chip(
             tr("Свернуть"),
             self.parasha_book.is_none(),
@@ -606,7 +618,9 @@ impl Screen {
         if let Some(bi) = self.parasha_book
             && let Some((_, start, end)) = books.get(bi)
         {
-            let mut list = Column::new().spacing(6).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             for (idx, (pid, p_ru, p_he)) in PARASHOT[*start..*end].iter().enumerate() {
                 let abs_idx = *start + idx;
                 let tid = Target::Parasha((*pid).to_string()).to_id();
@@ -624,7 +638,7 @@ impl Screen {
                                 .color(p.text),
                             txt(ref_text).size(theme::text::SMALL).color(p.muted),
                         ]
-                        .spacing(2)
+                        .spacing(theme::spacing::XXS)
                         .width(Length::Fill),
                         if done {
                             widgets::pill(tr("Прочитано"), Pill::Tint(p.ok))
@@ -632,12 +646,12 @@ impl Screen {
                             txt(*p_he).size(18.0).font(HEBREW).color(p.hebrew).into()
                         },
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center)
                     .width(Length::Fill),
                 )
                 .width(Length::Fill)
-                .padding([8.0, 10.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .style(move |_, s| theme::button_ghost(&theme::current(), s))
                 .on_press(Msg::OpenTarget(tid));
                 list = list.push(row_btn);
@@ -660,10 +674,12 @@ impl Screen {
     fn view_everyday_tab<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = palette();
         let book = reading::book();
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // Category chips
-        let mut chips = Row::new().spacing(6);
+        let mut chips = Row::new().spacing(theme::spacing::XS);
         chips = chips.push(filter_chip(
             tr("Все"),
             self.category.is_none(),
@@ -689,7 +705,9 @@ impl Screen {
             if chapters.is_empty() {
                 continue;
             }
-            let mut sec = Column::new().spacing(10).width(Length::Fill);
+            let mut sec = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             sec = sec.push(
                 txt(cat.title.as_str())
                     .size(theme::text::H3)
@@ -712,10 +730,14 @@ impl Screen {
 
     fn view_library_tab<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Msg> {
         let p = palette();
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // 1. Saved Bookmarks
-        let mut bm_col = Column::new().spacing(8).width(Length::Fill);
+        let mut bm_col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         bm_col = bm_col.push(widgets::heading(tr("Закладки"), 3));
         if ctx.state.reading.bookmarks.is_empty() {
             bm_col = bm_col.push(
@@ -737,11 +759,11 @@ impl Screen {
                             .size(theme::text::SMALL)
                             .color(p.muted),
                     ]
-                    .spacing(2)
+                    .spacing(theme::spacing::XXS)
                     .width(Length::Fill),
                 )
                 .width(Length::Fill)
-                .padding([8.0, 10.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .style(move |_, s| theme::button_ghost(&theme::current(), s))
                 .on_press(Msg::OpenTargetAt(b.target_id.clone(), b.section_index));
 
@@ -756,7 +778,7 @@ impl Screen {
                 );
                 bm_col = bm_col.push(
                     row![open_btn, del_btn]
-                        .spacing(6)
+                        .spacing(theme::spacing::XS)
                         .align_y(Alignment::Center)
                         .width(Length::Fill),
                 );
@@ -765,7 +787,9 @@ impl Screen {
         col = col.push(widgets::card(bm_col));
 
         // 2. Personal Notes
-        let mut notes_col = Column::new().spacing(8).width(Length::Fill);
+        let mut notes_col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         notes_col = notes_col.push(widgets::heading(tr("Личные заметки"), 3));
         if ctx.state.reading.notes.is_empty() {
             notes_col = notes_col.push(
@@ -792,11 +816,11 @@ impl Screen {
                             .color(p.gold2),
                         txt(body.as_str()).size(theme::text::BODY).color(p.text),
                     ]
-                    .spacing(3)
+                    .spacing(theme::spacing::XXS)
                     .width(Length::Fill),
                 )
                 .width(Length::Fill)
-                .padding([8.0, 10.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .style(move |_, s| theme::button_ghost(&theme::current(), s))
                 .on_press(Msg::OpenTargetAt(tid, sec_idx));
                 notes_col = notes_col.push(row_btn);
@@ -805,7 +829,9 @@ impl Screen {
         col = col.push(widgets::card(notes_col));
 
         // 3. Long-form Course Lessons in Reader (open to browse freely)
-        let mut lib_col = Column::new().spacing(10).width(Length::Fill);
+        let mut lib_col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         lib_col = lib_col.push(widgets::heading(tr("Уроки курса в ридере"), 3));
         lib_col = lib_col.push(
             txt(tr(
@@ -815,7 +841,7 @@ impl Screen {
             .color(p.muted),
         );
 
-        let mut sec_chips = Row::new().spacing(6);
+        let mut sec_chips = Row::new().spacing(theme::spacing::XS);
         sec_chips = sec_chips.push(filter_chip(
             tr("Все разделы"),
             self.library_section.is_none(),
@@ -860,7 +886,7 @@ impl Screen {
                                 .size(theme::text::SMALL)
                                 .color(p.muted),
                         ]
-                        .spacing(2)
+                        .spacing(theme::spacing::XXS)
                         .width(Length::Fill),
                         if done {
                             widgets::pill(tr("Прочитано"), Pill::Tint(p.ok))
@@ -870,12 +896,12 @@ impl Screen {
                             txt("→").size(theme::text::BODY).color(p.muted).into()
                         },
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center)
                     .width(Length::Fill),
                 )
                 .width(Length::Fill)
-                .padding([6.0, 10.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .style(move |_, s| theme::button_ghost(&theme::current(), s))
                 .on_press(Msg::OpenTarget(tid));
                 lib_col = lib_col.push(row_btn);
@@ -900,7 +926,9 @@ impl Screen {
         let pct = rs.percent_of(&doc.target_id);
         let completed = rs.is_completed(&doc.target_id);
 
-        let mut outer = Column::new().spacing(14).width(Length::Fill);
+        let mut outer = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // Top navigation bar
         outer = outer.push(
@@ -935,13 +963,13 @@ impl Screen {
                             Some(Msg::ToggleCompleted),
                         ),
                     ]
-                    .spacing(8)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                 )
                 .align_x(Horizontal::Right)
                 .width(Length::Fill),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         );
 
@@ -950,10 +978,14 @@ impl Screen {
         outer = outer.push(widgets::card(controls));
 
         // Centered reading column obeying user's chosen max_width
-        let mut reader_col = Column::new().spacing(16).width(Length::Fill);
+        let mut reader_col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         // Document title header
-        let mut head = Column::new().spacing(6).width(Length::Fill);
+        let mut head = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         if !doc.he_title.is_empty() {
             head = head.push(
                 txt(doc.he_title.clone())
@@ -979,7 +1011,7 @@ impl Screen {
 
         // Section navigator pills
         if total > 1 {
-            let mut nav_row = Row::new().spacing(6);
+            let mut nav_row = Row::new().spacing(theme::spacing::XS);
             for (i, sec) in doc.sections.iter().enumerate() {
                 let is_cur = i == self.active_section;
                 let has_bm = rs.is_bookmarked(&doc.target_id, i);
@@ -1005,7 +1037,9 @@ impl Screen {
                 .or(saved_note)
                 .unwrap_or("");
 
-            let mut sec_col = Column::new().spacing(10).width(Length::Fill);
+            let mut sec_col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
 
             // Section header + Bookmark + Note toggle
             let bm_label = if is_bm {
@@ -1019,7 +1053,9 @@ impl Screen {
                 tr("✎ Заметка")
             };
 
-            let mut header_row = Row::new().spacing(8).align_y(Alignment::Center);
+            let mut header_row = Row::new()
+                .spacing(theme::spacing::XS)
+                .align_y(Alignment::Center);
             header_row = header_row.push(
                 txt(sec.heading.clone())
                     .size((body_size + 4.0).min(26.0))
@@ -1079,7 +1115,9 @@ impl Screen {
             // Personal note display / editor
             if note_open {
                 let draft_owned = draft_val.to_string();
-                let mut editor = Column::new().spacing(8).width(Length::Fill);
+                let mut editor = Column::new()
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill);
                 editor = editor.push(
                     txt(tr("Личная заметка к разделу"))
                         .size(theme::text::SMALL)
@@ -1089,7 +1127,7 @@ impl Screen {
                 editor = editor.push(
                     text_input(tr("Запишите мысль или вопрос для раввина…"), &draft_owned)
                         .on_input(move |v| Msg::EditNote(i, v))
-                        .padding(10)
+                        .padding(theme::spacing::XS)
                         .style(move |_t, s| theme::text_input(&palette(), s)),
                 );
                 editor = editor.push(
@@ -1107,7 +1145,7 @@ impl Screen {
                             Some(Msg::ClearNote(i)),
                         ),
                     ]
-                    .spacing(8),
+                    .spacing(theme::spacing::XS),
                 );
                 sec_col = sec_col.push(subtle_box(editor));
             } else if let Some(note_text) = saved_note {
@@ -1122,7 +1160,7 @@ impl Screen {
                             .line_height(1.45)
                             .color(p.text),
                     ]
-                    .spacing(4),
+                    .spacing(theme::spacing::XXS),
                 ));
             }
 
@@ -1136,9 +1174,11 @@ impl Screen {
 
         // Related lessons (for Parasha)
         if !doc.related_lessons.is_empty() {
-            let mut rel_col = Column::new().spacing(8).width(Length::Fill);
+            let mut rel_col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             rel_col = rel_col.push(widgets::heading(tr("Связанные уроки курса"), 3));
-            let mut rel_row = Row::new().spacing(8);
+            let mut rel_row = Row::new().spacing(theme::spacing::XS);
             for lid in &doc.related_lessons {
                 if let Some((lesson, _)) = ctx.lib.lesson(lid) {
                     let l_title = lesson.title.as_deref().unwrap_or(lesson.id.as_str());
@@ -1156,7 +1196,9 @@ impl Screen {
 
         // Sources
         if !doc.sources.is_empty() {
-            let mut src_col = Column::new().spacing(6).width(Length::Fill);
+            let mut src_col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             src_col = src_col.push(widgets::kicker("Источники"));
             for s in &doc.sources {
                 src_col = src_col.push(
@@ -1174,7 +1216,9 @@ impl Screen {
         }
 
         // Bottom reader navigation
-        let mut foot = Row::new().spacing(10).align_y(Alignment::Center);
+        let mut foot = Row::new()
+            .spacing(theme::spacing::XS)
+            .align_y(Alignment::Center);
         if total > 1 {
             foot = foot.push(widgets::btn(
                 tr("← Предыдущий раздел"),
@@ -1234,7 +1278,7 @@ impl Screen {
                 (rs.font_step < MAX_FONT_STEP).then_some(Msg::FontBigger),
             ),
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
 
         let spacing_seg = row![
@@ -1248,7 +1292,7 @@ impl Screen {
                 Some(rs.line_spacing.min(2) as usize),
             ),
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
 
         let width_seg = row![
@@ -1262,11 +1306,11 @@ impl Screen {
                 Some(rs.reading_width.min(2) as usize),
             ),
         ]
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
 
         row![font_row, spacing_seg, width_seg]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .align_y(Alignment::Center)
             .wrap()
             .vertical_spacing(10)
@@ -1283,7 +1327,9 @@ impl Screen {
         let p = palette();
         let user_level = ctx.state.settings.level;
 
-        let mut col = Column::new().spacing(10).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         col = col.push(widgets::heading(tr("Три направления иудаизма"), 3));
         col = col.push(
             txt(tr(
@@ -1347,8 +1393,12 @@ impl Screen {
                 continue;
             }
             let is_mine = user_level == Some(lvl);
-            let mut inner = Column::new().spacing(4).width(Length::Fill);
-            let mut top = Row::new().spacing(8).align_y(Alignment::Center);
+            let mut inner = Column::new()
+                .spacing(theme::spacing::XXS)
+                .width(Length::Fill);
+            let mut top = Row::new()
+                .spacing(theme::spacing::XS)
+                .align_y(Alignment::Center);
             top = top.push(
                 txt(heading)
                     .size(theme::text::BODY)
@@ -1665,7 +1715,7 @@ fn chapter_row<'a>(ctx: &'a Ctx, ch: &'a Chapter) -> Element<'a, Msg> {
                     .color(p.muted),
                 txt(meta).size(theme::text::SMALL).color(p.gold2),
             ]
-            .spacing(3)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill),
             column![
                 txt(ch.he_title.as_str())
@@ -1680,15 +1730,15 @@ fn chapter_row<'a>(ctx: &'a Ctx, ch: &'a Chapter) -> Element<'a, Msg> {
                     widgets::pill(tr("Читать"), Pill::Tag)
                 },
             ]
-            .spacing(4)
+            .spacing(theme::spacing::XXS)
             .align_x(Horizontal::Right),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center)
         .width(Length::Fill),
     )
     .width(Length::Fill)
-    .padding([10.0, 12.0])
+    .padding([theme::spacing::XS, theme::spacing::SM])
     .style(move |_, s| theme::button_ghost(&theme::current(), s))
     .on_press(Msg::OpenTarget(tid))
     .into()
@@ -1710,7 +1760,7 @@ fn filter_chip<'a>(
             })
             .color(if active { p.on_gold } else { p.text }),
     )
-    .padding([6.0, 12.0])
+    .padding([theme::spacing::XS, theme::spacing::SM])
     .style(move |_, s| {
         if active {
             theme::button_primary(&theme::current(), s)
@@ -1736,9 +1786,9 @@ fn rabbi_banner<'a>(body: impl iced::widget::text::IntoFragment<'a>) -> Element<
                 .color(p.muted)
                 .width(Length::Fill),
         ]
-        .spacing(4),
+        .spacing(theme::spacing::XXS),
     )
-    .padding([10.0, 14.0])
+    .padding([theme::spacing::XS, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| {
         let p = theme::current();
@@ -1772,9 +1822,9 @@ fn highlight_box<'a>(
                 .color(p.text)
                 .width(Length::Fill),
         ]
-        .spacing(4),
+        .spacing(theme::spacing::XXS),
     )
-    .padding([10.0, 14.0])
+    .padding([theme::spacing::XS, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| {
         let p = theme::current();
@@ -1797,7 +1847,9 @@ fn hebrew_excerpt_box<'a>(
     lh: f32,
 ) -> Element<'a, Msg> {
     let p = palette();
-    let mut c = Column::new().spacing(6).width(Length::Fill);
+    let mut c = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     if !heb.he.is_empty() {
         c = c.push(
             txt(heb.he.clone())
@@ -1837,7 +1889,7 @@ fn hebrew_excerpt_box<'a>(
 
 fn subtle_box<'a>(content: impl Into<Element<'a, Msg>>) -> Element<'a, Msg> {
     container(content)
-        .padding([10.0, 14.0])
+        .padding([theme::spacing::XS, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| {
             let p = theme::current();

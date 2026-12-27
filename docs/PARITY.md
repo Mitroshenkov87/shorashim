@@ -1,8 +1,8 @@
 # PARITY.md — PWA → iced 0.14 feature inventory
 
-> Written against the earlier PWA, then called Giyur Study. The app is now «Шорашим» (Shorashim); product-name strings below are given with the new name. The progress-file id `giyur-study` is kept for import compatibility.
+> Written against the earlier PWA. The app is now MEAIS Shorashim («MEAIS Шорашим»); product-name strings below are given with the new name. The progress-file id is `shorashim`.
 
-Source of truth: the earlier PWA (`/workspace/giyur-study`) (index.html, css/app.css, js/*.js, js/ui/*.js, docs/APP.md), app version `1.2.0`.
+Source of truth: the earlier PWA (`/workspace/shorashim`) (index.html, css/app.css, js/*.js, js/ui/*.js, docs/APP.md), app version `1.2.0`.
 All strings below are quoted exactly from the source. `{x}` = interpolated value; `plural(n, a|b|c)` = Russian plural (`U.plural`: 11–14 → c; ends 1 → a; ends 2–4 → b; else c).
 Markup in content strings: `**bold**`, `*italic*`; Hebrew runs (U+0590–05FF, FB1D–FB4F) are auto-wrapped as inline RTL Hebrew (`he-inline`).
 
@@ -312,7 +312,7 @@ h1 «Настройки». Rows: bold label + small muted sub, control right (wr
 ## 13. Sources (`#/sources`)
 Header back «Настройки» → `#/settings`, h1 «Источники», sub «Книги и сайты, на которые опираются материалы. Ссылки открываются во внешнем браузере (нужен интернет).» One card per section with sources: h3 «{n}. {title}», list (title, external link if URL, movement tag). Empty: «Список источников появится вместе с материалами разделов.»
 
-## 14. Core state & rules referenced by UI (storage `giyur-study:v1`, schema 1)
+## 14. Core state & rules referenced by UI (storage `shorashim:v1`, schema 1)
 - Settings defaults: level null, theme dark, fontStep 1, unlockAll false, translit true, timedSeconds 30, timedSound false, timedAuto true, dailyGoal 20 (∈ 10/20/30/50 else 20), reminderTime «19:00».
 - XP: lesson 10, card 1, deck 5, test 20, perfect +10, exam/timed 2 per right, retry 1 per right, beit-din 15. XP per local day in `xp`, `xpTotal`.
 - Goal reached → `goalDays[today]`; streak = consecutive kept days (goalDays or freezeDays) ending today, or yesterday if today not kept. On goal reach, if streak % 7 == 0 and freezes < 2 and not awarded today → +1 freeze. App start: if today and yesterday not kept, find last kept day within 60 days; if gap ≤ freezes, fill gap with freezeDays and spend freezes.

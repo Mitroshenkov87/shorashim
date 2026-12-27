@@ -230,7 +230,9 @@ pub fn hebrew_block<'a, Message: 'a>(
 ) -> Element<'a, Message> {
     let p = palette();
 
-    let mut lines = Column::new().spacing(8).width(Length::Fill);
+    let mut lines = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     lines = lines.push(
         txt(he)
             .size(theme::text::HEBREW)
@@ -272,7 +274,7 @@ pub fn hebrew_block<'a, Message: 'a>(
     }
 
     container(lines)
-        .padding([20.0, 24.0])
+        .padding([theme::spacing::LG, theme::spacing::XL])
         .width(Length::Fill)
         .style(move |_| theme::hebrew_block(&palette()))
         .into()
@@ -286,9 +288,13 @@ pub fn term_block<'a, Message: 'a>(
 ) -> Element<'a, Message> {
     let p = palette();
 
-    let mut inner = Column::new().spacing(8).width(Length::Fill);
+    let mut inner = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     {
-        let mut title = Row::new().align_y(Alignment::Center).spacing(8);
+        let mut title = Row::new()
+            .align_y(Alignment::Center)
+            .spacing(theme::spacing::XS);
         let mut spans: Vec<iced::widget::text::Span<'a>> = Vec::new();
         push_runs(
             &mut spans,
@@ -317,7 +323,7 @@ pub fn term_block<'a, Message: 'a>(
     inner = inner.push(rich_paragraph(definition));
 
     container(inner)
-        .padding([14.0, 16.0])
+        .padding([theme::spacing::MD, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| theme::term(&palette()))
         .into()
@@ -339,7 +345,9 @@ fn accent_bar<'a, Message: 'a>(color: Color) -> Element<'a, Message> {
 pub fn quote_block<'a, Message: 'a>(quote: &'a str, cite: Option<&'a str>) -> Element<'a, Message> {
     let p = palette();
 
-    let mut inner = Column::new().spacing(6).width(Length::Fill);
+    let mut inner = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     inner = inner.push(rich_serif(quote, theme::text::BODY * 1.08, true));
     if let Some(cite) = cite {
         inner = inner.push(txt(cite).size(theme::text::SMALL).color(p.muted));
@@ -348,11 +356,11 @@ pub fn quote_block<'a, Message: 'a>(quote: &'a str, cite: Option<&'a str>) -> El
     row![
         accent_bar::<Message>(p.gold),
         container(inner)
-            .padding([4.0, 0.0])
+            .padding([theme::spacing::XXS, theme::spacing::ZERO])
             .width(Length::Fill)
             .style(move |_| theme::quote(&palette())),
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .width(Length::Fill)
     .into()
 }
@@ -368,11 +376,11 @@ pub fn note_block<'a, Message: 'a>(label: &str, body: &'a str) -> Element<'a, Me
             .color(p.info),
         rich_paragraph(body),
     ]
-    .spacing(8)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill);
 
     container(inner)
-        .padding([14.0, 16.0])
+        .padding([theme::spacing::MD, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| theme::note(&palette()))
         .into()
@@ -395,10 +403,10 @@ pub fn differs_note<'a, Message: 'a>(label: &'a str, body: &'a str) -> Element<'
                     .color(accent),
                 rich_paragraph(body),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill)
         )
-        .padding([10.0, 14.0])
+        .padding([theme::spacing::XS, theme::spacing::MD])
         .width(Length::Fill),
     ]
     .width(Length::Fill);
@@ -434,7 +442,10 @@ pub fn step_bar<'a, Message: 'a>(done: usize, total: usize) -> Element<'a, Messa
     let total = total.max(1);
     let done = done.min(total);
 
-    let mut bar = Row::new().spacing(2).width(Length::Fill).height(14.0);
+    let mut bar = Row::new()
+        .spacing(theme::spacing::XXS)
+        .width(Length::Fill)
+        .height(14.0);
     for i in 0..total {
         let fill = if i < done { Some(theme_gold(&p)) } else { None };
         bar = bar.push(
@@ -558,9 +569,9 @@ pub enum BtnSize {
 
 fn btn_metrics(size: BtnSize) -> (f32, f32, f32) {
     match size {
-        BtnSize::Sm => (theme::size::BTN_SM, 12.0, 15.0),
-        BtnSize::Md => (theme::size::BTN_MD, 20.0, 16.0),
-        BtnSize::Lg => (theme::size::BTN_LG, 26.0, 17.0),
+        BtnSize::Sm => (theme::size::BTN_SM, theme::spacing::SM, 15.0),
+        BtnSize::Md => (theme::size::BTN_MD, theme::spacing::LG, 16.0),
+        BtnSize::Lg => (theme::size::BTN_LG, theme::spacing::XL, 17.0),
     }
 }
 
@@ -591,7 +602,7 @@ pub fn btn<'a, M: Clone + 'a>(
     };
     button(container(txt(label).size(fs).font(font)).center_y(Length::Fill))
         .height(h)
-        .padding([0.0, px])
+        .padding([theme::spacing::ZERO, px])
         .on_press_maybe(on_press)
         .style(btn_style(kind))
 }
@@ -613,13 +624,13 @@ pub fn btn_icon<'a, M: Clone + 'a>(
     button(
         container(
             row![icon, txt(label).size(fs).font(font)]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
         )
         .center_y(Length::Fill),
     )
     .height(h)
-    .padding([0.0, px])
+    .padding([theme::spacing::ZERO, px])
     .on_press_maybe(on_press)
     .style(btn_style(kind))
 }
@@ -633,13 +644,13 @@ pub fn back_button<'a, M: Clone + 'a>(label: &'a str, msg: M) -> Element<'a, M> 
                 icons::icon(icons::Kind::ChevronLeft, 14.0, p.muted),
                 txt(tr(label)).size(15.0),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         )
         .center_y(Length::Fill),
     )
     .height(theme::size::BTN_SM)
-    .padding([0.0, 12.0])
+    .padding([theme::spacing::ZERO, theme::spacing::SM])
     .style(move |_, s| theme::button_ghost(&palette(), s))
     .on_press(msg)
     .into()
@@ -654,13 +665,13 @@ pub fn exit_button<'a, M: Clone + 'a>(label: &'a str, msg: M) -> Element<'a, M> 
                 txt("×").size(16.0).color(p.muted),
                 txt(tr(label)).size(15.0),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         )
         .center_y(Length::Fill),
     )
     .height(theme::size::BTN_SM)
-    .padding([0.0, 12.0])
+    .padding([theme::spacing::ZERO, theme::spacing::SM])
     .style(move |_, s| theme::button_ghost(&palette(), s))
     .on_press(msg)
     .into()
@@ -682,11 +693,11 @@ pub enum Pill {
 /// Non-interactive pill with a centred label.
 pub fn pill<'a, M: 'a>(label: impl IntoFragment<'a>, kind: Pill) -> Element<'a, M> {
     let (h, px) = match kind {
-        Pill::Cta => (theme::size::PILL, 14.0),
-        _ => (theme::size::TAG, 12.0),
+        Pill::Cta => (theme::size::PILL, theme::spacing::MD),
+        _ => (theme::size::TAG, theme::spacing::SM),
     };
     container(txt(label).size(theme::text::SMALL).font(SANS_BOLD))
-        .padding([0.0, px])
+        .padding([theme::spacing::ZERO, px])
         .center_y(Length::Fixed(h))
         .style(move |_| match kind {
             Pill::Chip | Pill::Cta => theme::chip(&palette()),
@@ -722,7 +733,7 @@ pub fn choice<'a, M: Clone + 'a>(
         .center(Length::Fill),
     )
     .height(theme::size::BTN_SM)
-    .padding([0.0, 16.0])
+    .padding([theme::spacing::ZERO, theme::spacing::MD])
     .style(move |_, status| theme::choice(&palette(), selected, round, status))
     .on_press(msg)
     .into()
@@ -734,7 +745,7 @@ pub fn segmented<'a, M: Clone + 'a>(
     options: Vec<(String, M)>,
     selected: Option<usize>,
 ) -> Element<'a, M> {
-    let mut r = Row::new().spacing(2).width(Length::Fill);
+    let mut r = Row::new().spacing(theme::spacing::XXS).width(Length::Fill);
     for (i, (label, msg)) in options.into_iter().enumerate() {
         let is_sel = selected == Some(i);
         r = r.push(
@@ -747,13 +758,13 @@ pub fn segmented<'a, M: Clone + 'a>(
                 .center_x(Length::Fill),
             )
             .width(Length::FillPortion(1))
-            .padding([6, 8])
+            .padding([theme::spacing::XS, theme::spacing::XS])
             .style(move |_, s| theme::segment(&palette(), is_sel, s))
             .on_press(msg),
         );
     }
     container(r)
-        .padding(3)
+        .padding(theme::spacing::XXS)
         .width(Length::Fill)
         .style(|_| theme::segmented_frame(&palette()))
         .into()
@@ -815,7 +826,7 @@ pub fn card<'a, Message: 'a>(content: impl Into<Element<'a, Message>>) -> Elemen
 /// Toast pill (visual only; positioning is done by overlays).
 pub fn toast<'a, Message: 'a>(content: &'a str) -> Element<'a, Message> {
     container(txt(tr(content)).size(theme::text::SMALL + 0.5))
-        .padding([12.0, 18.0])
+        .padding([theme::spacing::SM, theme::spacing::MD])
         .style(move |_| theme::toast(&palette()))
         .into()
 }
@@ -825,7 +836,9 @@ pub fn page_header<'a, Message: Clone + 'a>(
     title: &'a str,
     back: Option<Message>,
 ) -> Element<'a, Message> {
-    let mut header = Column::new().spacing(10).width(Length::Fill);
+    let mut header = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     if let Some(message) = back {
         header = header.push(back_button(tr("Назад"), message));
     }
@@ -846,7 +859,7 @@ pub fn stat_tile<'a, Message: 'a>(value: &'a str, label: &'a str) -> Element<'a,
             .color(p.muted)
             .align_x(Horizontal::Center),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .align_x(Horizontal::Center)
     .width(Length::Fill)
     .into()
@@ -1107,14 +1120,14 @@ pub fn confirm_modal<'a, M: Clone + 'a>(
                     Some(on_stay.clone())
                 ),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(iced::Alignment::Center)
             .width(Length::Fill),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .width(Length::Fill),
     )
-    .padding(22)
+    .padding(theme::spacing::XL)
     .max_width(400)
     .style(move |_| container::Style {
         background: Some(Background::Color(p.surface)),
@@ -1145,7 +1158,7 @@ pub fn confirm_modal<'a, M: Clone + 'a>(
     .on_press(on_stay);
     iced::widget::stack![
         backdrop,
-        iced::widget::center(modal_fit(dialog)).padding(16)
+        iced::widget::center(modal_fit(dialog)).padding(theme::spacing::MD)
     ]
     .width(Length::Fill)
     .height(Length::Fill)
@@ -1163,7 +1176,7 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
     extra: Vec<Element<'a, M>>,
 ) -> Element<'a, M> {
     let p = palette();
-    let mut chips = Row::new().spacing(6);
+    let mut chips = Row::new().spacing(theme::spacing::XS);
     for n in 1..=count {
         chips = chips.push(
             button(
@@ -1176,13 +1189,13 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
             )
             .width(34.0)
             .height(30.0)
-            .padding(0)
+            .padding(theme::spacing::ZERO)
             .style(move |_, status| theme::choice(&palette(), n == current, true, status))
             .on_press(on_jump(n)),
         );
     }
     let mut head = Row::new()
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center)
         .width(Length::Fill)
         .push(
@@ -1211,10 +1224,10 @@ pub fn reviewer_jumps<'a, M: Clone + 'a>(
             txt(hint).size(theme::text::SMALL).color(p.muted),
             chips.wrap().vertical_spacing(6),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
     )
-    .padding([12.0, 14.0])
+    .padding([theme::spacing::SM, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| container::Style {
         background: Some(Background::Color(Color { a: 0.10, ..p.gold })),

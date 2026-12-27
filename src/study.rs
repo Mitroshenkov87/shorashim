@@ -828,7 +828,8 @@ mod tests {
 
     #[test]
     fn null_study_mode_does_not_lose_progress() {
-        let text = r#"{"app":"giyur-study","settings":{"level":"orthodox"},"xpTotal":42,"studyMode":null}"#;
+        let text =
+            r#"{"app":"shorashim","settings":{"level":"orthodox"},"xpTotal":42,"studyMode":null}"#;
         let s = State::import_json(text, "2026-11-22").unwrap();
         assert_eq!(s.xp_total, 42);
         assert!(s.study_mode.is_empty());

@@ -165,7 +165,7 @@ pub fn view<'a, M: 'a>(splash: &Splash, now: Instant) -> Element<'a, M> {
             .size(15.0)
             .color(fade(p.muted)),
     ]
-    .spacing(6)
+    .spacing(theme::spacing::XS)
     .align_x(Alignment::Center);
     let bg = fade(p.bg0);
     container(body)

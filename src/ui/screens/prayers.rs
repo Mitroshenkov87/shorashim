@@ -119,7 +119,9 @@ impl Screen {
     fn view_list(&self) -> Element<'_, Msg> {
         let p = theme::current();
         let book = prayers::book();
-        let mut page = Column::new().spacing(14).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::heading(tr("Молитвы на каждый день"), 1));
         page = page.push(
             txt(tr("Утренние и вечерние молитвы и благословения: иврит с огласовками, чтение русскими буквами и перевод. Если вы пока не читаете на иврите, молитесь по-русски — это разрешено."))
@@ -134,7 +136,7 @@ impl Screen {
 
         // Filter chips.
         let fav_count = self.prefs.favorites.len();
-        let mut chips = Row::new().spacing(6);
+        let mut chips = Row::new().spacing(theme::spacing::XS);
         chips = chips.push(filter_chip(
             tr("Все"),
             self.filter == Filter::All,
@@ -157,7 +159,9 @@ impl Screen {
 
         match &self.filter {
             Filter::Favorites => {
-                let mut list = Column::new().spacing(6).width(Length::Fill);
+                let mut list = Column::new()
+                    .spacing(theme::spacing::XS)
+                    .width(Length::Fill);
                 list = list.push(heading_owned(tr("Избранное").to_string(), 3));
                 if self.prefs.favorites.is_empty() {
                     list = list.push(
@@ -182,13 +186,15 @@ impl Screen {
                     {
                         continue;
                     }
-                    let mut list = Column::new().spacing(6).width(Length::Fill);
+                    let mut list = Column::new()
+                        .spacing(theme::spacing::XS)
+                        .width(Length::Fill);
                     list = list.push(
                         row![
                             heading_owned(g.title.clone(), 3),
                             txt(g.hint.as_str()).size(theme::text::SMALL).color(p.muted),
                         ]
-                        .spacing(10)
+                        .spacing(theme::spacing::XS)
                         .align_y(Alignment::Center),
                     );
                     for pr in book.in_group(&g.id) {
@@ -213,7 +219,7 @@ impl Screen {
                 .size(theme::text::SMALL)
                 .color(p.muted),
         ]
-        .spacing(2)
+        .spacing(theme::spacing::XXS)
         .width(Length::Fill);
         let he = txt(pr.he_title.as_str())
             .size(20.0)
@@ -221,16 +227,16 @@ impl Screen {
             .color(p.hebrew);
         let open = button(
             row![text_col, he]
-                .spacing(12)
+                .spacing(theme::spacing::SM)
                 .align_y(Alignment::Center)
                 .width(Length::Fill),
         )
         .width(Length::Fill)
-        .padding([8.0, 10.0])
+        .padding([theme::spacing::XS, theme::spacing::XS])
         .style(move |_, s| theme::button_ghost(&theme::current(), s))
         .on_press(Msg::Open(pr.id.clone()));
         row![open, self.star(&pr.id, false)]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center)
             .width(Length::Fill)
             .into()
@@ -251,7 +257,7 @@ impl Screen {
                 .size(if long { theme::text::SMALL + 1.0 } else { 22.0 })
                 .color(if on { p.gold2 } else { p.muted }),
         )
-        .padding([4.0, 10.0])
+        .padding([theme::spacing::XXS, theme::spacing::XS])
         .style(move |_, s| theme::button_ghost(&theme::current(), s))
         .on_press(Msg::ToggleFavorite(id.to_string()))
         .into()
@@ -290,7 +296,7 @@ impl Screen {
                 (self.prefs.size + 1 < prayers::SIZES.len()).then_some(Msg::Bigger),
             ),
         ]
-        .spacing(10)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
         column![
             txt(tr("Показывать"))
@@ -299,7 +305,7 @@ impl Screen {
             seg,
             size,
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill)
         .into()
     }
@@ -309,7 +315,9 @@ impl Screen {
     fn view_prayer<'a>(&'a self, pr: &'a Prayer) -> Element<'a, Msg> {
         let p = theme::current();
         let book = prayers::book();
-        let mut page = Column::new().spacing(14).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::back_button(tr("Все молитвы"), Msg::Close));
 
         let group = pr
@@ -318,7 +326,9 @@ impl Screen {
             .and_then(|g| book.group(g))
             .map(|g| g.title.as_str())
             .unwrap_or("");
-        let mut head = Column::new().spacing(4).width(Length::Fill);
+        let mut head = Column::new()
+            .spacing(theme::spacing::XXS)
+            .width(Length::Fill);
         head = head.push(widgets::kicker(group));
         head = head.push(
             row![
@@ -328,7 +338,7 @@ impl Screen {
                     .font(HEBREW)
                     .color(p.hebrew),
             ]
-            .spacing(12)
+            .spacing(theme::spacing::SM)
             .align_y(Alignment::Center),
         );
         head = head.push(
@@ -338,7 +348,7 @@ impl Screen {
         );
         page = page.push(
             row![head, self.star(&pr.id, true)]
-                .spacing(10)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Start),
         );
 
@@ -347,14 +357,16 @@ impl Screen {
                 info(tr("Когда"), pr.when.as_str()),
                 info(tr("Как"), pr.how.as_str()),
             ]
-            .spacing(12),
+            .spacing(theme::spacing::SM),
         ));
         page = page.push(widgets::card(self.controls()));
 
         let scale = self.prefs.scale();
         let d = self.prefs.display;
         for part in &pr.parts {
-            let mut col = Column::new().spacing(10).width(Length::Fill);
+            let mut col = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             if let Some(l) = &part.label {
                 col = col.push(
                     txt(l.as_str())
@@ -377,7 +389,7 @@ impl Screen {
                             .align_x(Horizontal::Left)
                             .width(Length::Fill),
                     )
-                    .padding([12.0, 16.0])
+                    .padding([theme::spacing::SM, theme::spacing::MD])
                     .width(Length::Fill)
                     .style(move |_| theme::hebrew_block(&theme::current())),
                 );
@@ -415,7 +427,7 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .color(p.muted),
             ]
-            .spacing(8),
+            .spacing(theme::spacing::XS),
         ));
         page = page.push(note(tr("До гиюра"), pr.candidate.as_str(), true));
         page = page.push(
@@ -436,7 +448,7 @@ impl Screen {
         // the spacer is dropped there and the buttons wrap instead (a Fill
         // spacer would swallow the first line of a wrapping row).
         let narrow = crate::ui::layout::narrow();
-        let mut nav = Row::new().spacing(10).width(Length::Fill);
+        let mut nav = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
         if let Some(prev) = prev {
             nav = nav.push(widgets::btn(
                 format!("← {}", prev.title),
@@ -470,7 +482,7 @@ fn filter_chip<'a>(
     let font = if selected { SANS_BOLD } else { SANS };
     button(container(txt(label).size(theme::text::SMALL).font(font)).center_y(Length::Fill))
         .height(theme::size::BTN_SM)
-        .padding([0.0, 16.0])
+        .padding([theme::spacing::ZERO, theme::spacing::MD])
         .style(move |_, status| theme::choice(&theme::current(), selected, true, status))
         .on_press(msg)
         .into()
@@ -496,7 +508,7 @@ fn info<'a>(label: &'a str, body: &'a str) -> Element<'a, Msg> {
             .color(p.text)
             .width(Length::Fill),
     ]
-    .spacing(4)
+    .spacing(theme::spacing::XXS)
     .width(Length::Fill)
     .into()
 }
@@ -504,7 +516,9 @@ fn info<'a>(label: &'a str, body: &'a str) -> Element<'a, Msg> {
 /// A note box; `rabbi` adds the «Уточните у раввина» tag.
 fn note<'a>(title: &'a str, body: &'a str, rabbi: bool) -> Element<'a, Msg> {
     let p = theme::current();
-    let mut head = Row::new().spacing(10).align_y(Alignment::Center);
+    let mut head = Row::new()
+        .spacing(theme::spacing::XS)
+        .align_y(Alignment::Center);
     if rabbi {
         head = head.push(icons::icon(icons::Kind::Shield, 16.0, p.info));
     }
@@ -525,10 +539,10 @@ fn note<'a>(title: &'a str, body: &'a str, rabbi: bool) -> Element<'a, Msg> {
                 .color(p.text)
                 .width(Length::Fill)
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .width(Length::Fill),
     )
-    .padding([14.0, 16.0])
+    .padding([theme::spacing::MD, theme::spacing::MD])
     .width(Length::Fill)
     .style(move |_| theme::note(&theme::current()))
     .into()

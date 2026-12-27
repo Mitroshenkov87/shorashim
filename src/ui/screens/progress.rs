@@ -812,7 +812,7 @@ impl Screen {
                 widgets::kicker(tr("Ваш путь")),
                 widgets::heading(tr("Успехи"), 1),
             ]
-            .spacing(6),
+            .spacing(theme::spacing::XS),
             super::map::literacy_card(ctx, p),
             self.kpis(p),
             self.game_card(p),
@@ -824,7 +824,7 @@ impl Screen {
             self.history_card(p),
             self.weak_card(p),
         ]
-        .spacing(16)
+        .spacing(theme::spacing::MD)
         .width(Length::Fill)
         .into()
     }
@@ -849,11 +849,11 @@ impl Screen {
                         .align_x(Horizontal::Center)
                         .width(Length::Fill),
                 ]
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .align_x(Horizontal::Center)
                 .width(Length::Fill),
             )
-            .padding([14.0, 10.0])
+            .padding([theme::spacing::MD, theme::spacing::XS])
             .width(Length::FillPortion(1))
             .align_y(Vertical::Center)
             .style(move |_| theme::card(&p));
@@ -895,7 +895,7 @@ impl Screen {
         if narrow {
             widgets::cards_row(tiles, 12.0)
         } else {
-            Row::with_children(tiles).spacing(12).into()
+            Row::with_children(tiles).spacing(theme::spacing::SM).into()
         }
     }
 
@@ -943,12 +943,14 @@ impl Screen {
                 .size(theme::text::SMALL)
                 .color(p.muted),
             ]
-            .spacing(0),
+            .spacing(theme::spacing::ZERO),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center);
 
-        let mut freeze_dots = Row::new().spacing(4).align_y(Alignment::Center);
+        let mut freeze_dots = Row::new()
+            .spacing(theme::spacing::XXS)
+            .align_y(Alignment::Center);
         for i in 0..game::MAX_FREEZES {
             let on = i < self.freezes;
             freeze_dots = freeze_dots.push(
@@ -977,7 +979,7 @@ impl Screen {
             .size(theme::text::SMALL)
             .color(p.muted),
         ]
-        .spacing(6);
+        .spacing(theme::spacing::XS);
 
         let xp_total = column![
             txt(self.xp_total.to_string())
@@ -986,10 +988,10 @@ impl Screen {
                 .color(p.text),
             txt(tr("XP всего")).size(theme::text::SMALL).color(p.muted),
         ]
-        .spacing(0);
+        .spacing(theme::spacing::ZERO);
 
         let top_row = row![ring, streak_block, freeze_box, xp_total]
-            .spacing(24)
+            .spacing(theme::spacing::XL)
             .align_y(Alignment::Center)
             .wrap();
 
@@ -1000,14 +1002,14 @@ impl Screen {
                 self.xp_week(p),
                 self.explainer(p),
             ]
-            .spacing(14),
+            .spacing(theme::spacing::MD),
         )
     }
 
     /// 7 bars of daily XP with the green goal line (§11.2).
     fn xp_week<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
         const H: f32 = 90.0;
-        let mut bars = Row::new().spacing(6).width(Length::Fill);
+        let mut bars = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
         for d in &self.week {
             let fill_h = if d.frac > 0.0 {
                 (H * d.frac).max(3.0)
@@ -1069,7 +1071,9 @@ impl Screen {
 
             bars = bars.push(
                 tooltip(
-                    column![bar, label].spacing(6).width(Length::FillPortion(1)),
+                    column![bar, label]
+                        .spacing(theme::spacing::XS)
+                        .width(Length::FillPortion(1)),
                     tip(d.tip.clone(), p),
                     tooltip::Position::Top,
                 )
@@ -1081,7 +1085,9 @@ impl Screen {
 
     /// Collapsible «Как работают цель, серия и заморозки» (§11.2).
     fn explainer<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(10).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         let marker = if self.explain_open { "−" } else { "+" };
         col = col.push(
             button(
@@ -1092,22 +1098,24 @@ impl Screen {
                         .font(SANS_BOLD)
                         .color(p.gold2),
                 ]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::Center),
             )
-            .padding(0)
+            .padding(theme::spacing::ZERO)
             .style(|_, _| iced::widget::button::Style::default())
             .on_press(Msg::ToggleExplain),
         );
         if self.explain_open {
-            let mut list = Column::new().spacing(8).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             for item in &self.explain_items {
                 list = list.push(
                     row![
                         txt("•").size(theme::text::BODY).color(p.gold),
                         widgets::rich_paragraph(item),
                     ]
-                    .spacing(8),
+                    .spacing(theme::spacing::XS),
                 );
             }
             col = col.push(list);
@@ -1126,7 +1134,9 @@ impl Screen {
             0.0
         };
         let cols = shelf_cols(crate::ui::layout::reading_width());
-        let mut col = Column::new().spacing(14).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(
             row![
                 widgets::heading(tr("Коллекция предметов"), 3),
@@ -1141,7 +1151,7 @@ impl Screen {
                 .font(SANS_BOLD)
                 .color(p.gold2),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center),
         );
         col = col.push(
@@ -1158,7 +1168,7 @@ impl Screen {
             .color(p.muted),
         );
         for chunk in self.collection.chunks(cols) {
-            let mut r = Row::new().spacing(10).width(Length::Fill);
+            let mut r = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
             for c in chunk {
                 r = r.push(self.collection_tile(c, p));
             }
@@ -1212,7 +1222,7 @@ impl Screen {
             .into()
         };
         let mut body = Column::new()
-            .spacing(4)
+            .spacing(theme::spacing::XXS)
             .align_x(Horizontal::Center)
             .width(Length::Fill);
         body = body.push(container(picture).center_x(Length::Fill));
@@ -1243,7 +1253,7 @@ impl Screen {
         );
         if c.unlocked {
             button(body)
-                .padding([10.0, 8.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .width(Length::FillPortion(1))
                 .height(Length::Fixed(TILE_H))
                 .on_press(Msg::OpenObject(c.model))
@@ -1268,7 +1278,7 @@ impl Screen {
                 .into()
         } else {
             container(body)
-                .padding([10.0, 8.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .width(Length::FillPortion(1))
                 .height(Length::Fixed(TILE_H))
                 .style(move |_| container::Style {
@@ -1288,9 +1298,11 @@ impl Screen {
         let cols = badge_cols(crate::ui::layout::reading_width());
         // Narrow cells wrap long titles and rules to more lines.
         let cell_h = if cols < 4 { 176.0 } else { 150.0 };
-        let mut grid = Column::new().spacing(10).width(Length::Fill);
+        let mut grid = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         for chunk in self.badges.chunks(cols) {
-            let mut r = Row::new().spacing(10).width(Length::Fill);
+            let mut r = Row::new().spacing(theme::spacing::XS).width(Length::Fill);
             for b in chunk {
                 r = r.push(badge_cell(b, p, cell_h));
             }
@@ -1312,18 +1324,18 @@ impl Screen {
                     .size(theme::text::SMALL)
                     .color(p.muted),
                 ]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::End),
                 grid,
             ]
-            .spacing(14),
+            .spacing(theme::spacing::MD),
         )
     }
 
     fn activity_card<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
-        let mut rows = Column::new().spacing(4);
+        let mut rows = Column::new().spacing(theme::spacing::XXS);
         for chunk in self.activity.chunks(14) {
-            let mut r = Row::new().spacing(4);
+            let mut r = Row::new().spacing(theme::spacing::XXS);
             for (day, v) in chunk {
                 let lvl = if *v == 0 {
                     0
@@ -1355,7 +1367,10 @@ impl Screen {
             }
             rows = rows.push(r);
         }
-        widgets::card(column![widgets::heading(tr("Активность за 4 недели"), 3), rows,].spacing(14))
+        widgets::card(
+            column![widgets::heading(tr("Активность за 4 недели"), 3), rows,]
+                .spacing(theme::spacing::MD),
+        )
     }
 
     fn sections_card<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
@@ -1365,7 +1380,9 @@ impl Screen {
         } else {
             Length::Fixed(220.0)
         };
-        let mut list = Column::new().spacing(12).width(Length::Fill);
+        let mut list = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         for s in &self.sections {
             if s.soon {
                 list = list.push(
@@ -1376,7 +1393,7 @@ impl Screen {
                             .width(title_w),
                         widgets::tag(tr("Скоро")),
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                 );
                 continue;
@@ -1415,7 +1432,7 @@ impl Screen {
                             .girth(6.0)
                             .style(move |_| theme::progress_bar(&palette())),
                     ]
-                    .spacing(8)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                     row![
                         txt(crate::trf!(
@@ -1433,22 +1450,22 @@ impl Screen {
                                 bar_style(&palette(), Color::from_rgb8(0x6f, 0x8f, 0xd0))
                             }),
                     ]
-                    .spacing(8)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                 ]
-                .spacing(6)
+                .spacing(theme::spacing::XS)
                 .width(Length::Fill),
                 container(best)
                     .width(Length::Fixed(52.0))
                     .align_x(Alignment::End),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Center);
             let line: Element<'a, Msg> = if narrow {
-                column![title, bars].spacing(6).into()
+                column![title, bars].spacing(theme::spacing::XS).into()
             } else {
                 row![title, bars]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center)
                     .into()
             };
@@ -1462,16 +1479,18 @@ impl Screen {
                         .size(theme::text::SMALL)
                         .color(p.muted),
                 ]
-                .spacing(8)
+                .spacing(theme::spacing::XS)
                 .align_y(Alignment::End),
                 list,
             ]
-            .spacing(14),
+            .spacing(theme::spacing::MD),
         )
     }
 
     fn history_card<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
-        let mut body = Column::new().spacing(12).width(Length::Fill);
+        let mut body = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         if self.history.is_empty() {
             body = body.push(
                 txt(tr("Вы ещё не проходили экзамены."))
@@ -1488,7 +1507,9 @@ impl Screen {
                     .height(Length::Fixed(160.0)),
                 );
             }
-            let mut list = Column::new().spacing(8).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             for h in &self.history {
                 let ok = h.pct >= 80;
                 let pill_color = if ok { p.ok } else { p.bad };
@@ -1510,7 +1531,7 @@ impl Screen {
                                 .font(SANS_BOLD)
                                 .color(pill_color),
                         )
-                        .padding([0.0, 10.0])
+                        .padding([theme::spacing::ZERO, theme::spacing::XS])
                         .height(Length::Fixed(24.0))
                         .center_y(Length::Fixed(24.0))
                         .style(move |_| container::Style {
@@ -1521,18 +1542,22 @@ impl Screen {
                             ..plain_container(Some(pill_bg))
                         }),
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Center),
                 );
             }
             body = body.push(list);
         }
-        widgets::card(column![widgets::heading(tr("История экзаменов"), 3), body].spacing(14))
+        widgets::card(
+            column![widgets::heading(tr("История экзаменов"), 3), body].spacing(theme::spacing::MD),
+        )
     }
 
     fn weak_card<'a>(&'a self, p: Palette) -> Element<'a, Msg> {
         let narrow = crate::ui::layout::reading_width() < NARROW_ROWS;
-        let mut body = Column::new().spacing(10).width(Length::Fill);
+        let mut body = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         if self.weak.is_empty() {
             body = body.push(
                 txt(tr(
@@ -1553,9 +1578,9 @@ impl Screen {
                             .size(theme::text::SMALL)
                             .color(p.muted),
                     ]
-                    .spacing(2),
+                    .spacing(theme::spacing::XXS),
                 )
-                .padding([6.0, 10.0])
+                .padding([theme::spacing::XS, theme::spacing::XS])
                 .width(if narrow {
                     Length::Fill
                 } else {
@@ -1572,20 +1597,22 @@ impl Screen {
                         .color(p.bad)
                         .width(Length::Fixed(90.0)),
                 ]
-                .spacing(12)
+                .spacing(theme::spacing::SM)
                 .align_y(Alignment::Center);
                 let line: Element<'a, Msg> = if narrow {
-                    column![link, bar].spacing(6).into()
+                    column![link, bar].spacing(theme::spacing::XS).into()
                 } else {
                     row![link, bar]
-                        .spacing(12)
+                        .spacing(theme::spacing::SM)
                         .align_y(Alignment::Center)
                         .into()
                 };
                 body = body.push(line);
             }
         }
-        widgets::card(column![widgets::heading(tr("Слабые темы"), 3), body].spacing(14))
+        widgets::card(
+            column![widgets::heading(tr("Слабые темы"), 3), body].spacing(theme::spacing::MD),
+        )
     }
 }
 
@@ -1636,7 +1663,7 @@ fn badge_cell<'a>(b: &'a BadgeItem, p: Palette, height: f32) -> Element<'a, Msg>
     };
 
     let mut content = Column::new()
-        .spacing(6)
+        .spacing(theme::spacing::XS)
         .align_x(Horizontal::Center)
         .width(Length::Fill);
     content = content.push(container(emblem).center_x(Length::Fill));
@@ -1659,7 +1686,7 @@ fn badge_cell<'a>(b: &'a BadgeItem, p: Palette, height: f32) -> Element<'a, Msg>
 
     let earned = b.earned;
     let body: Element<'a, Msg> = container(content)
-        .padding(12.0)
+        .padding(theme::spacing::SM)
         .width(Length::Fill)
         .height(Length::Fixed(height))
         .style(move |_| container::Style {
@@ -1699,7 +1726,11 @@ fn badge_cell<'a>(b: &'a BadgeItem, p: Palette, height: f32) -> Element<'a, Msg>
             )
             .width(Length::Fill)
             .align_x(Alignment::End)
-            .padding(iced::Padding::default().top(8.0).right(8.0)),
+            .padding(
+                iced::Padding::default()
+                    .top(theme::spacing::XS)
+                    .right(theme::spacing::XS)
+            ),
         ]
         .width(Length::FillPortion(1))
         .into()
@@ -1709,7 +1740,7 @@ fn badge_cell<'a>(b: &'a BadgeItem, p: Palette, height: f32) -> Element<'a, Msg>
 /// Tooltip bubble content.
 fn tip<'a>(content: String, p: Palette) -> Element<'a, Msg> {
     container(txt(content).size(12.0).color(p.text))
-        .padding([6.0, 10.0])
+        .padding([theme::spacing::XS, theme::spacing::XS])
         .into()
 }
 
@@ -1737,7 +1768,9 @@ fn interview_card<'a>(ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
     use crate::interview::{self, Mode};
     let st = interview::stats(&ctx.state, ctx.today());
     let frac = st.readiness as f32 / 100.0;
-    let mut col = Column::new().spacing(12).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::SM)
+        .width(Length::Fill);
     col = col.push(
         row![
             widgets::heading(tr("Тренажёр собеседования"), 3),
@@ -1747,7 +1780,7 @@ fn interview_card<'a>(ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
                 .font(SANS_BOLD)
                 .color(p.gold2),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .align_y(Alignment::Center),
     );
     col = col.push(
@@ -1795,7 +1828,7 @@ fn interview_card<'a>(ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
                 Some(Msg::OpenInterview(Mode::Rehearsal)),
             ),
         ]
-        .spacing(10),
+        .spacing(theme::spacing::XS),
     );
     widgets::card(col)
 }

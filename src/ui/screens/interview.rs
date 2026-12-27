@@ -32,7 +32,7 @@ fn alpha(c: Color, a: f32) -> Color {
 
 fn tinted<'a, M: 'a>(inner: impl Into<Element<'a, M>>, bg: Color, edge: Color) -> Element<'a, M> {
     container(inner)
-        .padding([14.0, 16.0])
+        .padding([theme::spacing::MD, theme::spacing::MD])
         .width(Length::Fill)
         .style(move |_| container::Style {
             background: Some(Background::Color(bg)),
@@ -362,14 +362,16 @@ impl Screen {
         let progress = interview::load(&ctx.state);
         let st = interview::stats_from(&progress, today(ctx));
 
-        let mut page = Column::new().spacing(16).width(Length::Fill);
+        let mut page = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         page = page.push(widgets::back_button(tr("Уроки"), Msg::Go(Route::Map)));
         page = page.push(
             column![
                 widgets::kicker(tr("Подготовка к бейт-дину")),
                 widgets::heading(&bank.title, 1),
             ]
-            .spacing(6),
+            .spacing(theme::spacing::XS),
         );
         if self.mode == Mode::Browse && self.topic.is_none() {
             page = page.push(
@@ -399,7 +401,7 @@ impl Screen {
                     widgets::Pill::Tag
                 ),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .wrap(),
         );
         let tabs = [Mode::Browse, Mode::Practice, Mode::Rehearsal];
@@ -450,7 +452,7 @@ impl Screen {
                 next.map(|_| Msg::NextTopic),
             ),
         ]
-        .spacing(8)
+        .spacing(theme::spacing::XS)
         .into()
     }
 
@@ -461,7 +463,9 @@ impl Screen {
         if self.topic.is_none() {
             return self.topic_list(ctx, p, false);
         }
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(self.topic_nav());
         col = col.push(widgets::btn(
             tr("Ко всем темам"),
@@ -481,7 +485,9 @@ impl Screen {
     fn topic_list<'a>(&'a self, ctx: &'a Ctx, p: Palette, pickable: bool) -> Element<'a, Msg> {
         let bank = interview::bank();
         let progress = interview::load(&ctx.state);
-        let mut col = Column::new().spacing(12).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::SM)
+            .width(Length::Fill);
         for t in &bank.topics {
             let (ready, n) = interview::topic_ready_from(&progress, &t.id);
             let selected = self.topic.as_deref() == Some(t.id.as_str());
@@ -493,7 +499,7 @@ impl Screen {
                             .size(theme::text::SMALL)
                             .color(p.muted),
                     ]
-                    .spacing(2)
+                    .spacing(theme::spacing::XXS)
                     .width(Length::Fill),
                     widgets::pill(
                         crate::trf!("готов {ready} из {n}", "{ready} of {n} ready"),
@@ -501,10 +507,10 @@ impl Screen {
                     ),
                 ]
                 .align_y(Alignment::Center)
-                .spacing(10),
+                .spacing(theme::spacing::XS),
                 topic_bar(ready, n, p),
             ]
-            .spacing(8)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill);
             if pickable || self.mode == Mode::Browse {
                 let msg = if selected && self.mode == Mode::Practice {
@@ -534,7 +540,7 @@ impl Screen {
                                 ..button::Style::default()
                             }
                         })
-                        .padding(0)
+                        .padding(theme::spacing::ZERO)
                         .width(Length::Fill),
                 ));
             } else {
@@ -553,7 +559,9 @@ impl Screen {
     ) -> Element<'a, Msg> {
         let bank = interview::bank();
         let (ready, n) = interview::topic_ready(&ctx.state, &t.id);
-        let mut list = Column::new().spacing(8).width(Length::Fill);
+        let mut list = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         list = list.push(
             row![
                 column![
@@ -562,7 +570,7 @@ impl Screen {
                         .size(theme::text::SMALL)
                         .color(p.muted),
                 ]
-                .spacing(2)
+                .spacing(theme::spacing::XXS)
                 .width(Length::Fill),
                 widgets::pill(
                     crate::trf!("готов {ready} из {n}", "{ready} of {n} ready"),
@@ -570,7 +578,7 @@ impl Screen {
                 ),
             ]
             .align_y(Alignment::Center)
-            .spacing(10),
+            .spacing(theme::spacing::XS),
         );
         list = list.push(topic_bar(ready, n, p));
         for q in bank.in_topic(&t.id) {
@@ -589,13 +597,13 @@ impl Screen {
                                 Some(Msg::PracticeOne(q.id.clone())),
                             )],
                         ]
-                        .spacing(12),
+                        .spacing(theme::spacing::SM),
                     )
                     .padding(iced::Padding {
-                        top: 4.0,
-                        right: 0.0,
-                        bottom: 10.0,
-                        left: 34.0,
+                        top: theme::spacing::XXS,
+                        right: theme::spacing::ZERO,
+                        bottom: theme::spacing::SM,
+                        left: theme::spacing::XXL,
                     }),
                 );
             }
@@ -606,7 +614,9 @@ impl Screen {
     // ---- «Практика» ----------------------------------------------------
 
     fn practice_view<'a>(&'a self, ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
-        let mut col = Column::new().spacing(16).width(Length::Fill);
+        let mut col = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         col = col.push(self.practice_topics(ctx, p));
         if self.topic.is_some() {
             col = col.push(self.topic_nav());
@@ -630,7 +640,7 @@ impl Screen {
                     widgets::BtnSize::Md,
                     Some(Msg::Next),
                 )]
-                .spacing(10),
+                .spacing(theme::spacing::XS),
             );
         }
         col.push(widgets::card(body)).into()
@@ -639,9 +649,10 @@ impl Screen {
     fn practice_topics<'a>(&'a self, ctx: &'a Ctx, p: Palette) -> Element<'a, Msg> {
         let bank = interview::bank();
         let progress = interview::load(&ctx.state);
-        let mut chips = Row::new().spacing(8);
+        let mut chips = Row::new().spacing(theme::spacing::XS);
         chips = chips.push(
-            column![chip(tr("Все темы"), self.topic.is_none(), Msg::Topic(None),)].spacing(4),
+            column![chip(tr("Все темы"), self.topic.is_none(), Msg::Topic(None),)]
+                .spacing(theme::spacing::XXS),
         );
         for t in &bank.topics {
             let (ready, n) = interview::topic_ready_from(&progress, &t.id);
@@ -651,7 +662,7 @@ impl Screen {
                     chip(t.title.as_str(), selected, Msg::Topic(Some(t.id.clone())),),
                     container(topic_bar(ready, n, p)).width(Length::Fixed(92.0)),
                 ]
-                .spacing(4)
+                .spacing(theme::spacing::XXS)
                 .align_x(Alignment::Center),
             );
         }
@@ -690,7 +701,7 @@ impl Screen {
             widgets::step_bar(r.ratings.len(), r.ids.len()),
             widgets::card(body)
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .into()
     }
 }
@@ -707,7 +718,7 @@ fn chip<'a>(label: &'a str, selected: bool, msg: Msg) -> Element<'a, Msg> {
         .center_y(Length::Fill),
     )
     .height(theme::size::BTN_SM)
-    .padding([0.0, 16.0])
+    .padding([theme::spacing::ZERO, theme::spacing::MD])
     .style(move |_, status| theme::choice(&theme::current(), selected, true, status))
     .on_press(msg)
     .into()
@@ -779,11 +790,11 @@ fn question_row<'a>(q: &'a Item, opened: bool, p: Palette) -> Element<'a, Msg> {
                 .color(p.text)
                 .width(Length::Fill),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center),
     )
     .width(Length::Fill)
-    .padding([8.0, 8.0])
+    .padding([theme::spacing::XS, theme::spacing::XS])
     .style(move |_, s| theme::button_ghost(&theme::current(), s))
     .on_press(Msg::Toggle(q.id.clone()))
     .into()
@@ -791,7 +802,9 @@ fn question_row<'a>(q: &'a Item, opened: bool, p: Palette) -> Element<'a, Msg> {
 
 fn bullets<'a>(items: &'a [String], mark: &'static str, color: Color) -> Element<'a, Msg> {
     let p = theme::current();
-    let mut col = Column::new().spacing(6).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for it in items {
         col = col.push(
             row![
@@ -801,7 +814,7 @@ fn bullets<'a>(items: &'a [String], mark: &'static str, color: Color) -> Element
                     .color(p.text)
                     .width(Length::Fill),
             ]
-            .spacing(8),
+            .spacing(theme::spacing::XS),
         );
     }
     col.into()
@@ -817,7 +830,9 @@ fn label<'a>(s: &str, color: Color) -> Text<'a> {
 /// What the rabbis check, the points of an honest answer, common mistakes,
 /// how movements differ, and links to the lessons.
 fn guidance<'a>(ctx: &'a Ctx, q: &'a Item, p: Palette) -> Element<'a, Msg> {
-    let mut col = Column::new().spacing(12).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::SM)
+        .width(Length::Fill);
     col = col.push(tinted(
         column![
             label(tr("Что хотят услышать раввины"), p.gold2),
@@ -825,7 +840,7 @@ fn guidance<'a>(ctx: &'a Ctx, q: &'a Item, p: Palette) -> Element<'a, Msg> {
                 .size(theme::text::BODY)
                 .color(p.text),
         ]
-        .spacing(6),
+        .spacing(theme::spacing::XS),
         p.gold_soft,
         alpha(p.gold, 0.3),
     ));
@@ -834,19 +849,19 @@ fn guidance<'a>(ctx: &'a Ctx, q: &'a Item, p: Palette) -> Element<'a, Msg> {
             label(tr("О чём сказать честно, своими словами"), p.ok),
             bullets(&q.key_points, "•", p.ok),
         ]
-        .spacing(6),
+        .spacing(theme::spacing::XS),
     );
     col = col.push(
         column![
             label(tr("Частые ошибки"), p.bad),
             bullets(&q.mistakes, "×", p.bad),
         ]
-        .spacing(6),
+        .spacing(theme::spacing::XS),
     );
     if let Some(m) = &q.movements {
         col = col.push(widgets::note_block(tr("Различия течений"), m.as_str()));
     }
-    let mut links = Row::new().spacing(8);
+    let mut links = Row::new().spacing(theme::spacing::XS);
     for id in &q.lessons {
         let Some((lesson, sec)) = ctx.lib.lesson(id) else {
             continue;
@@ -863,7 +878,7 @@ fn guidance<'a>(ctx: &'a Ctx, q: &'a Item, p: Palette) -> Element<'a, Msg> {
             label(tr("Уроки по теме"), p.muted),
             links.wrap().vertical_spacing(6)
         ]
-        .spacing(6),
+        .spacing(theme::spacing::XS),
     );
     col.into()
 }
@@ -879,7 +894,7 @@ fn model_answer<'a>(q: &'a Item, p: Palette) -> Element<'a, Msg> {
                     .size(theme::text::BODY)
                     .color(p.text),
             ]
-            .spacing(6),
+            .spacing(theme::spacing::XS),
             p.gold_soft,
             alpha(p.gold, 0.3),
         ),
@@ -887,15 +902,17 @@ fn model_answer<'a>(q: &'a Item, p: Palette) -> Element<'a, Msg> {
             label(tr("О чём сказать своими словами"), p.ok),
             bullets(&q.key_points, "•", p.ok),
         ]
-        .spacing(6),
+        .spacing(theme::spacing::XS),
     ]
-    .spacing(12)
+    .spacing(theme::spacing::SM)
     .into()
 }
 
 fn option_buttons<'a>(q: &'a Item, a: &'a Answering, p: Palette, lvl: Level) -> Element<'a, Msg> {
     let (opts, right) = q.choices(lvl);
-    let mut list = Column::new().spacing(10).width(Length::Fill);
+    let mut list = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for (k, oi) in a.order.iter().enumerate() {
         let oi = *oi;
         if oi >= opts.len() {
@@ -913,12 +930,12 @@ fn option_buttons<'a>(q: &'a Item, a: &'a Answering, p: Palette, lvl: Level) -> 
                 .color(p.text)
                 .width(Length::Fill),
         ]
-        .spacing(12)
+        .spacing(theme::spacing::SM)
         .align_y(Alignment::Center)
         .width(Length::Fill);
         let b = button(label)
             .width(Length::Fill)
-            .padding([10.0, 14.0])
+            .padding([theme::spacing::XS, theme::spacing::MD])
             .style(move |_, s| {
                 if is_right {
                     theme::option_correct(&p, s)
@@ -957,7 +974,9 @@ fn answering<'a>(
         ),
         None => topic.to_string(),
     };
-    let mut col = Column::new().spacing(14).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     col = col.push(label(&meta, p.gold));
     col = col.push(
         txt(q.question.as_str())
@@ -1016,7 +1035,9 @@ fn answering<'a>(
 }
 
 fn oral_panel<'a>(q: &'a Item, a: &'a Answering, p: Palette) -> Element<'a, Msg> {
-    let mut col = Column::new().spacing(12).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::SM)
+        .width(Length::Fill);
     if !a.oral_revealed {
         col = col.push(
             txt(tr("Проговорите ответ вслух своими словами. Когда будете готовы, откройте образец. Это не входит в счёт репетиции."))
@@ -1038,7 +1059,7 @@ fn oral_panel<'a>(q: &'a Item, a: &'a Answering, p: Palette) -> Element<'a, Msg>
                     Some(Msg::CloseOral),
                 ),
             ]
-            .spacing(10),
+            .spacing(theme::spacing::XS),
         );
     } else {
         col = col.push(model_answer(q, p));
@@ -1064,7 +1085,7 @@ fn oral_panel<'a>(q: &'a Item, a: &'a Answering, p: Palette) -> Element<'a, Msg>
                             Some(Msg::Knew(false)),
                         ),
                     ]
-                    .spacing(10),
+                    .spacing(theme::spacing::XS),
                 );
             }
             Some(knew) => {
@@ -1101,7 +1122,9 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
     } else {
         tr("Есть над чем поработать. Начните с вопросов ниже и уроков по их темам.")
     };
-    let mut col = Column::new().spacing(14).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::MD)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("Итоги репетиции")));
     col = col.push(
         row![
@@ -1121,10 +1144,10 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
                 .color(p.muted),
                 txt(verdict).size(theme::text::BODY).color(p.text),
             ]
-            .spacing(4)
+            .spacing(theme::spacing::XXS)
             .width(Length::Fill),
         ]
-        .spacing(18)
+        .spacing(theme::spacing::MD)
         .align_y(Alignment::Center),
     );
     for (id, rating) in r.ids.iter().zip(&r.ratings) {
@@ -1145,7 +1168,9 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
             .size(theme::text::BODY)
             .color(p.text)
             .width(Length::Fill);
-        let mut line = row![pill, question].spacing(10).align_y(Alignment::Center);
+        let mut line = row![pill, question]
+            .spacing(theme::spacing::XS)
+            .align_y(Alignment::Center);
         if *rating != Rating::Ready {
             line = line.push(widgets::btn(
                 tr("Отработать"),
@@ -1173,7 +1198,7 @@ fn summary<'a>(_ctx: &'a Ctx, r: &'a Rehearsal, p: Palette) -> Element<'a, Msg> 
                 Some(Msg::Tab(Mode::Browse)),
             ),
         ]
-        .spacing(10),
+        .spacing(theme::spacing::XS),
     );
     widgets::card(col)
 }

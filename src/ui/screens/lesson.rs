@@ -190,7 +190,9 @@ impl Screen {
             lesson.title.as_deref().unwrap_or(""),
         );
 
-        let mut article = Column::new().spacing(14).width(Length::Fill);
+        let mut article = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
 
         let mut group = 0u32;
         for block in ctx.lib.lesson_blocks(lesson, user) {
@@ -208,7 +210,9 @@ impl Screen {
             article = article.push(footer);
         }
 
-        let mut root = Column::new().spacing(16).width(Length::Fill);
+        let mut root = Column::new()
+            .spacing(theme::spacing::MD)
+            .width(Length::Fill);
         root = root.push(bar);
         root = root.push(header);
         root = root.push(widgets::card(article));
@@ -234,7 +238,7 @@ impl Screen {
                     .font(SANS_BOLD)
                     .color(p.ok),
             ]
-            .spacing(16)
+            .spacing(theme::spacing::MD)
             .align_y(Alignment::Center);
             if has_check {
                 r = r.push(widgets::btn(
@@ -285,7 +289,7 @@ impl Screen {
                 .size(theme::text::BODY)
                 .color(p.gold2),
             )
-            .padding([6.0, 10.0])
+            .padding([theme::spacing::XS, theme::spacing::XS])
             .style(move |_, s| theme::button_ghost(&p, s))
             .on_press(Msg::Go(Route::Lesson(next.id.clone())));
             root = root.push(
@@ -320,7 +324,7 @@ fn header<'a>(back_label: &'a str, back: Msg, kicker: &'a str, title: &'a str) -
         .align_y(Alignment::Center),
         widgets::heading(title, 1),
     ]
-    .spacing(10)
+    .spacing(theme::spacing::XS)
     .width(Length::Fill)
     .into()
 }
@@ -328,7 +332,9 @@ fn header<'a>(back_label: &'a str, back: Msg, kicker: &'a str, title: &'a str) -
 /// «Главное»: key ideas of the lesson as a gold-marked list.
 fn key_ideas_card<'a>(ideas: &'a [String]) -> Element<'a, Msg> {
     let p = palette();
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("Главное")));
     for (i, idea) in ideas.iter().enumerate() {
         col = col.push(
@@ -339,7 +345,7 @@ fn key_ideas_card<'a>(ideas: &'a [String]) -> Element<'a, Msg> {
                     .color(p.gold),
                 widgets::rich_paragraph(idea),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Start),
         );
     }
@@ -355,7 +361,9 @@ fn interview_card<'a>(
     revealed: &HashSet<String>,
 ) -> Element<'a, Msg> {
     let p = palette();
-    let mut col = Column::new().spacing(12).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::SM)
+        .width(Length::Fill);
     col = col.push(widgets::kicker(tr("Что спрашивают на бейт-дине")));
     col = col.push(
         txt(tr(
@@ -374,7 +382,9 @@ fn interview_card<'a>(
             continue;
         };
         let open = revealed.contains(&common.id);
-        let mut item = Column::new().spacing(8).width(Length::Fill);
+        let mut item = Column::new()
+            .spacing(theme::spacing::XS)
+            .width(Length::Fill);
         item = item.push(
             row![
                 txt("?")
@@ -383,7 +393,7 @@ fn interview_card<'a>(
                     .color(p.gold),
                 widgets::rich_paragraph(&common.prompt),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .align_y(Alignment::Start),
         );
         item = item.push(widgets::btn(
@@ -399,7 +409,7 @@ fn interview_card<'a>(
         if open {
             item = item.push(widgets::note_block(tr("Образец ответа"), model_answer));
             if !key_points.is_empty() {
-                let mut kp = Column::new().spacing(4);
+                let mut kp = Column::new().spacing(theme::spacing::XXS);
                 kp = kp.push(
                     txt(tr("Ключевые пункты"))
                         .size(theme::text::SMALL)
@@ -411,7 +421,7 @@ fn interview_card<'a>(
                             txt("✓").size(theme::text::SMALL).color(p.ok),
                             widgets::rich_paragraph(k),
                         ]
-                        .spacing(8),
+                        .spacing(theme::spacing::XS),
                     );
                 }
                 item = item.push(kp);
@@ -422,7 +432,7 @@ fn interview_card<'a>(
         }
         col = col.push(
             container(item)
-                .padding([10.0, 12.0])
+                .padding([theme::spacing::XS, theme::spacing::SM])
                 .width(Length::Fill)
                 .style(move |_| iced::widget::container::Style {
                     background: Some(Background::Color(p.surface2)),
@@ -466,12 +476,14 @@ fn block_view<'a>(block: &'a Block, translit: bool) -> Option<Element<'a, Msg>> 
                     }),
                 widgets::heading(text, 2),
             ]
-            .spacing(10)
+            .spacing(theme::spacing::XS)
             .into(),
         ),
         Block::P { text, .. } => Some(widgets::rich_paragraph(text)),
         Block::List { items, ordered, .. } => {
-            let mut list = Column::new().spacing(6).width(Length::Fill);
+            let mut list = Column::new()
+                .spacing(theme::spacing::XS)
+                .width(Length::Fill);
             for (i, item) in items.iter().enumerate() {
                 let marker = if *ordered {
                     format!("{}.", i + 1)
@@ -486,7 +498,7 @@ fn block_view<'a>(block: &'a Block, translit: bool) -> Option<Element<'a, Msg>> 
                             .color(p.gold),
                         widgets::rich_paragraph(item),
                     ]
-                    .spacing(10)
+                    .spacing(theme::spacing::XS)
                     .align_y(Alignment::Start),
                 );
             }
@@ -530,7 +542,9 @@ fn differs_view<'a>(
     let mine: Vec<&Differs> = list.iter().filter(|d| d.level == user).collect();
     let other: Vec<&Differs> = list.iter().filter(|d| d.level != user).collect();
 
-    let mut col = Column::new().spacing(8).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     for d in &mine {
         col = col.push(movement_note(d.level, &d.text));
     }
@@ -544,7 +558,7 @@ fn differs_view<'a>(
                 .font(SANS_BOLD)
                 .color(p.muted),
         )
-        .padding([10.0, 12.0])
+        .padding([theme::spacing::XS, theme::spacing::SM])
         .style(move |_, s| theme::button_ghost(&p, s))
         .on_press(Msg::ToggleDiffers(id));
         col = col.push(summary);
@@ -585,10 +599,10 @@ fn movement_note<'a>(level: Level, body: &'a str) -> Element<'a, Msg> {
                     .color(accent),
                 widgets::rich_paragraph(body),
             ]
-            .spacing(6)
+            .spacing(theme::spacing::XS)
             .width(Length::Fill)
         )
-        .padding([10.0, 14.0])
+        .padding([theme::spacing::XS, theme::spacing::MD])
         .width(Length::Fill),
     ]
     .width(Length::Fill);
@@ -619,7 +633,9 @@ fn sources_footer<'a>(
         return None;
     }
     let p = palette();
-    let mut col = Column::new().spacing(10).width(Length::Fill);
+    let mut col = Column::new()
+        .spacing(theme::spacing::XS)
+        .width(Length::Fill);
     col = col.push(
         container(Space::new())
             .height(1.0)
@@ -634,7 +650,9 @@ fn sources_footer<'a>(
     );
     for s in &srcs {
         let title = s.title.clone().unwrap_or_else(|| s.id.clone());
-        let mut item = Row::new().spacing(8).align_y(Alignment::Center);
+        let mut item = Row::new()
+            .spacing(theme::spacing::XS)
+            .align_y(Alignment::Center);
         match &s.url {
             Some(url) if url.starts_with("http://") || url.starts_with("https://") => {
                 let url = url.clone();
@@ -644,10 +662,10 @@ fn sources_footer<'a>(
                             txt(title).size(theme::text::BODY).color(p.gold2),
                             txt("↗").size(theme::text::BODY).color(p.gold2),
                         ]
-                        .spacing(4)
+                        .spacing(theme::spacing::XXS)
                         .align_y(Alignment::Center),
                     )
-                    .padding([4.0, 6.0])
+                    .padding([theme::spacing::XXS, theme::spacing::XS])
                     .style(move |_, s| theme::button_ghost(&p, s))
                     .on_press(Msg::OpenUrl(url)),
                 );
@@ -694,12 +712,12 @@ fn not_found_view(guard: &Guard) -> Element<'static, Msg> {
                     Some(Msg::Go(Route::Map)),
                 ),
             ]
-            .spacing(14)
+            .spacing(theme::spacing::MD)
             .align_x(Alignment::Center)
             .width(Length::Fill)
         ),
     ]
-    .spacing(14)
+    .spacing(theme::spacing::MD)
     .width(Length::Fill)
     .into()
 }
